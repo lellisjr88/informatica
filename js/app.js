@@ -6,24 +6,30 @@ const $ = id => document.getElementById(id);
 // Para liberar um módulo: crie js/moduloN.js, chame TI.modulo({ n: N, ... }) e inclua o script no index.html.
 const TRILHA = [
   ['Básico', [
-    [1, 'Fundamentos e hardware', 'Bits, processador, memórias, discos, RAID, portas, BIOS/UEFI e diagnóstico.'],
-    [2, 'Energia e Windows', 'No-break, instalação, administração, arquivos, usuários, NTFS e comandos.'],
-    [3, 'Redes: fundamentos', 'Tipos, topologias, modelo OSI, TCP/IP e equipamentos.']]],
+    [1, 'Fundamentos da computação', 'Como o computador funciona, história, software, bits, binário, códigos, portas lógicas e compiladores.'],
+    [2, 'Hardware', 'Processador, memórias, discos, RAID, NAS e SAN, placa-mãe, portas, imagem, BIOS/UEFI e diagnóstico.'],
+    [3, 'Energia e Windows', 'Fontes, no-break, instalação, administração, arquivos, usuários, NTFS, CMD e PowerShell.'],
+    [4, 'Redes: fundamentos', 'Tipos, topologias, cabos, Ethernet, modelo OSI, TCP/IP e equipamentos.']]],
   ['Intermediário', [
-    [4, 'Protocolos, IPv4 e sub-redes', 'Portas, DNS, DHCP, máscaras, cálculo de sub-redes e NAT.'],
-    [5, 'Linux', 'Diretórios, comandos, usuários, permissões, processos e serviços.'],
-    [6, 'Segurança e backup', 'Princípios, malware, firewall, criptografia, certificados e tipos de backup.'],
-    [7, 'Suporte ao usuário', 'Office, navegadores, e-mail, atendimento e ITIL 4.']]],
+    [5, 'Protocolos, IPv4 e sub-redes', 'Portas, HTTP, DNS, DHCP, máscaras, cálculo de sub-redes e NAT.'],
+    [6, 'Linux', 'Diretórios, comandos, usuários, permissões, processos e serviços.'],
+    [7, 'Segurança e backup', 'Princípios, malware, golpes, firewall, criptografia, certificados e cópias de segurança.'],
+    [8, 'Suporte ao usuário', 'Office, navegadores, e-mail, atendimento e solução de problemas.']]],
   ['Avançado', [
-    [8, 'Redes avançadas', 'Wi-Fi, VLAN, roteamento e IPv6.'],
-    [9, 'Servidores, virtualização e nuvem', 'Active Directory, hypervisors, IaaS, PaaS e SaaS.'],
-    [10, 'Banco de dados e SQL', 'Modelo relacional, chaves, integridade e consultas.'],
-    [11, 'Programação e engenharia de software', 'Só se o edital pedir: lógica, web, testes e metodologias.']]]
+    [9, 'Redes avançadas', 'Wi-Fi, VLAN, roteamento, OSPF, BGP, QoS e IPv6.'],
+    [10, 'Servidores e serviços', 'Active Directory, LDAP, servidores web, e-mail, arquivos, impressão e VoIP.'],
+    [11, 'Virtualização e nuvem', 'Hypervisors, máquinas virtuais, IaaS, PaaS, SaaS, AWS, Azure e Google Cloud.'],
+    [12, 'Banco de dados e SQL', 'Modelo relacional, chaves, integridade, consultas e NoSQL.']]],
+  ['Desenvolvimento e gestão', [
+    [13, 'Programação', 'Lógica, orientação a objetos, HTML, CSS, JavaScript, Python, Java, Git, celular e UX.'],
+    [14, 'Engenharia e arquitetura de software', 'Requisitos, UML, testes, métodos ágeis, padrões de projeto, APIs e DevOps.'],
+    [15, 'Dados e inteligência artificial', 'Big data, mineração de dados e conceitos de IA.'],
+    [16, 'Governança e gestão de TI', 'ITIL, COBIT, PMBOK, CMMI e processos de negócio.']]]
 ];
 const MODOS = [['aprender', 'Aprender'], ['praticar', 'Praticar'], ['simulado', 'Simulado'], ['erros', 'Meus erros']];
 
 function inicio() {
-  $('topo').innerHTML = '<h1>Passo Certo Informática</h1><p>Do básico ao avançado, na ordem certa e com passo a passo.</p>';
+  $('topo').innerHTML = '<h1>Passo Certo Informática</h1><p>Aprenda informática e TI do zero ao avançado, passo a passo e de graça. Para curiosos, estudantes, quem trabalha na área e quem faz provas.</p>';
   const pr = Object.values(TI.guarda.get('progresso', {})), a = pr.reduce((s, x) => s + x.a, 0), n = pr.reduce((s, x) => s + x.a + x.e + x.ns, 0), er = TI.listaErros().length;
   $('tela').innerHTML = `${n ? `<section class="card painel" aria-label="Seu progresso"><div class="num"><b>${n}</b>questões feitas</div><div class="num"><b>${Math.round(a / n * 100)}%</b>de acerto</div><div class="num"><b>${er}</b>${er ? '<a href="#m1-erros">para revisar</a>' : 'para revisar'}</div></section>` : ''}
     ${TRILHA.map(([f, ms]) => `<h2 class="faixa">${f}</h2><ol class="trilha">${ms.map(([k, nome, d]) => {
@@ -58,8 +64,8 @@ function tela(m, modo, id) {
   } else if (modo === 'simulado') {
     const gerar = () => { const um = t => t.geradores && Math.random() < .6 ? TI.gerada(t, TI.rnd(1, 3)) : TI.pick(t.banco), out = [], ids = new Set();
       const poe = t => { for (let i = 0; i < 40; i++) { const q = um(t); if (!ids.has(q.id)) { ids.add(q.id); out.push(q); return; } } };
-      TI.embaralhar(T).forEach(poe); TI.embaralhar(T).slice(0, 15 - T.length).forEach(poe); return TI.embaralhar(out).slice(0, 15); };
-    TI.simulado(area, { gerar, chave: 'm' + m.n, irPara: t => ir('aprender', t), fim: conta });
+      TI.embaralhar(T).forEach(poe); TI.embaralhar(T).slice(0, Math.max(0, 15 - T.length)).forEach(poe); return TI.embaralhar(out).slice(0, 15); };
+    TI.simulado(area, { gerar, chave: 'mod' + m.n, irPara: t => ir('aprender', t), fim: conta });
   } else {
     const roda = () => { const l = TI.listaErros().slice(0, 10); conta();
       if (!l.length) { area.innerHTML = '<h2>Meus erros</h2><p>Nada para revisar agora. As questões que você errar ou marcar como "não sei" aparecem aqui e só saem depois de 2 acertos.</p>'; return; }
@@ -69,7 +75,7 @@ function tela(m, modo, id) {
 }
 
 function rota() {
-  const [a, modo, id] = location.hash.slice(1).split('-'), m = TI.modulos.find(x => 'm' + x.n === a);
+  const [a, modo, id] = location.hash.slice(1).split('-'), m = TI.modulos.find(x => 'm' + x.n === a && (!id || x.topicos.some(t => t.id === id))) || (id && TI.modulos.find(x => x.topicos.some(t => t.id === id)));
   if (m && MODOS.some(x => x[0] === modo)) tela(m, modo, id); else inicio();
 }
 window.addEventListener('hashchange', () => { rota(); window.scrollTo(0, 0); });

@@ -19,11 +19,12 @@ const TI = (() => {
   };
 
   // ---------- módulos ----------
+  // O "1-" no código da questão é fixo: assim o assunto pode mudar de módulo sem perder o progresso de ninguém.
   const modulos = [];
   function modulo(m) {
     m.topicos.forEach(t => {
       t.banco = (t.banco || []).map(([nv, q, certa, erradas, passos, mac], i) => ({
-        id: `${m.n}-${t.id}-${i + 1}`, top: t.id, nv, q, passos, mac,
+        id: `1-${t.id}-${i + 1}`, top: t.id, nv, q, passos, mac,
         alts: [{ t: certa, c: true }, ...erradas.map(([t, p]) => ({ t, p }))]
       }));
     });
@@ -170,6 +171,30 @@ const TI = (() => {
     novo();
   }
 
+  // ---------- recurso: classificar itens em grupos ----------
+  // itens: [[texto, índice do grupo, explicação]...]
+  function classificar(el, titulo, grupos, itens) {
+    const fila = embaralhar(itens); let i = 0, ok = 0;
+    const des = () => {
+      if (i === fila.length) { el.innerHTML = `<h2>${titulo}</h2><p><b>${ok} de ${fila.length}</b> na primeira tentativa.</p><button type="button" class="btn">Jogar de novo</button>`; el.querySelector('.btn').onclick = () => classificar(el, titulo, grupos, itens); return; }
+      const [t, g, ex] = fila[i];
+      el.innerHTML = `<h2>${titulo}</h2><p class="dica">Item ${i + 1} de ${fila.length}. Toque no grupo certo.</p><p class="enun">${t}</p><div class="chips">${grupos.map((x, k) => `<button type="button" data-k="${k}">${x}</button>`).join('')}</div><p class="msg" role="status"></p>`;
+      el.querySelector('.chips').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return; const certo = +b.dataset.k === g; if (certo) ok++;
+        el.querySelector('.chips').outerHTML = '';
+        const m = el.querySelector('.msg'); m.className = 'msg ' + (certo ? 'bom' : 'mau'); m.textContent = certo ? 'Certo: ' + grupos[g] + '.' : 'Não: é ' + grupos[g] + '.';
+        m.insertAdjacentHTML('afterend', `<p>${ex}</p><button type="button" class="btn go">${i + 1 < fila.length ? 'Próximo item' : 'Ver resultado'}</button>`);
+        const p = el.querySelector('.btn'); p.onclick = () => { i++; des(); }; p.focus({ preventScroll: true });
+      };
+    };
+    des();
+  }
+
+  // ---------- atalhos para escrever os módulos ----------
+  // questão de certo ou errado
+  const ce = (nv, frase, certo, passos, mac) => [nv, `Certo ou errado? ${frase}`, certo ? 'Certo' : 'Errado', [[certo ? 'Errado' : 'Certo', certo ? 'A frase está correta. Veja o raciocínio abaixo.' : 'A frase tem um erro. Veja o raciocínio abaixo.']], passos, mac];
+  const tab = (cab, lin) => `<div class="rola"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lin.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
   // ---------- recurso: tocar nas etapas na ordem certa ----------
   function ordenar(el, titulo, etapas) {
     let prox = 0;
@@ -184,6 +209,6 @@ const TI = (() => {
     el.querySelector('.btn').onclick = () => ordenar(el, titulo, etapas);
   }
 
-  return { rnd, pick, embaralhar, fmt, guarda, modulo, modulos, topico, gerada, sortear, pct, listaErros, praticar, simulado, exemplo, ordenar };
+  return { rnd, pick, embaralhar, fmt, guarda, modulo, modulos, topico, gerada, sortear, pct, listaErros, praticar, simulado, exemplo, ordenar, classificar, ce, tab };
 })();
 if (typeof module !== 'undefined') module.exports = TI;
