@@ -20,9 +20,10 @@ O progresso fica salvo no próprio navegador (chaves `ti-...` do localStorage), 
 | `js/app.js` | Telas e lista de módulos (`TRILHA`) |
 | `js/modulo1.js` | Módulo 1: Fundamentos da computação |
 | `js/modulo2.js` | Módulo 2: Hardware |
+| `js/modulo3.js` | Módulo 3: Energia e Windows |
 
 ## Criar outro módulo
-1. Copie a estrutura do `js/modulo2.js` para `js/modulo3.js` e use `TI.modulo({ n: 3, ... })`.
+1. Copie a estrutura do `js/modulo3.js` para `js/modulo4.js` e use `TI.modulo({ n: 4, ... })`.
 2. Inclua o script no `index.html`, antes do `js/app.js`. O cartão do módulo se ativa sozinho.
 3. Aumente o `?v=` dos arquivos no `index.html`.
 
