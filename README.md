@@ -1,7 +1,7 @@
-# Passo Certo Informática
+# ELNY Informática
 
 App gratuito para aprender informática e TI, do básico ao avançado, com explicação passo a passo.
-Serve para curiosos, estudantes, profissionais e quem faz provas. Irmão do Passo Certo Matemática. Para usar no computador, abra o `index.html` no navegador.
+Serve para curiosos, estudantes, profissionais e quem faz provas. Irmão do ELNY Matemática. Para usar no computador, abra o `index.html` no navegador.
 
 ## Como funciona
 - **Aprender:** explicação curta, recurso interativo e questão resolvida um passo por vez.
