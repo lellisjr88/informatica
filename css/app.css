@@ -156,3 +156,7 @@ details[open]{padding-bottom:14px}
 .term label{overflow-wrap:anywhere}
 .term input{flex:1 1 150px;height:44px;padding:0 10px;border:1px solid #6b7a8c;border-radius:8px;background:#1a212b;color:inherit;font:inherit;font-size:16px}
 .term .btn{min-height:44px;flex:none;font:700 15px Nunito,system-ui,sans-serif;background:#7fb0ea;border-color:#7fb0ea;color:#0e1a28}
+.onda{display:block;width:100%;height:auto;margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.onda polyline{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.onda path{stroke:var(--soft);stroke-width:1;fill:none}
+.onda .lim{stroke-dasharray:5 5}
