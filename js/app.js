@@ -8,7 +8,7 @@ const TRILHA = [
   ['Básico', [
     [1, 'Fundamentos da computação', 'Como o computador funciona, história, software, bits, binário, códigos, portas lógicas e compiladores.'],
     [2, 'Hardware', 'Processador, memórias, discos, RAID, NAS e SAN, placa-mãe, portas, imagem, BIOS/UEFI e diagnóstico.'],
-    [3, 'Energia e Windows', 'Fontes, no-break, instalação, administração, arquivos, usuários, NTFS, CMD e PowerShell.'],
+    [3, 'Energia e Windows', 'Eletricidade, fontes, nobreak, instalação, arquivos, usuários, permissões, NTFS, CMD, PowerShell e recuperação.'],
     [4, 'Redes: fundamentos', 'Tipos, topologias, cabos, Ethernet, modelo OSI, TCP/IP e equipamentos.']]],
   ['Intermediário', [
     [5, 'Protocolos, IPv4 e sub-redes', 'Portas, HTTP, DNS, DHCP, máscaras, cálculo de sub-redes e NAT.'],
