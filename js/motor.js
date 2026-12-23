@@ -1,4 +1,4 @@
-/* Motor de questões — Passo Certo Informática
+/* Motor de questões — ELNY Informática
    Questão (item): { id, top, nv:1..3, q:html, alts:[{t, c:true} | {t, p:'por que está errada'}], passos:[html], mac:'para memorizar' }
    As alternativas são embaralhadas ao mostrar: nunca escreva "a alternativa B" num comentário.
    As chaves do localStorage começam com "ti-", para não misturar com o app de matemática (mesmo endereço no GitHub Pages). */
