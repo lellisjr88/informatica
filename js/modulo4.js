@@ -28,7 +28,7 @@ const tiposrede = {
   texto: `<p>Uma <b>rede</b> é um conjunto de equipamentos ligados para trocar dados e dividir recursos, como uma impressora ou a internet. A primeira forma de classificar uma rede é pelo <b>tamanho da área</b> que ela cobre.</p>
     ${tab(['Sigla', 'Nome', 'Alcance', 'Exemplo'], [['PAN', 'Rede pessoal', 'Poucos metros, em volta de uma pessoa', 'Celular ligado ao fone por Bluetooth'], ['LAN', 'Rede local', 'Uma casa, uma sala, um prédio', 'Computadores de um escritório ligados a um switch'], ['MAN', 'Rede metropolitana', 'Uma cidade ou região', 'Escolas de uma prefeitura ligadas por fibra'], ['WAN', 'Rede de longa distância', 'Estados, países, o mundo', 'A internet; a rede que liga as agências de um banco']])}
     <p class="regra">Do menor para o maior: <b>PAN, LAN, MAN, WAN</b>. Pessoal, Local, Metropolitana e Wide (ampla, de longa distância).</p>
-    <h3>Variações que caem em prova</h3>
+    <h3>Outras siglas</h3>
     <ul><li><b>WLAN:</b> LAN sem fio, a rede Wi-Fi. No IEEE, a LAN cabeada é o grupo 802.3 (Ethernet) e a sem fio é o 802.11.</li><li><b>WPAN:</b> PAN sem fio, como o Bluetooth. O grupo do IEEE que cuida dessas redes é o 802.15.</li><li><b>CAN:</b> rede de campus, que liga prédios vizinhos, como os de uma universidade.</li><li><b>SAN:</b> rede dedicada ao armazenamento, vista no Módulo 2.</li></ul>
     <h3>Quem manda em cada uma</h3>
     <p>A LAN costuma ser <b>sua</b>: você compra os cabos e o switch. Já a WAN usa, em geral, a infraestrutura de uma <b>operadora</b>, que você contrata.</p>
@@ -128,7 +128,7 @@ const cabos = {
     <p class="regra">Do A para o B, só os pares <b>verde e laranja trocam de lugar</b>. Azul e marrom ficam onde estão.</p>
     <h3>Direto ou cruzado</h3>
     <ul><li><b>Cabo direto:</b> as duas pontas no mesmo padrão (B com B, ou A com A). Liga equipamentos <b>diferentes</b>: computador no switch, roteador no switch.</li><li><b>Cabo cruzado (crossover):</b> uma ponta em A e a outra em B. Os pinos 1 e 2 de um lado chegam no 3 e no 6 do outro. Liga equipamentos <b>iguais</b>: computador com computador, switch com switch, e também roteador com computador.</li></ul>
-    <p>Hoje, a maioria das placas e switches tem <b>Auto-MDIX</b>: a porta percebe o tipo de cabo e se ajusta. Na prova, porém, a regra acima continua valendo.</p>
+    <p>Hoje, a maioria das placas e switches tem <b>Auto-MDIX</b>: a porta percebe o tipo de cabo e se ajusta. Em equipamentos antigos, sem esse recurso, a regra acima continua valendo.</p>
     <h3>Coaxial e sem fio</h3>
     <p>O <b>coaxial</b> tem um fio central, isolante, malha e capa. Foi o cabo das primeiras Ethernet em barramento e hoje aparece na TV e na internet a cabo. Nas redes <b>sem fio</b>, o meio é o ar, por ondas de rádio: Wi-Fi (IEEE 802.11) e Bluetooth.</p>`,
   banco: [
@@ -365,7 +365,7 @@ function conta(r) {
 const descreve = r => `<ul>${r.roteador ? '<li>1 roteador, com uma interface para cada rede abaixo</li>' : ''}${r.seg.map((s, i) => `<li>${r.seg.length > 1 ? `Rede ${i + 1}: ` : ''}1 ${s.tipo} com ${s.h} computador${s.h > 1 ? 'es' : ''}${s.hub ? `, e em outra porta dele 1 hub com ${s.hub} computadores` : ''}</li>`).join('')}</ul>`;
 const dominios = {
   id: 'dominios', nome: 'Domínios de colisão e broadcast',
-  texto: `<p>Essa é uma das contas favoritas das bancas. Primeiro, as definições:</p>
+  texto: `<p>Contar domínios mostra onde pode haver colisão e até onde um broadcast chega. Primeiro, as definições:</p>
     <ul><li><b>Domínio de colisão:</b> o trecho em que dois equipamentos que transmitem ao mesmo tempo causam colisão. Todos dividem o mesmo meio.</li><li><b>Domínio de broadcast:</b> o trecho alcançado por um broadcast, como uma mensagem para ${cod('FF-FF-FF-FF-FF-FF')}.</li></ul>
     ${tab(['Equipamento', 'Domínios de colisão', 'Domínios de broadcast'], [['Hub', '<b>Não divide</b>: tudo nele é 1 domínio', 'Não divide'], ['Switch', '<b>Divide</b>: cada porta é 1 domínio', 'Não divide (sem VLAN)'], ['Roteador', 'Divide: cada interface', '<b>Divide</b>: cada interface é 1 domínio']])}
     <p class="regra">Switch quebra <b>colisão</b>. Roteador quebra <b>broadcast</b> (e colisão também). Hub não quebra nada.</p>

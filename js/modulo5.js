@@ -117,7 +117,7 @@ const portasrede = {
     [2, 'O FTP usa duas portas. Qual é a função da porta 21?', 'Controle: comandos e respostas da sessão', [['Dados: o conteúdo dos arquivos', 'Os dados vão pela porta 20 no modo ativo.'], ['Criptografia da sessão', 'O FTP comum não criptografa.'], ['Resolução de nomes', 'Isso é o DNS, na porta 53.']], ['O FTP separa a conversa em dois canais.', 'Na 21 vão os comandos, como login e listar pastas.', 'Os arquivos em si passam por outro canal (porta 20 no modo ativo).']],
     [2, 'O DHCP usa o protocolo UDP. Quais são as portas do servidor e do cliente?', '67 no servidor e 68 no cliente', [['68 no servidor e 67 no cliente', 'Está invertido.'], ['53 no servidor e 54 no cliente', '53 é a porta do DNS.'], ['80 no servidor e 443 no cliente', 'São portas da web.']], ['O cliente envia para a porta 67, onde o servidor escuta.', 'O servidor responde para a porta 68, onde o cliente escuta.']],
     [2, 'Um técnico vai acessar um servidor Windows com a Área de Trabalho Remota. Qual porta precisa estar liberada no firewall?', '3389', [['22', 'É a do SSH, comum em servidores Linux.'], ['23', 'É a do Telnet.'], ['445', 'Não é a da Área de Trabalho Remota.']], ['A Área de Trabalho Remota usa o protocolo RDP.', 'A porta registrada para ele é a 3389.']],
-    [3, 'Um programa de e-mail recebe mensagens por IMAP com criptografia TLS desde o início da conexão. Qual porta ele usa?', '993', [['143', 'É a do IMAP sem TLS.'], ['995', 'É a do POP3 com TLS.'], ['587', 'É a de envio de mensagens.']], ['IMAP comum: 143.', 'IMAP com TLS direto (implícito): 993.', 'O mesmo padrão vale para o POP3: 110 e 995.'], 'Os seguros de e-mail terminam em 9: 993 IMAP, 995 POP3.'],
+    [3, 'Um programa de e-mail recebe mensagens por IMAP com criptografia TLS desde o início da conexão. Qual porta ele usa?', '993', [['143', 'É a do IMAP sem TLS.'], ['995', 'É a do POP3 com TLS.'], ['587', 'É a de envio de mensagens.']], ['IMAP comum: 143.', 'IMAP com TLS direto (implícito): 993.', 'O mesmo padrão vale para o POP3: 110 e 995.'], 'Para receber e-mail com TLS, as portas começam com 99: 993 IMAP, 995 POP3.'],
     ce(3, 'O DNS usa apenas UDP, nunca TCP.', false, ['As consultas comuns vão por UDP na porta 53.', 'A transferência de zona entre servidores DNS exige TCP, também na porta 53.', 'Respostas grandes demais para o UDP também podem ser refeitas por TCP.'])
   ],
   geradores: [
@@ -135,24 +135,24 @@ const portasrede = {
 const STATUS = [
   [200, 'a requisição deu certo (OK)'], [201, 'um recurso novo foi criado'], [204, 'deu certo, mas não há conteúdo para devolver'],
   [301, 'o endereço mudou de forma permanente'], [302, 'o endereço mudou temporariamente'], [304, 'o conteúdo não mudou e a cópia guardada pode ser usada'],
-  [400, 'a requisição foi mal formada pelo cliente'], [401, 'é preciso se autenticar'], [403, 'o cliente é conhecido, mas não tem permissão'], [404, 'o recurso não foi encontrado'],
+  [400, 'a requisição foi mal formada pelo cliente'], [401, 'é preciso se autenticar'], [403, 'o servidor entendeu o pedido, mas recusa o acesso'], [404, 'o recurso não foi encontrado'],
   [500, 'erro interno no servidor'], [502, 'o servidor intermediário recebeu uma resposta inválida (bad gateway)'], [503, 'o serviço está indisponível no momento']
 ];
 const CLASSE = { 1: 'informativa', 2: 'sucesso', 3: 'redirecionamento', 4: 'erro do cliente', 5: 'erro do servidor' };
 const web = {
   id: 'web', nome: 'HTTP e HTTPS',
   texto: `<p>O <b>HTTP</b> é o protocolo da web. O navegador (cliente) faz uma <b>requisição</b> e o servidor devolve uma <b>resposta</b> com um código de status. O <b>HTTPS</b> é o mesmo HTTP dentro de um túnel criptografado com TLS.</p>
-    <h3>Métodos mais cobrados</h3>
+    <h3>Métodos mais usados</h3>
     ${tab(['Método', 'O que pede'], [['GET', 'Buscar um recurso (só lê)'], ['POST', 'Enviar dados, como um formulário; costuma criar ou alterar algo'], ['PUT', 'Substituir o recurso inteiro'], ['PATCH', 'Alterar só uma parte do recurso'], ['DELETE', 'Apagar o recurso'], ['HEAD', 'Igual ao GET, mas sem o corpo da resposta'], ['OPTIONS', 'Perguntar quais opções o recurso aceita']])}
     <h3>Os códigos de status, pela centena</h3>
     ${tab(['Faixa', 'Significado', 'Exemplos'], [['1xx', 'Informativa', '100'], ['2xx', 'Sucesso', '200 OK, 201 Created, 204 No Content'], ['3xx', 'Redirecionamento', '301 permanente, 302 temporário, 304 não modificado'], ['4xx', 'Erro do cliente', '400, 401, 403, 404'], ['5xx', 'Erro do servidor', '500, 502, 503']])}
-    <p class="regra"><b>401</b>: você não se identificou. <b>403</b>: o servidor sabe quem você é e mesmo assim não deixa.</p>
+    <p class="regra"><b>401</b>: falta uma identificação válida (login). <b>403</b>: o servidor entendeu o pedido e recusou o acesso, mesmo que você tenha feito login.</p>
     <p>O HTTP não guarda estado entre uma requisição e outra. Para lembrar de você (login, carrinho), os sites usam <b>cookies</b>.</p>`,
   banco: [
     [1, 'Qual método HTTP é usado para buscar uma página, sem alterar nada no servidor?', 'GET', [['POST', 'Envia dados ao servidor, como um formulário.'], ['DELETE', 'Apaga um recurso.'], ['PUT', 'Substitui um recurso.']], ['GET quer dizer "pegar".', 'Ele só pede uma representação do recurso, sem alterar nada.']],
     [1, 'O código 404 indica que', 'o recurso não foi encontrado', [['o servidor travou', 'Erro do servidor fica na faixa 500.'], ['a página foi entregue com sucesso', 'Sucesso é 200.'], ['é preciso fazer login', 'Isso é o 401.']], ['Códigos 4xx são erros do lado do cliente.', 'O 404 diz que o endereço pedido não existe no servidor.']],
     ce(1, 'O HTTPS é o HTTP protegido por criptografia TLS.', true, ['O conteúdo é o mesmo HTTP.', 'A diferença é que ele viaja dentro de um canal TLS, cifrado e com certificado do site.']),
-    [2, 'Um usuário logado tenta abrir a área de administração e recebe um erro dizendo que não tem permissão. Qual código combina com a situação?', '403', [['401', 'O 401 pede autenticação; aqui o usuário já está identificado.'], ['404', 'O recurso existe; o problema é a permissão.'], ['500', 'O servidor não falhou; ele recusou o acesso.']], ['O usuário está logado, então o servidor sabe quem ele é.', 'Mesmo assim, ele não tem direito àquele conteúdo.', 'Esse é o 403 Forbidden.'], '401: quem é você? 403: sei quem é, e não pode.'],
+    [2, 'Um usuário logado tenta abrir a área de administração e recebe um erro dizendo que não tem permissão. Qual código combina com a situação?', '403', [['401', 'O 401 pede autenticação; aqui o usuário já está identificado.'], ['404', 'O recurso existe; o problema é a permissão.'], ['500', 'O servidor não falhou; ele recusou o acesso.']], ['O usuário está logado, então o servidor sabe quem ele é.', 'Mesmo assim, ele não tem direito àquele conteúdo.', 'Esse é o 403 Forbidden.'], '401: identifique-se. 403: acesso recusado.'],
     [2, 'Um site mudou de endereço para sempre e o servidor avisa o navegador para usar o novo. Qual código é usado?', '301', [['302', 'Indica mudança temporária.'], ['304', 'Indica que o conteúdo não mudou desde a última visita.'], ['200', 'Indica sucesso, sem redirecionamento.']], ['Mudança de endereço é redirecionamento: faixa 3xx.', 'Permanente é 301; temporário é 302.']],
     [2, 'Qual a diferença entre PUT e PATCH?', 'PUT substitui o recurso inteiro; PATCH altera só uma parte', [['PUT apaga o recurso; PATCH cria um novo', 'Apagar é o DELETE.'], ['PUT só lê; PATCH só grava', 'Só ler é o GET.'], ['Não há diferença: são sinônimos', 'Os dois existem justamente por fazerem coisas diferentes.']], ['PUT manda a versão completa, que toma o lugar da antiga.', 'PATCH manda apenas as mudanças.']],
     ce(2, 'Os códigos que começam com 5 indicam erro causado pelo cliente.', false, ['4xx: erro do cliente.', '5xx: erro do servidor, como o 500 (erro interno) e o 503 (serviço indisponível).']),
@@ -261,7 +261,7 @@ const ipv4 = {
     <p>Parte dos bits diz em qual <b>rede</b> o computador está; o resto identifica o <b>host</b> (o aparelho) dentro dela. Quem diz onde está a divisão é a <b>máscara</b>, que veremos adiante.</p>
     <h3>As classes (o sistema antigo)</h3>
     ${tab(['Classe', '1º octeto', 'Primeiros bits', 'Máscara padrão'], CL.map(c => [c[0], `${c[1]} a ${c[2]}`, c[3], c[4]]))}
-    <p>As classes foram substituídas pelo CIDR, em que a divisão pode cair em qualquer bit. Mas elas ainda aparecem muito em provas.</p>
+    <p>As classes foram substituídas pelo CIDR, em que a divisão pode cair em qualquer bit. Mas elas ainda aparecem em livros, cursos e configurações antigas.</p>
     <p class="regra">O IP leva o pacote até o destino, mas <b>não garante a entrega</b>. Quem garante é o TCP, acima dele.</p>`,
   banco: [
     [1, 'Quantos bits tem um endereço IPv4?', '32', [['8', 'São 8 bits por octeto, e há 4 octetos.'], ['64', 'Não é o tamanho de nenhum endereço IP.'], ['128', 'É o tamanho do endereço IPv6.']], ['São 4 octetos.', '4 × 8 = 32 bits.'], 'IPv4: 32 bits. IPv6: 128 bits.'],
@@ -302,13 +302,13 @@ const ipv4 = {
 const TIPOS = ['Privado', 'Público', 'Loopback', 'Link-local (APIPA)'];
 const especiais = {
   id: 'especiais', nome: 'Privados e especiais',
-  texto: `<p>Alguns blocos de endereço têm uso reservado. Eles caem muito em prova.</p>
+  texto: `<p>Alguns blocos de endereço têm uso reservado. Vale reconhecê-los de cara.</p>
     <h3>Privados (RFC 1918)</h3>
     ${tab(['Bloco', 'Faixa'], [['10.0.0.0/8', '10.0.0.0 a 10.255.255.255'], ['172.16.0.0/12', '172.16.0.0 a 172.31.255.255'], ['192.168.0.0/16', '192.168.0.0 a 192.168.255.255']])}
     <p>Qualquer rede interna pode usar esses endereços sem pedir a ninguém, mas eles <b>não circulam na internet</b>. Para sair, passam pelo NAT do roteador.</p>
     <h3>Outros especiais</h3>
     <ul><li><b>127.0.0.0/8 (loopback):</b> o próprio computador. O <code>127.0.0.1</code> nunca sai da máquina.</li><li><b>169.254.0.0/16 (link-local):</b> endereço que o aparelho dá a si mesmo quando não consegue um IP. No Windows, é o APIPA.</li><li><b>0.0.0.0:</b> "este host", usado como origem quando o aparelho ainda não tem endereço.</li><li><b>255.255.255.255:</b> broadcast limitado, para todos da rede local. Não passa pelo roteador.</li><li><b>192.0.2.0/24, 198.51.100.0/24 e 203.0.113.0/24:</b> reservados para documentação e exemplos.</li></ul>
-    <p class="regra">Pegadinha clássica: 172.<b>15</b>.x.x e 172.<b>32</b>.x.x <b>não</b> são privados. O bloco 172 privado vai só de 172.16 a 172.31.</p>`,
+    <p class="regra">Atenção: 172.<b>15</b>.x.x e 172.<b>32</b>.x.x <b>não</b> são privados. O bloco 172 privado vai só de 172.16 a 172.31.</p>`,
   banco: [
     [1, 'Qual destes endereços é privado?', '192.168.0.10', [['8.8.8.8', 'É um endereço público.'], ['200.160.2.3', 'É um endereço público.'], ['172.32.0.1', 'O bloco privado do 172 vai só até 172.31.']], ['Os blocos privados são 10/8, 172.16/12 e 192.168/16.', 'Todo 192.168.x.x é privado.'], 'Privados: 10, 172.16 a 172.31, 192.168.'],
     [1, 'O endereço 127.0.0.1 representa', 'o próprio computador (loopback)', [['o roteador da rede', 'O roteador tem um endereço da rede local, como 192.168.0.1.'], ['o servidor DNS do provedor', 'O DNS tem endereço próprio, configurado pelo DHCP.'], ['todos os computadores da rede', 'Isso é o broadcast.']], ['Todo o bloco 127.0.0.0/8 é de loopback.', 'Um pacote para 127.0.0.1 não sai da máquina: é usado para testar a pilha TCP/IP.']],
@@ -388,7 +388,7 @@ const mascara = {
 // ================= CÁLCULO DE SUB-REDES =================
 const subredes = {
   id: 'subredes', nome: 'Cálculo de sub-redes',
-  texto: `<p>Dividir uma rede em <b>sub-redes</b> organiza o endereçamento e separa setores. Para cada endereço com máscara, as provas pedem cinco coisas:</p>
+  texto: `<p>Dividir uma rede em <b>sub-redes</b> organiza o endereçamento e separa setores. De cada endereço com máscara, dá para descobrir cinco coisas:</p>
     <ul><li><b>Endereço de rede:</b> todos os bits de host em 0.</li><li><b>Broadcast:</b> todos os bits de host em 1.</li><li><b>Primeiro host:</b> rede + 1.</li><li><b>Último host:</b> broadcast − 1.</li><li><b>Hosts utilizáveis:</b> 2<sup>h</sup> − 2.</li></ul>
     <h3>O jeito rápido: o salto</h3>
     <ol><li>Ache o octeto em que a máscara não é 255 nem 0 (o "octeto interessante").</li><li>Salto = 256 − valor da máscara nesse octeto.</li><li>As sub-redes andam de salto em salto: 0, salto, 2 × salto...</li><li>A rede do IP é o múltiplo do salto logo abaixo (ou igual) ao valor do IP nesse octeto. O broadcast é a próxima rede menos 1.</li></ol>
@@ -484,7 +484,7 @@ const arpicmp = {
   geradores: [
     nv => { const m = pick(ICMP), outros = TI.embaralhar(ICMP.filter(x => x[0] !== m[0]));
       return { nv: Math.max(2, nv), q: `Qual mensagem ICMP tem o tipo ${m[0]}?`, certa: m[1], erradas: outros.map(x => [x[1], `Essa é a mensagem do tipo ${x[0]}.`]),
-        passos: ['Os tipos mais cobrados: 8 pedido do ping, 0 resposta, 3 inalcançável, 11 tempo esgotado.', `Tipo ${m[0]}: <mark>${m[1]}</mark>.`], mac: 'Ping vai com 8 e volta com 0.' }; },
+        passos: ['Os tipos mais comuns: 8 pedido do ping, 0 resposta, 3 inalcançável, 11 tempo esgotado.', `Tipo ${m[0]}: <mark>${m[1]}</mark>.`], mac: 'Ping vai com 8 e volta com 0.' }; },
     nv => { const n = rnd(2, 7);
       return { nv, q: `No traceroute, o pacote enviado com TTL ${n} revela qual equipamento do caminho?`, certa: `O ${n}º roteador`, erradas: [[`O ${n - 1}º roteador`, 'Esse foi revelado pelo pacote anterior.'], [`O ${n + 1}º roteador`, 'Esse será revelado pelo próximo pacote.'], ['O destino final', 'O destino só responde quando o TTL é suficiente para chegar até ele.'], ['Sempre o gateway padrão', 'O gateway é revelado pelo TTL 1.']],
         passos: ['Cada roteador tira 1 do TTL.', `Com TTL ${n}, o valor chega a zero no ${n}º roteador.`, `Ele descarta o pacote e devolve Time Exceeded: assim aparece o <mark>${n}º roteador</mark>.`] }; }
@@ -501,7 +501,7 @@ const nat = {
     <h3>Como o PAT separa as conversas</h3>
     ${tab(['Dentro (privado)', 'Fora (público)'], [['192.168.0.10 : 50001', '203.0.113.5 : 40001'], ['192.168.0.11 : 50001', '203.0.113.5 : 40002'], ['192.168.0.12 : 52000', '203.0.113.5 : 40003']])}
     <p>Quando a resposta chega na porta 40002, o roteador consulta a tabela e sabe que é do 192.168.0.11.</p>
-    <p><b>Redirecionamento de porta</b> (port forwarding) é uma regra fixa no PAT: "o que chegar na porta 3389 do público vai para tal computador interno".</p>
+    <p><b>Redirecionamento de porta</b> (port forwarding) é uma regra fixa no PAT: "o que chegar na porta 443 do público vai para o servidor web interno".</p>
     <p class="regra">NAT economiza endereços, mas não é firewall. A segurança de verdade vem de regras de filtragem.</p>`,
   banco: [
     [1, 'Qual é o principal motivo de existir o NAT?', 'Permitir que muitos aparelhos com IP privado usem poucos IPs públicos', [['Criptografar o tráfego da internet', 'NAT não criptografa nada.'], ['Traduzir nomes em endereços IP', 'Isso é o DNS.'], ['Distribuir IPs automaticamente', 'Isso é o DHCP.']], ['Endereços públicos IPv4 são escassos.', 'O NAT troca o endereço privado de dentro por um público na saída.']],
