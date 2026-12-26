@@ -14,7 +14,7 @@ const fundamentos = {
     <ul><li><b>Hardware:</b> a parte física, que dá para tocar.</li><li><b>Software:</b> os programas, que dizem ao hardware o que fazer. O sistema operacional é software básico; o navegador e o editor de texto são aplicativos.</li><li><b>Peopleware:</b> as pessoas que usam e mantêm o sistema.</li></ul>
     <p><b>Firmware</b> fica no meio do caminho: é um software gravado em um chip do próprio equipamento, como a BIOS/UEFI da placa-mãe.</p>
     <h3>O modelo de Von Neumann</h3>
-    <p>É o desenho usado até hoje nos PCs. A ideia central: <b>programas e dados ficam na mesma memória</b>. Ele tem cinco partes: entrada, memória, unidade lógica e aritmética (ULA), unidade de controle e saída.</p>
+    <p>É a base dos PCs até hoje. A ideia central: <b>programas e dados ficam na mesma memória</b>. Ele tem cinco partes: entrada, memória, unidade lógica e aritmética (ULA), unidade de controle e saída.</p>
     <p class="regra">Na arquitetura <b>Harvard</b> é diferente: há uma memória para as instruções e outra para os dados.</p>`,
   banco: [
     [1, 'Qual item é um exemplo de hardware?', 'Memória RAM', [['Windows', 'É software: um sistema operacional.'], ['Navegador', 'É software: um aplicativo.'], ['Usuário', 'É peopleware: a pessoa que usa o sistema.']], ['Hardware é a parte física: pergunte "dá para tocar?".', 'O módulo de RAM é uma peça encaixada na placa-mãe. É hardware.'], 'Hardware se toca, software se executa, peopleware usa.'],
@@ -198,7 +198,7 @@ const codigos = {
     ce(2, 'Em UTF-8, todo caractere ocupa exatamente 1 byte.', false, ['UTF-8 tem tamanho variável: de 1 a 4 bytes.', 'Letras sem acento ocupam 1; "ç" ocupa 2; "€" ocupa 3; um emoji costuma ocupar 4.']),
     [2, 'Quanto é 1 + 1 em binário?', '10', [['2', 'O símbolo 2 não existe em binário.'], ['11', 'Isso é 3 em decimal.'], ['1', 'Faltou levar o "vai um".']], ['1 + 1 = 2, e 2 em binário é 10.', 'Fica 0 e vai 1 para a próxima posição.']],
     [3, 'Com 8 bits em complemento de 2, qual é a faixa de valores?', '−128 a 127', [['0 a 255', 'Essa é a faixa sem sinal, só com positivos.'], ['−127 a 127', 'O complemento de 2 tem um único zero, e sobra um negativo a mais.'], ['−255 a 255', 'Seriam 511 valores; em 8 bits cabem 256.']], ['São 256 combinações: metade fica para os negativos.', '128 negativos (−128 a −1), o zero e 127 positivos.']],
-    ce(2, 'No ASCII, a letra maiúscula "A" e a minúscula "a" têm o mesmo código.', false, ['Cada uma tem o seu: "A" é 65 e "a" é 97.', 'A diferença é sempre 32, e por isso senhas distinguem maiúsculas de minúsculas.'])
+    ce(2, 'No ASCII, a letra maiúscula "A" e a minúscula "a" têm o mesmo código.', false, ['Cada uma tem o seu: "A" é 65 e "a" é 97.', 'A diferença entre a maiúscula e a minúscula é sempre 32.', 'Como os códigos são diferentes, o computador trata "A" e "a" como caracteres diferentes. É o que acontece nas senhas.'])
   ],
   geradores: [
     nv => { const m = nv === 1 ? 7 : nv === 2 ? 15 : 60, a = rnd(2, m), c = rnd(2, m), r = a + c;
@@ -236,7 +236,7 @@ const P = {
 const PN = Object.keys(P);
 const logica = {
   id: 'logica', nome: 'Portas lógicas',
-  texto: `<p>Por dentro do processador há bilhões de circuitos minúsculos que tomam decisões simples. São as <b>portas lógicas</b>: recebem 0 ou 1 e devolvem 0 ou 1.</p>
+  texto: `<p>Por dentro do processador há bilhões de <b>transistores</b>, que são chaves minúsculas de liga e desliga. Combinados, eles formam circuitos que tomam decisões simples: as <b>portas lógicas</b>. Elas recebem 0 ou 1 e devolvem 0 ou 1.</p>
     ${tab(['A', 'B', 'AND (E)', 'OR (OU)', 'XOR', 'NAND', 'NOR'], [[0, 0], [0, 1], [1, 0], [1, 1]].map(([a, b]) => [a, b, ...['AND', 'OR', 'XOR', 'NAND', 'NOR'].map(k => P[k].f(a, b))]))}
     <ul><li><b>AND:</b> as duas precisam ser 1. Como duas chaves para abrir um cofre.</li><li><b>OR:</b> basta uma ser 1. Como duas portas para a mesma sala.</li><li><b>NOT:</b> tem uma entrada só e inverte: 0 vira 1, 1 vira 0.</li><li><b>XOR:</b> dá 1 quando as entradas são diferentes. Como dois interruptores para a mesma lâmpada.</li></ul>
     <p class="regra">O "N" na frente significa <b>não</b>: NAND é a AND invertida, NOR é a OR invertida.</p>

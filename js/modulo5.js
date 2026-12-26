@@ -14,6 +14,9 @@
    - RFC 9293 (TCP, handshake, socket, FIN): https://www.rfc-editor.org/rfc/rfc9293.html
    - RFC 768 (UDP): https://www.rfc-editor.org/rfc/rfc768.html
    - RFC 2131 (DHCP e suas mensagens): https://www.rfc-editor.org/rfc/rfc2131.html
+   - RFC 9114 (HTTP/3 sobre QUIC) e RFC 9308 (porta padrão UDP 443): https://www.rfc-editor.org/rfc/rfc9114.html e https://www.rfc-editor.org/rfc/rfc9308.txt
+   - RFC 6598 (100.64.0.0/10, CGNAT): https://www.rfc-editor.org/rfc/rfc6598.txt
+   - Microsoft (tracert) e Cisco (traceroute): https://learn.microsoft.com/windows-server/administration/windows-commands/tracert e https://www.cisco.com/c/en/us/support/docs/ip/ip-routed-protocols/22826-traceroute.html
    - RFC 1035 (DNS, tipos de registro, portas): https://www.rfc-editor.org/rfc/rfc1035.html
    - RFC 9110 (HTTP: métodos e classes de status): https://www.rfc-editor.org/rfc/rfc9110.html
    - MDN em português, métodos e códigos HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Methods
@@ -73,11 +76,12 @@ function octetoInteressante(ip, p, alvo) {
 const transporte = {
   id: 'transporte', nome: 'TCP e UDP',
   texto: `<p>A camada de <b>transporte</b> leva os dados de um programa para outro programa, em computadores diferentes. Os dois protocolos principais são o TCP e o UDP.</p>
-    ${tab(['', 'TCP', 'UDP'], [['Conexão', 'Abre uma conexão antes de enviar', 'Envia direto, sem conexão'], ['Entrega', 'Confirma, reenvia o que se perdeu e põe em ordem', 'Não garante entrega nem ordem'], ['Velocidade', 'Mais lento, por causa do controle', 'Mais leve e rápido'], ['Usado em', 'páginas web, e-mail, transferência de arquivos', 'consultas DNS, DHCP, voz e vídeo ao vivo']])}
+    ${tab(['', 'TCP', 'UDP'], [['Conexão', 'Abre uma conexão antes de enviar', 'Envia direto, sem conexão'], ['Entrega', 'Confirma, reenvia o que se perdeu e põe em ordem', 'Não garante entrega nem ordem'], ['Velocidade', 'Mais lento, por causa do controle', 'Mais leve e rápido'], ['Usado em', 'páginas web (HTTP/1.1 e HTTP/2), e-mail, transferência de arquivos', 'consultas DNS, DHCP, voz e vídeo ao vivo']])}
     <h3>O aperto de mão em três vias</h3>
     <p>Antes de mandar dados, o TCP combina a conversa em três mensagens:</p>
     <ul class="fluxo"><li>SYN<small>cliente pede para conectar</small></li><li>SYN-ACK<small>servidor aceita e responde</small></li><li>ACK<small>cliente confirma</small></li></ul>
-    <p>Para encerrar, cada lado manda um <b>FIN</b> e recebe a confirmação (ACK). Cada sentido fecha separadamente.</p>
+    <p>Há uma novidade na web: a versão mais recente do HTTP, a <b>HTTP/3</b>, não usa TCP. Ela roda sobre o <b>QUIC</b>, um protocolo que viaja dentro do UDP e faz ele mesmo a confirmação e o reenvio.</p>
+    <p>Para encerrar uma conexão TCP, cada lado manda um <b>FIN</b> e recebe a confirmação (ACK). Cada sentido fecha separadamente.</p>
     <h3>Portas e socket</h3>
     <p>O endereço IP leva o pacote até o computador. A <b>porta</b> (um número de 0 a 65.535) diz qual programa dentro dele vai receber. A combinação <b>IP + porta</b> é chamada de <b>socket</b>, e uma conexão TCP é identificada pelo par de sockets: o do cliente e o do servidor.</p>
     <p class="regra">TCP: confiável e orientado à conexão. UDP: sem conexão e sem garantia de entrega. Os dois usam portas.</p>`,
@@ -90,7 +94,7 @@ const transporte = {
     ce(2, 'Para encerrar uma conexão TCP, cada lado envia um FIN e recebe a confirmação.', true, ['FIN quer dizer "não tenho mais dados para enviar".', 'Cada sentido da conexão é fechado separadamente, por isso há FIN dos dois lados.']),
     [2, 'Quantas portas existem em cada protocolo de transporte (TCP ou UDP)?', '65.536 (de 0 a 65.535)', [['1.024 (de 0 a 1.023)', 'Essas são só as portas de sistema, as mais conhecidas.'], ['255 (de 1 a 255)', 'A porta tem 16 bits, não 8.'], ['49.152', 'É onde começam as portas dinâmicas.']], ['O campo de porta tem 16 bits.', '2<sup>16</sup> = 65.536 valores, de 0 a 65.535.']],
     [3, 'Pela divisão da IANA, as portas de 49.152 a 65.535 são chamadas de', 'dinâmicas ou privadas', [['de sistema', 'As de sistema vão de 0 a 1.023.'], ['de usuário (registradas)', 'Essas vão de 1.024 a 49.151.'], ['reservadas ao UDP', 'Todas as faixas valem para TCP e para UDP.']], ['0 a 1.023: portas de sistema (as "bem conhecidas").', '1.024 a 49.151: portas de usuário, registradas por aplicações.', '49.152 a 65.535: dinâmicas, usadas como porta de origem temporária pelo cliente.'], 'Sistema até 1.023; usuário até 49.151; o resto é dinâmico.'],
-    [3, 'Um computador abre duas abas no mesmo site HTTPS. Como o sistema separa as respostas de cada aba?', 'Cada conexão usa uma porta de origem diferente no cliente', [['Cada aba usa um endereço IP diferente', 'O computador tem o mesmo IP nas duas abas.'], ['O servidor responde em portas 443 diferentes', 'Existe uma única porta 443 no servidor.'], ['O TCP envia as duas pelo mesmo socket e o navegador adivinha', 'Cada conexão tem o seu par de sockets.']], ['O lado do servidor é igual: IP do site e porta 443.', 'O cliente sorteia uma porta de origem dinâmica para cada conexão.', 'Como o par de sockets é diferente, as respostas não se misturam.']]
+    [3, 'Um computador abre duas conexões TCP ao mesmo tempo com o mesmo site HTTPS. Como o sistema separa as respostas de cada uma?', 'Cada conexão usa uma porta de origem diferente no cliente', [['Cada conexão usa um endereço IP diferente', 'O computador tem o mesmo IP nas duas.'], ['O servidor responde em portas 443 diferentes', 'Existe uma única porta 443 no servidor.'], ['O TCP envia as duas pelo mesmo socket e o navegador adivinha', 'Cada conexão tem o seu par de sockets.']], ['O lado do servidor é igual: IP do site e porta 443.', 'O cliente sorteia uma porta de origem dinâmica para cada conexão.', 'Como o par de sockets é diferente, as respostas não se misturam.']]
   ],
   extra(el) { TI.ordenar(el, 'Abrir e usar uma conexão TCP', ['Cliente envia SYN', 'Servidor responde SYN-ACK', 'Cliente confirma com ACK', 'Os dados são trocados', 'Um lado envia FIN', 'O outro lado confirma e envia o seu FIN']); }
 };
@@ -100,13 +104,13 @@ const transporte = {
 const SERV = [
   [20, 'FTP (dados)', 'TCP', 1], [21, 'FTP (controle)', 'TCP', 1], [22, 'SSH', 'TCP', 1], [23, 'Telnet', 'TCP', 1], [25, 'SMTP', 'TCP', 1],
   [53, 'DNS', 'UDP e TCP', 1], [67, 'DHCP (servidor)', 'UDP', 2], [68, 'DHCP (cliente)', 'UDP', 2], [80, 'HTTP', 'TCP', 1], [110, 'POP3', 'TCP', 1],
-  [143, 'IMAP', 'TCP', 1], [443, 'HTTPS', 'TCP', 1], [465, 'SMTPS (envio de e-mail com TLS)', 'TCP', 3], [587, 'Envio de e-mail (submission)', 'TCP', 3],
+  [143, 'IMAP', 'TCP', 1], [443, 'HTTPS', 'TCP (e UDP, no HTTP/3)', 1], [465, 'SMTPS (envio de e-mail com TLS)', 'TCP', 3], [587, 'Envio de e-mail (submission)', 'TCP', 3],
   [993, 'IMAPS (IMAP com TLS)', 'TCP', 2], [995, 'POP3S (POP3 com TLS)', 'TCP', 2], [3389, 'RDP (Área de Trabalho Remota)', 'TCP', 2]
 ];
 const portasrede = {
   id: 'portasrede', nome: 'Portas e serviços',
   texto: `<p>Cada serviço de rede "escuta" em uma porta combinada. O cliente sabe onde bater porque a porta padrão é pública, registrada pela <b>IANA</b>.</p>
-    ${tab(['Porta', 'Serviço', 'Para quê'], [['20 e 21', 'FTP', 'Transferir arquivos (21 controla, 20 leva os dados)'], ['22', 'SSH', 'Acesso remoto seguro, criptografado'], ['23', 'Telnet', 'Acesso remoto antigo, sem criptografia'], ['25', 'SMTP', 'Enviar e-mail entre servidores'], ['53', 'DNS', 'Traduzir nomes em endereços IP'], ['67 e 68', 'DHCP', 'Entregar IP automaticamente (67 servidor, 68 cliente)'], ['80', 'HTTP', 'Páginas web sem criptografia'], ['110', 'POP3', 'Baixar e-mail'], ['143', 'IMAP', 'Ler e-mail direto no servidor'], ['443', 'HTTPS', 'Páginas web com TLS'], ['3389', 'RDP', 'Área de Trabalho Remota do Windows']])}
+    ${tab(['Porta', 'Serviço', 'Para quê'], [['20 e 21', 'FTP', 'Transferir arquivos (21 controla, 20 leva os dados)'], ['22', 'SSH', 'Acesso remoto seguro, criptografado'], ['23', 'Telnet', 'Acesso remoto antigo, sem criptografia'], ['25', 'SMTP', 'Enviar e-mail entre servidores'], ['53', 'DNS', 'Traduzir nomes em endereços IP'], ['67 e 68', 'DHCP', 'Entregar IP automaticamente (67 servidor, 68 cliente)'], ['80', 'HTTP', 'Páginas web sem criptografia'], ['110', 'POP3', 'Baixar e-mail'], ['143', 'IMAP', 'Ler e-mail direto no servidor'], ['443', 'HTTPS', 'Páginas web com TLS (por TCP ou, no HTTP/3, por UDP)'], ['3389', 'RDP', 'Área de Trabalho Remota do Windows']])}
     <h3>As versões com TLS</h3>
     <p>Alguns serviços ganharam uma porta própria para a versão criptografada: <b>993</b> (IMAP com TLS), <b>995</b> (POP3 com TLS) e <b>465</b> (envio de e-mail com TLS). A porta <b>587</b> é a de envio de e-mail pelo programa do usuário.</p>
     <p class="regra">Porta padrão é combinação, não obrigação: um serviço pode ser configurado em outra porta, mas aí o cliente precisa saber qual é.</p>`,
@@ -307,7 +311,7 @@ const especiais = {
     ${tab(['Bloco', 'Faixa'], [['10.0.0.0/8', '10.0.0.0 a 10.255.255.255'], ['172.16.0.0/12', '172.16.0.0 a 172.31.255.255'], ['192.168.0.0/16', '192.168.0.0 a 192.168.255.255']])}
     <p>Qualquer rede interna pode usar esses endereços sem pedir a ninguém, mas eles <b>não circulam na internet</b>. Para sair, passam pelo NAT do roteador.</p>
     <h3>Outros especiais</h3>
-    <ul><li><b>127.0.0.0/8 (loopback):</b> o próprio computador. O <code>127.0.0.1</code> nunca sai da máquina.</li><li><b>169.254.0.0/16 (link-local):</b> endereço que o aparelho dá a si mesmo quando não consegue um IP. No Windows, é o APIPA.</li><li><b>0.0.0.0:</b> "este host", usado como origem quando o aparelho ainda não tem endereço.</li><li><b>255.255.255.255:</b> broadcast limitado, para todos da rede local. Não passa pelo roteador.</li><li><b>192.0.2.0/24, 198.51.100.0/24 e 203.0.113.0/24:</b> reservados para documentação e exemplos.</li></ul>
+    <ul><li><b>127.0.0.0/8 (loopback):</b> o próprio computador. O <code>127.0.0.1</code> nunca sai da máquina.</li><li><b>169.254.0.0/16 (link-local):</b> endereço que o aparelho dá a si mesmo quando não consegue um IP. No Windows, é o APIPA.</li><li><b>100.64.0.0/10 (compartilhado):</b> usado pelas operadoras no <b>CGNAT</b>, quando vários clientes dividem o mesmo IP público. Se o seu roteador recebeu um endereço dessa faixa, ele não tem um IP público só dele.</li><li><b>0.0.0.0:</b> "este host", usado como origem quando o aparelho ainda não tem endereço.</li><li><b>255.255.255.255:</b> broadcast limitado, para todos da rede local. Não passa pelo roteador.</li><li><b>192.0.2.0/24, 198.51.100.0/24 e 203.0.113.0/24:</b> reservados para documentação e exemplos.</li></ul>
     <p class="regra">Atenção: 172.<b>15</b>.x.x e 172.<b>32</b>.x.x <b>não</b> são privados. O bloco 172 privado vai só de 172.16 a 172.31.</p>`,
   banco: [
     [1, 'Qual destes endereços é privado?', '192.168.0.10', [['8.8.8.8', 'É um endereço público.'], ['200.160.2.3', 'É um endereço público.'], ['172.32.0.1', 'O bloco privado do 172 vai só até 172.31.']], ['Os blocos privados são 10/8, 172.16/12 e 192.168/16.', 'Todo 192.168.x.x é privado.'], 'Privados: 10, 172.16 a 172.31, 192.168.'],
@@ -469,7 +473,7 @@ const arpicmp = {
     <p>O <b>ICMP</b> avisa problemas e faz testes. Ele não transporta dados de aplicação.</p>
     ${tab(['Tipo', 'Mensagem'], ICMP.map(([n, t]) => [n, t]))}
     <p><b>ping</b> envia Echo (tipo 8) e espera Echo Reply (tipo 0): mostra se o destino responde e quanto tempo leva.</p>
-    <p><b>traceroute</b> (no Windows, <code>tracert</code>) descobre o caminho. Ele envia pacotes com TTL 1, 2, 3...; cada roteador que zera o TTL descarta o pacote e devolve um Time Exceeded (tipo 11), revelando quem ele é.</p>
+    <p><b>traceroute</b> (no Windows, <code>tracert</code>) descobre o caminho. Ele envia pacotes com TTL 1, 2, 3...; cada roteador que zera o TTL descarta o pacote e devolve um Time Exceeded (tipo 11), revelando quem ele é. O <code>tracert</code> do Windows usa pacotes ICMP Echo; o <code>traceroute</code> do Linux, por padrão, usa UDP.</p>
     <p class="regra">TTL é um contador: cada roteador tira 1. Se chegar a zero, o pacote morre. Isso impede pacotes rodando em círculo para sempre.</p>`,
   banco: [
     [1, 'Qual protocolo descobre o endereço MAC correspondente a um endereço IP na rede local?', 'ARP', [['DNS', 'Traduz nomes em IP, não IP em MAC.'], ['DHCP', 'Entrega configurações de IP.'], ['ICMP', 'Envia mensagens de controle e erro.']], ['ARP: protocolo de resolução de endereços.', 'Ele pergunta à rede quem tem aquele IP e recebe o MAC como resposta.'], 'DNS: nome → IP. ARP: IP → MAC.'],

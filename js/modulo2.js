@@ -153,7 +153,7 @@ const raid = {
 const placa = {
   id: 'placa', nome: 'Placa-mãe e barramentos',
   texto: `<p>A placa-mãe liga tudo: processador, memória, discos e periféricos.</p>
-    <ul><li><b>Soquete:</b> encaixe do processador. Precisa ser o mesmo modelo do processador (LGA na Intel, AM na AMD).</li><li><b>Slots:</b> encaixes da RAM e das placas de expansão.</li><li><b>Chipset:</b> conjunto de circuitos que controla a comunicação e define o que a placa suporta.</li></ul>
+    <ul><li><b>Soquete:</b> encaixe do processador. Precisa ser do modelo que o processador usa. Os nomes começam, em geral, com LGA na Intel e com AM na AMD (nos PCs comuns).</li><li><b>Slots:</b> encaixes da RAM e das placas de expansão.</li><li><b>Chipset:</b> conjunto de circuitos que controla a comunicação e define o que a placa suporta.</li></ul>
     <h3>Onboard e offboard</h3>
     <p><b>Onboard</b> já vem integrado, custa menos e, no caso do vídeo, usa parte da RAM. <b>Offboard</b> é uma placa separada, encaixada em um slot. A placa de vídeo dedicada tem GPU e memória próprias.</p>
     <h3>Barramentos: as estradas</h3>
@@ -191,7 +191,7 @@ const portas = {
     ce(2, 'A cor azul dentro da porta indica que o conector é do tipo B.', false, ['Tipo (A, B, C) é o formato do conector.', 'A cor costuma indicar a versão: azul é comum no USB 3.0.', 'São duas informações diferentes.'], 'Cor fala de versão. Formato fala de tipo.'),
     [2, 'Qual é a velocidade máxima do USB 2.0?', '480 Mbps', [['12 Mbps', 'É a do USB 1.1.'], ['5 Gbps', 'É a do USB 3.0.'], ['40 Gbps', 'É do USB4.']], ['Guarde a sequência: 1.1 = 12 Mbps, 2.0 = 480 Mbps, 3.0 = 5 Gbps.', 'Atenção à unidade: Mbps é bem menor que Gbps.']],
     [2, 'Qual conexão de vídeo é analógica?', 'VGA', [['HDMI', 'É digital e leva também o som.'], ['DisplayPort', 'É digital e leva também o som.'], ['USB-C', 'Quando leva vídeo, é em formato digital.']], ['O VGA é o conector azul de 15 pinos, mais antigo.', 'Ele transmite sinal analógico e não leva áudio.']],
-    [2, 'Qual impressora consegue imprimir em formulário de várias vias com carbono?', 'Matricial', [['Laser', 'Usa toner e calor, sem impacto no papel.'], ['Jato de tinta', 'Borrifa gotas, sem impacto no papel.'], ['Térmica', 'Aquece um papel especial, sem impacto.']], ['Para passar para a via de baixo é preciso bater no papel.', 'A matricial é a única de impacto: as agulhas batem em uma fita.']],
+    [2, 'Qual impressora consegue imprimir em formulário de várias vias com carbono?', 'Matricial', [['Laser', 'Usa toner e calor, sem impacto no papel.'], ['Jato de tinta', 'Borrifa gotas, sem impacto no papel.'], ['Térmica', 'Aquece um papel especial, sem impacto.']], ['Para passar para a via de baixo é preciso bater no papel.', 'Das quatro opções, só a matricial é de impacto: as agulhas batem em uma fita.']],
     [3, 'Qual tipo de transferência USB é usado para áudio e vídeo em tempo real?', 'Isócrona', [['Bulk (em massa)', 'É para grandes volumes sem urgência, como em pendrives e impressoras.'], ['Interrupção', 'É para poucos dados com resposta rápida, como teclado e mouse.'], ['Controle', 'É para configurar o dispositivo quando ele é conectado.']], ['Áudio e vídeo precisam de ritmo constante, mesmo que se perca um dado.', 'A transferência isócrona reserva banda e não reenvia o que se perdeu.']]
   ]
 };

@@ -35,11 +35,18 @@ Questões novas entram sempre no fim do `banco`: a posição é o código que gu
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
 
+### Módulo 3: Energia e Windows
+- Microsoft, atualizações estendidas do Windows 10 (até 12/10/2027), conferida em 26/12/2026: https://www.microsoft.com/en-us/windows/extended-security-updates
+
 ### Módulo 4: Redes: fundamentos
 - Cisco Networking Academy, curso gratuito Networking Basics (Conceitos Básicos de Redes): https://www.netacad.com/courses/networking-basics
 - ITU-T X.200, modelo de referência OSI: https://www.itu.int/rec/T-REC-X.200-199407-I
 - RFC 1122, camadas da arquitetura da internet: https://www.rfc-editor.org/rfc/rfc1122
 - RFC 894, IP sobre Ethernet: https://www.rfc-editor.org/rfc/rfc894
+- IEEE 802.3dj-2026, Ethernet de 1,6 Tb/s: https://standards.ieee.org/ieee/802.3dj/11115/
+- Cisco, guia do Catalyst 9300 (limites de Cat 5e, 6 e 6A): https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/hardware/install/b_c9300_hig.pdf
+- Cisco, Token Ring: https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1906.html
+- Anatel, Ato 7869/2022 (ONU e ONT): https://informacoes.anatel.gov.br/legislacao/component/content/article/155-atos-de-certificacao-de-produtos/2022/1668-ato-7869
 - IEEE 802.3 Ethernet Working Group: https://www.ieee802.org/3/
 - IEEE 802.3-2022: https://standards.ieee.org/ieee/802.3/10422/
 - IEEE 802.3an (10GBASE-T): https://standards.ieee.org/ieee/802-3an/3560/
@@ -64,6 +71,9 @@ Conferidas em 24/12/2026. Os textos e as questões foram escritos para o app.
 - RFC 9293, TCP: https://www.rfc-editor.org/rfc/rfc9293.html
 - RFC 768, UDP: https://www.rfc-editor.org/rfc/rfc768.html
 - RFC 2131, DHCP: https://www.rfc-editor.org/rfc/rfc2131.html
+- RFC 9114, HTTP/3: https://www.rfc-editor.org/rfc/rfc9114.html
+- RFC 6598, faixa do CGNAT: https://www.rfc-editor.org/rfc/rfc6598.txt
+- Microsoft, tracert: https://learn.microsoft.com/windows-server/administration/windows-commands/tracert
 - RFC 1035, DNS: https://www.rfc-editor.org/rfc/rfc1035.html
 - RFC 9110, HTTP: https://www.rfc-editor.org/rfc/rfc9110.html
 - MDN em português, métodos e status HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Methods e https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status

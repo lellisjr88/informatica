@@ -14,7 +14,7 @@ const TI = (() => {
 
   const memoria = {}; // reserva quando o navegador bloqueia o armazenamento
   const guarda = {
-    get(k, d) { try { return JSON.parse(localStorage.getItem('ti-' + k)) ?? memoria[k] ?? d; } catch (e) { return memoria[k] ?? d; } },
+    get(k, d) { let v = null; try { v = JSON.parse(localStorage.getItem('ti-' + k)); } catch (e) { /* sem armazenamento */ } if (v == null) v = memoria[k]; return v == null ? d : v; }, // sem "??": navegadores antigos não abrem o script
     set(k, v) { memoria[k] = v; try { localStorage.setItem('ti-' + k, JSON.stringify(v)); } catch (e) { } }
   };
 
