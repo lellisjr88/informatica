@@ -20,6 +20,12 @@
    - ITU-T G Suppl. 42 (uso das fibras monomodo G.652 em 1.310 e 1.550 nm, longa distância): https://www.itu.int/rec/T-REC-G.Sup42-201810-I
    - Cisco, guia de cabos do IE3010 (pinos 1, 2, 3 e 6; cabo cruzado troca 1↔3 e 2↔6; Auto-MDIX): https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3010/hardware/installation/guide/IE3010_hig/higcable.pdf
    - Cisco, manual do URWB FM3500 Endo (cores dos pinos T568A e T568B): https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm3500-endo-usermanual.pdf
+   - ABNT NBR 14565:2025, cabeamento estruturado para edifícios comerciais (edição de 11/2025; ficha com escopo e histórico): https://buscanormas.com.br/norma/nbr-14565-cabeamento-estruturado-pra-edificios-comerciais
+   - TIA/EIA-568-B.1 (texto integral de uma edição antiga; dela vêm os 90 m, os 10 m, a estrela e as duas tomadas): https://www.csd.uoc.gr/~hy435/material/TIA-EIA-568-B.1.pdf
+   - NIST e RFC 4949, definições de intranet, extranet e VPN: https://csrc.nist.gov/glossary/term/intranet e https://csrc.nist.gov/glossary/term/extranet
+   - ITU-T G.114, atraso em um sentido (150 e 400 ms; fibra a 5 µs/km; satélite a 36.000 km, 260 ms): https://www.itu.int/rec/T-REC-G.114-200305-I
+   - RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
+   - Microsoft, RTT, goodput e overhead: https://learn.microsoft.com/windows/win32/winsock/network-terminology-2
    - Cisco, guia de cabos Catalyst (quando usar cabo direto ou cruzado): https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html */
 'use strict';
 {
@@ -431,5 +437,286 @@ const transmissao = {
     ['Teclado com fio enviando teclas ao computador', 0, 'O teclado só envia.'], ['Rádio de taxista, em que é preciso apertar para falar', 1, 'Os dois falam, um de cada vez.'], ['Chamada de vídeo', 2, 'Os dois lados enviam e recebem juntos.'], ['TV aberta', 0, 'A emissora só envia.'], ['Computadores ligados a um hub', 1, 'Meio compartilhado: um de cada vez.'], ['Computador ligado a uma porta de switch', 2, 'Caminhos separados para enviar e receber.']]); }
 };
 
-TI.modulo({ n: 4, nome: 'Redes: fundamentos', topicos: [tiposrede, topologias, cabos, fibra, ethernet, osi, tcpip, equipamentos, dominios, transmissao] });
+// ================= INTERNET, INTRANET E EXTRANET =================
+// lugares do desenho: 0 site público, 1 portal do parceiro (extranet), 2 sistema interno (intranet)
+const GENTE = [
+  { n: 'Funcionário no prédio', onde: 'Está ligado à rede da empresa.', a: [1, 1, 1], s: [0, 1, 1],
+    r: 'Está dentro da rede da empresa e tem usuário: chega ao sistema interno, ao portal e, pela internet, aos sites públicos.',
+    q: 'O sistema interno continua abrindo, porque ele está na mesma rede. Só os sites de fora param. A intranet não depende da internet para funcionar dentro do prédio.' },
+  { n: 'Funcionário em casa, sem VPN', onde: 'Usa a internet de casa.', a: [1, 1, 0], s: [1, 0, 0],
+    r: 'Para a empresa, ele é alguém que chega pela internet. Entra no site público e, com login, no portal. O sistema interno não abre: falta a VPN.',
+    q: 'A internet da casa dele funciona, então o site público abre. O que fica na empresa some: não há mais caminho até lá.' },
+  { n: 'Funcionário em casa, com VPN', onde: 'A VPN abre um túnel cifrado até a empresa.', a: [1, 1, 1], s: [1, 0, 0],
+    r: 'A VPN cria um túnel protegido pela internet. O computador passa a acessar a intranet como se estivesse no prédio.',
+    q: 'O túnel da VPN passa pela internet. Sem a internet da empresa, o túnel cai e ele perde o sistema interno.' },
+  { n: 'Fornecedor, com login', onde: 'Trabalha em outra empresa.', a: [1, 1, 0], s: [1, 0, 0],
+    r: 'O login dele vale só para o portal, onde vê os pedidos que lhe interessam. Esse pedaço aberto a parceiros é a extranet. O sistema interno continua fechado.',
+    q: 'Ele acessa o portal pela internet. Sem a internet da empresa, o portal fica fora do ar para ele.' },
+  { n: 'Pessoa sem cadastro', onde: 'Navega de qualquer lugar.', a: [1, 0, 0], s: [1, 0, 0],
+    r: 'Vê só o que é público. O portal pede um login que ela não tem, e o sistema interno nem fica exposto na internet.',
+    q: 'O site público fica hospedado em um provedor, fora da empresa. Por isso continua no ar.' }
+];
+const intranet = {
+  id: 'intranet', nome: 'Internet, intranet e extranet',
+  texto: `<p>Pense em uma loja. A <b>vitrine</b> qualquer pessoa vê da rua. O <b>balcão dos fornecedores</b> só atende quem tem cadastro. O <b>escritório</b> é só dos funcionários. Nas redes, essas três áreas têm nome: internet, extranet e intranet.</p>
+    ${tab(['Rede', 'Quem entra', 'Exemplo'], [['<b>Internet</b>', 'Qualquer pessoa', 'O site da loja, um buscador, um portal de notícias'], ['<b>Extranet</b>', 'Parceiros autorizados: fornecedores, clientes, representantes', 'Portal em que o fornecedor consulta os pedidos'], ['<b>Intranet</b>', 'Só o pessoal da organização', 'Sistema de férias, avisos internos, manuais']])}
+    <p class="regra"><b>Inter</b> = entre redes, aberta a todos. <b>Intra</b> = dentro, só para os de casa. <b>Extra</b> = para fora, mas só para convidados.</p>
+    <h3>1. O que a intranet tem de igual à internet</h3>
+    <p>A tecnologia. A intranet usa os <b>mesmos protocolos</b> (TCP/IP, HTTP, HTTPS) e o mesmo navegador. O funcionário digita um endereço e abre uma página, como em qualquer site.</p>
+    <h3>2. O que ela tem de diferente</h3>
+    <p>O <b>acesso</b>. A intranet é privada: serve ao uso interno da organização e fica fechada para quem é de fora.</p>
+    <h3>3. Onde entra a extranet</h3>
+    <p>Às vezes, alguém de fora precisa de uma parte das informações. Em vez de abrir a intranet inteira, a empresa abre <b>só um pedaço</b>, com controle de acesso, para parceiros de negócio. Esse pedaço é a extranet. Ela continua <b>restrita</b>: extranet não é rede pública.</p>
+    <h3>4. Como entrar estando longe</h3>
+    <p>Quem está em casa pode chegar à intranet por uma <b>VPN</b> (rede privada virtual). Ela cria um <b>túnel</b> protegido por cima da internet. A VPN também serve para ligar as intranets de duas unidades da mesma empresa.</p>
+    <h3>Duas confusões comuns</h3>
+    <ul><li><b>Intranet não é o mesmo que LAN.</b> LAN fala do <b>tamanho</b> da rede. Intranet fala de <b>quem pode usar</b>. Uma intranet pode juntar várias LANs, em cidades diferentes.</li><li><b>A intranet não precisa da internet.</b> Se a internet cair, quem está no prédio continua usando os sistemas que ficam ali.</li></ul>
+    <h3>Em resumo</h3>
+    <p>A tecnologia é a mesma nas três. O que muda é a porta: aberta a todos (internet), aberta a convidados (extranet) ou só para os de casa (intranet).</p>`,
+  banco: [
+    [1, 'Uma rede privada, de uso interno, que utiliza as mesmas tecnologias da internet, é chamada de:', 'Intranet', [['Extranet', 'A extranet é a parte aberta a parceiros de fora.'], ['Internet', 'A internet é pública.'], ['Bluetooth', 'É uma tecnologia sem fio de curto alcance.']], ['"Intra" quer dizer dentro.', 'Rede de uso interno, com TCP/IP e navegador: intranet.']],
+    [1, 'O portal em que os fornecedores de uma empresa entram com login para consultar pedidos é um exemplo de:', 'Extranet', [['Intranet', 'A intranet atende só o pessoal da própria empresa.'], ['Rede pública', 'Há login: só entra quem foi autorizado.'], ['PAN', 'PAN é a rede pessoal, de poucos metros.']], ['Quem acessa é de fora da empresa, mas é um parceiro autorizado.', 'É uma parte da rede aberta para convidados: extranet.']],
+    ce(1, 'A intranet pode ser acessada com um navegador comum, como o usado na internet.', true, ['A intranet usa os mesmos protocolos da web, como o HTTP.', 'Por isso, o mesmo navegador serve para as duas.']),
+    ce(2, 'A intranet não usa os protocolos TCP/IP, porque é uma rede privada.', false, ['Ser privada muda quem pode entrar, não a tecnologia.', 'A intranet usa TCP/IP, como a internet.'], 'Mesma tecnologia, acesso diferente.'),
+    ce(2, 'A diferença entre intranet e extranet é que a extranet é aberta ao público em geral.', false, ['A extranet também é restrita.', 'Ela é aberta só a pessoas de fora que foram autorizadas, como fornecedores e clientes.', 'Aberta ao público em geral é a internet.']),
+    [2, 'A internet da empresa caiu. Um funcionário que está no prédio tenta abrir um sistema da intranet, instalado em um servidor do próprio prédio. O que acontece?', 'O sistema abre normalmente', [['O sistema não abre, pois a intranet depende da internet', 'A intranet funciona dentro da rede da empresa, mesmo sem internet.'], ['O sistema só abre com uma VPN', 'A VPN serve para quem está fora.'], ['O sistema abre só para fornecedores', 'Os fornecedores chegam pela internet, que está fora do ar.']], ['O computador e o servidor estão na mesma rede.', 'O caminho entre eles não passa pela internet.', 'Só os sites de fora deixam de abrir.']],
+    [2, 'Um funcionário precisa usar a intranet da empresa estando em casa. Qual recurso cria um túnel protegido pela internet até a rede da empresa?', 'VPN', [['Hub', 'É um equipamento que repete o sinal na rede local.'], ['Extranet', 'É a parte da rede aberta a parceiros, não um túnel.'], ['Topologia em estrela', 'É o desenho das ligações da rede.']], ['VPN: rede privada virtual.', 'Os dados viajam pela internet, mas dentro de um túnel protegido.']],
+    [3, 'Uma empresa tem lojas em três estados, e todos os funcionários usam o mesmo sistema interno, fechado para quem é de fora. Qual afirmação é correta?', 'É uma intranet, mesmo com as lojas em cidades diferentes', [['É uma extranet, porque as lojas ficam em outras cidades', 'Extranet não depende da distância: é o acesso de parceiros de fora.'], ['Não pode ser intranet, porque intranet é o mesmo que LAN', 'Intranet fala de quem pode usar, não do tamanho da rede.'], ['É uma rede pública, porque usa TCP/IP', 'Usar TCP/IP não torna a rede pública.']], ['Quem usa? Só os funcionários.', 'Então é intranet. A distância entre as lojas não muda isso.'], 'Intranet responde "quem entra". LAN e WAN respondem "que tamanho tem".'],
+    [3, 'A empresa quer que os clientes acompanhem os próprios pedidos, sem ver a folha de pagamento nem os documentos internos. O que ela deve fazer?', 'Criar uma extranet só com a parte dos pedidos', [['Dar aos clientes o acesso completo à intranet', 'Eles veriam informações internas.'], ['Publicar todos os pedidos em um site aberto', 'Qualquer pessoa veria os dados dos clientes.'], ['Trocar o TCP/IP por outro protocolo', 'O protocolo não define quem tem acesso.']], ['Clientes são pessoas de fora, mas conhecidas.', 'Abre-se só o pedaço de que eles precisam, com login.', 'Isso é uma extranet.']]
+  ],
+  extra(el) {
+    let g = 0, caiu = false;
+    const LUG = [['Site público', 'internet', 16], ['Portal do parceiro', 'extranet', 72], ['Sistema interno', 'intranet', 126]];
+    el.innerHTML = `<h2>Quem consegue entrar?</h2><p class="dica">Escolha uma pessoa e veja o que ela acessa. Depois, derrube a internet da empresa.</p>
+      <div class="chips">${GENTE.map((p, i) => `<button type="button" data-k="${i}">${p.n}</button>`).join('')}</div>
+      <div class="fig"></div><div class="acts"><button type="button" class="btn cai">Derrubar a internet da empresa</button><button type="button" class="btn ok">Consertar</button></div><div class="saida" aria-live="polite"></div>`;
+    const des = () => {
+      const p = GENTE[g], ac = caiu ? p.s : p.a;
+      el.querySelectorAll('.chips button').forEach((b, i) => b.setAttribute('aria-pressed', i === g));
+      el.querySelector('.fig').innerHTML = `<svg viewBox="0 0 320 196" role="img" aria-label="${p.n}: ${LUG.map((l, i) => l[0] + (ac[i] ? ' abre' : ' não abre')).join(', ')}" style="width:100%;max-width:460px;display:block;margin:14px auto;color:var(--ink)">
+        <rect x="${g ? 150 : 4}" y="66" width="${g ? 164 : 310}" height="124" rx="10" fill="var(--bg)" stroke="${caiu ? 'var(--bad)' : 'var(--line)'}" stroke-width="2"${caiu ? ' stroke-dasharray="6 5"' : ''}/>
+        ${LUG.map(([t, r, y], i) => `<path d="M58 98 L160 ${y + 22}" stroke="${ac[i] ? 'var(--ok)' : 'var(--bad)'}" stroke-width="3" fill="none"${ac[i] ? '' : ' stroke-dasharray="5 6"'}/>
+          <rect x="160" y="${y}" width="146" height="44" rx="7" fill="${ac[i] ? 'var(--okbg)' : 'var(--badbg)'}" stroke="${ac[i] ? 'var(--ok)' : 'var(--bad)'}" stroke-width="2"/>
+          <text x="169" y="${y + 19}" font-size="13" font-weight="800" fill="currentColor">${t}</text><text x="169" y="${y + 35}" font-size="12" fill="currentColor">${r}</text>
+          <text x="294" y="${y + 29}" font-size="19" font-weight="800" text-anchor="middle" fill="${ac[i] ? 'var(--ok)' : 'var(--bad)'}">${ac[i] ? '✓' : '✗'}</text>`).join('')}
+        <text x="${g ? 158 : 14}" y="186" font-size="11" fill="currentColor">Empresa</text>
+        <circle cx="34" cy="82" r="11" fill="var(--acc)"/><path d="M14 122 a20 20 0 0 1 40 0 z" fill="var(--acc)"/></svg>`;
+      el.querySelector('.saida').innerHTML = `<b>${p.n}</b><p>${p.onde}${caiu ? ' <b>A internet da empresa caiu.</b>' : ''}</p><p>${caiu ? p.q : p.r}</p>`;
+    };
+    el.querySelector('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { g = +b.dataset.k; des(); } };
+    el.querySelector('.cai').onclick = () => { caiu = true; des(); };
+    el.querySelector('.ok').onclick = () => { caiu = false; des(); };
+    des();
+  }
+};
+
+// ================= CABEAMENTO ESTRUTURADO =================
+// estados de cada computador: 2 tudo funciona, 1 funciona em parte, 0 sem rede. Ordem: andar 3, andar 2, térreo.
+const PREDIO = {
+  nada: { t: 'Tudo funcionando', m: 'Toque em um botão para simular uma falha. Repare em quais computadores são atingidos: é essa a pista que o técnico usa.' },
+  horizontal: { t: 'Cabo horizontal rompido', m: 'Só um computador saiu. O cabo horizontal vai da sala de telecomunicações até uma única tomada.', p: 'Um ponto só: teste o cabo da mesa, depois a tomada, o cabo da parede e a porta no patch panel e no switch.' },
+  andar: { t: 'Switch do 3º andar desligado', m: 'O 3º andar inteiro ficou sem rede. Todos os cabos daquele andar terminam na mesma sala. Os outros andares nem percebem.', p: 'Um andar inteiro, sem nem falar entre si: olhe a sala de telecomunicações daquele andar (energia e switch).' },
+  backbone: { t: 'Backbone do 2º andar rompido', m: 'No 2º andar, os computadores ainda conversam entre si, porque o switch do andar está ligado. Mas o andar ficou isolado: sem servidores e sem internet.', p: 'Um andar que conversa por dentro, mas não sai dele: olhe o cabo do backbone e as portas nas duas pontas.' },
+  er: { t: 'Sala de equipamentos sem energia', m: 'O térreo, ligado direto nessa sala, ficou sem rede. O 2º e o 3º andar só conversam cada um por dentro. Servidores e internet sumiram para todos.', p: 'O prédio todo afetado: comece pela sala de equipamentos. Por isso ela costuma ter nobreak.' },
+  operadora: { t: 'Cabo da operadora rompido', m: 'A rede interna continua inteira: impressoras, arquivos e sistemas do prédio funcionam. Só a internet caiu.', p: 'Tudo interno funciona, só falta a internet: o problema está na entrada do edifício ou na operadora.' }
+};
+const estados = (f, alvo) => [0, 1, 2].map(a => [0, 1, 2].map(k =>
+  f === 'horizontal' ? (a * 3 + k === alvo ? 0 : 2) : f === 'andar' ? (a === 0 ? 0 : 2) : f === 'backbone' ? (a === 1 ? 1 : 2) : f === 'er' ? (a === 2 ? 0 : 1) : f === 'operadora' ? 1 : 2));
+function desenhaPredio(f, alvo) {
+  const est = estados(f, alvo), Y = [8, 90, 172], ruim = c => c ? 'stroke="var(--bad)" stroke-dasharray="6 5"' : 'stroke="currentColor"';
+  const PX = [176, 226, 276], COR3 = ['var(--bad)', 'var(--dif)', 'var(--ok)'], FUN = ['var(--badbg)', 'var(--difbg)', 'var(--okbg)'];
+  const salas = [['TR', '3º'], ['TR', '2º'], ['ER', 'térreo']];
+  return `<svg viewBox="0 0 320 262" role="img" aria-label="Prédio de três andares. ${PREDIO[f].t}." style="width:100%;max-width:520px;display:block;margin:14px auto;color:var(--ink)">
+    ${Y.map(y => `<rect x="62" y="${y}" width="254" height="78" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>`).join('')}
+    <path d="M36 228 H78" stroke-width="3" fill="none" ${ruim(f === 'operadora')}/>
+    <path d="M84 196 V44 H94" stroke-width="5" fill="none" ${ruim(false)}/><path d="M112 196 V152" stroke-width="5" fill="none" ${ruim(f === 'backbone')}/>
+    ${[0, 1, 2].map(a => PX.map((x, k) => { const y = Y[a], n = a * 3 + k, yc = y + 16 + k * 6; return `<path d="M${a === 2 ? 134 : 130} ${y + 30 + k * 7} H${146 + k * 6} V${yc} H${x + 17} V${y + 44}" stroke-width="2" fill="none" ${ruim(f === 'horizontal' && n === alvo)}/>`; }).join('')).join('')}
+    ${salas.map(([s, t], a) => { const off = (a === 2 && f === 'er') || (a === 0 && f === 'andar'), y = Y[a] + 24, x = a === 2 ? 76 : 94, w = a === 2 ? 58 : 36; return `<rect x="${x}" y="${y}" width="${w}" height="${a === 2 ? 44 : 38}" rx="5" fill="${off ? 'var(--bad)' : 'var(--acc)'}"/><text x="${x + w / 2}" y="${y + (a === 2 ? 28 : 25)}" font-size="15" font-weight="800" text-anchor="middle" fill="var(--sobre)">${s}</text>`; }).join('')}
+    <rect x="3" y="210" width="50" height="36" rx="5" fill="var(--sup)" stroke="${f === 'operadora' ? 'var(--bad)' : 'currentColor'}" stroke-width="2"/><text x="28" y="233" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">Rua</text>
+    ${['3º', '2º', 'Térreo'].map((t, a) => `<text x="312" y="${Y[a] + 13}" font-size="11" text-anchor="end" fill="currentColor">${t}</text>`).join('')}
+    ${[0, 1, 2].map(a => PX.map((x, k) => { const e = est[a][k], y = Y[a] + 44; return `<rect x="${x}" y="${y}" width="34" height="22" rx="4" fill="${FUN[e]}" stroke="${COR3[e]}" stroke-width="2"/><text x="${x + 17}" y="${y + 16}" font-size="15" font-weight="800" text-anchor="middle" fill="${COR3[e]}">${['✗', '!', '✓'][e]}</text><path d="M${x + 8} ${y + 27} H${x + 26}" stroke="${COR3[e]}" stroke-width="3"/>`; }).join('')).join('')}</svg>`;
+}
+const nM = n => fmt(n) + ' m';
+// h: cabo fixo; r: cordão do rack; m: cordão da mesa (até 5 m)
+function lance(h, r, m) {
+  const c = r + m, t = h + c, p = [];
+  if (h > 90) p.push(`O cabo horizontal tem ${nM(h)}: passou dos 90 m.`);
+  if (c > 10) p.push(`Os cordões somam ${nM(r)} + ${nM(m)} = ${nM(c)}: passaram dos 10 m.`);
+  if (m > 5) p.push(`O cordão da mesa tem ${nM(m)}: a regra geral é de até 5 m.`);
+  return { t, c, p };
+}
+const estruturado = {
+  id: 'estruturado', nome: 'Cabeamento estruturado',
+  texto: `<p>Imagine um prédio em que cada sala passou o próprio cabo, do jeito que deu. Alguém muda de mesa e é preciso furar a parede de novo. Um ponto para de funcionar e ninguém sabe qual dos cabos é o dele.</p>
+    <p>O <b>cabeamento estruturado</b> resolve isso: é uma instalação <b>planejada e padronizada</b>, igual para qualquer uso. A mesma tomada pode servir a um computador, um telefone IP, uma câmera ou um ponto de Wi-Fi. Mudou a mesa? Troca-se um cordão no armário, sem mexer na parede.</p>
+    <h3>O caminho do cabo, da rua até a mesa</h3>
+    <p>São seis partes. Siga na ordem:</p>
+    <ol><li><b>Entrada do edifício</b> (EF, <i>Entrance Facility</i>): onde chegam os cabos da operadora e de outros prédios.</li><li><b>Sala de equipamentos</b> (ER, <i>Equipment Room</i>): o centro da rede do prédio, com os equipamentos principais, como roteador, switch principal e servidores.</li><li><b>Backbone</b>, ou cabeamento vertical: a "espinha dorsal". Liga a sala de equipamentos às salas de cada andar.</li><li><b>Sala de telecomunicações</b> (TR, <i>Telecommunications Room</i>): fica no andar. Recebe o backbone de um lado e distribui os cabos do andar do outro. Pode ser só um armário.</li><li><b>Cabeamento horizontal:</b> os cabos fixos que vão da sala do andar até as tomadas.</li><li><b>Área de trabalho</b> (WA, <i>Work Area</i>): da tomada até o equipamento da pessoa.</li></ol>
+    <p class="regra"><b>Backbone</b> liga <b>salas</b> entre si. <b>Horizontal</b> liga a sala do andar às <b>tomadas</b>. Os nomes vêm da função: um backbone pode até correr deitado, entre dois prédios.</p>
+    <h3>A regra dos 90 + 10</h3>
+    <p>O par trançado vai até 100 metros. No cabeamento estruturado, esses 100 são divididos assim:</p>
+    ${tab(['Trecho', 'Limite'], [['Cabo horizontal, fixo na parede', '<b>90 m</b>'], ['Cordões das duas pontas, somados (armário + mesa)', '<b>10 m</b>'], ['Total, do switch ao computador: o <b>canal</b>', '<b>100 m</b>']])}
+    <p>A parte fixa, sem os cordões, chama-se <b>enlace permanente</b>. E cada tomada tem o <b>próprio cabo</b> até a sala do andar: a topologia é em <b>estrela</b>. Não se emenda cabo horizontal de cobre para "puxar mais um ponto".</p>
+    <h3>As peças</h3>
+    <ul><li><b>Patch panel:</b> painel em que terminam os cabos que vêm da parede. É <b>passivo</b>: não tem energia e não decide nada, só organiza.</li><li><b>Patch cord:</b> o cordão curto e flexível. Liga o patch panel ao switch e a tomada ao computador.</li><li><b>Tomada de telecomunicações:</b> o ponto na parede ou no piso. O padrão pede <b>no mínimo duas</b> por área de trabalho.</li><li><b>Rack:</b> o armário em que tudo isso é parafusado.</li></ul>
+    <p>Não confunda: o <b>switch</b> é ativo e encaminha os quadros. O <b>patch panel</b> só liga um cabo a outro.</p>
+    <h3>As normas</h3>
+    ${tab(['Norma', 'De onde é'], [['ABNT NBR 14565 (edição atual: 2025)', 'Brasil, edifícios comerciais'], ['ABNT NBR 16264', 'Brasil, residências'], ['ANSI/TIA-568', 'Estados Unidos; é a mais citada, e dela vêm o T568A e o T568B'], ['ISO/IEC 11801', 'Internacional']])}
+    <p>A norma brasileira chama de <b>distribuidor</b> cada ponto em que os cabos se encontram: de <b>campus</b> (CD), de <b>edifício</b> (BD) e de <b>piso</b> (FD). Do distribuidor de piso, o cabo segue até a <b>tomada</b> (TO).</p>
+    <h3>Em resumo</h3>
+    <p>Rua → entrada → sala de equipamentos → backbone → sala do andar → horizontal → mesa. No horizontal, 90 m fixos mais 10 m de cordões. Cada tomada com o seu cabo, em estrela.</p>`,
+  banco: [
+    [1, 'Qual é a principal ideia do cabeamento estruturado?', 'Uma instalação padronizada, que serve a vários usos e facilita mudanças', [['Um cabo diferente para cada tipo de equipamento', 'É o contrário: a mesma estrutura atende dados, voz e imagem.'], ['Uma rede sem nenhum cabo', 'Isso é a rede sem fio.'], ['Um único cabo compartilhado por todos', 'Isso é a topologia em barramento.']], ['Os cabos seguem um padrão, com pontos já previstos.', 'Mudou o uso ou a mesa? Troca-se um cordão, sem refazer a instalação.']],
+    [1, 'Qual parte do cabeamento liga a sala de telecomunicações do andar às tomadas das mesas?', 'Cabeamento horizontal', [['Backbone', 'O backbone liga as salas entre si.'], ['Entrada do edifício', 'É onde chegam os cabos da operadora.'], ['Patch panel', 'É o painel em que os cabos terminam, não um trecho de cabo.']], ['Da sala do andar até a tomada: horizontal.', 'Da tomada até o computador já é a área de trabalho.']],
+    [1, 'Qual parte do cabeamento liga a sala de equipamentos às salas de cada andar?', 'Backbone', [['Cabeamento horizontal', 'Ele vai da sala do andar até as tomadas.'], ['Patch cord', 'É um cordão curto, usado nas pontas.'], ['Área de trabalho', 'É o trecho da tomada até o equipamento da pessoa.']], ['Backbone quer dizer espinha dorsal.', 'Ele é também chamado de cabeamento vertical.'], 'Backbone: sala com sala. Horizontal: sala com tomada.'],
+    [2, 'Qual é o comprimento máximo do cabo horizontal, sem contar os cordões?', '90 metros', [['100 metros', 'Esse é o limite do canal, já com os cordões.'], ['10 metros', 'Esse é o limite dos cordões somados.'], ['185 metros', 'Esse era o limite do coaxial fino, o 10BASE2.']], ['Total do canal: 100 m.', 'Reservam-se 10 m para os cordões das duas pontas.', '100 − 10 = 90 m para o cabo fixo.'], '90 fixos + 10 de cordões = 100.'],
+    ce(2, 'O patch panel é um equipamento ativo, que lê o endereço MAC e encaminha os quadros.', false, ['Quem lê o MAC e encaminha os quadros é o switch.', 'O patch panel é passivo: não usa energia e só liga um cabo a outro.']),
+    [2, 'Qual é a topologia do cabeamento horizontal?', 'Estrela', [['Barramento', 'As tomadas não dividem um mesmo cabo.'], ['Anel', 'Os cabos não fecham um círculo.'], ['Malha', 'As tomadas não são ligadas umas às outras.']], ['Cada tomada tem o próprio cabo até a sala do andar.', 'Os cabos partem todos do mesmo ponto: estrela.']],
+    [2, 'Um funcionário mudou de sala, e a nova mesa já tem tomada de rede. O que normalmente basta fazer na sala de telecomunicações?', 'Ligar um patch cord entre a porta da nova tomada e o switch', [['Passar um novo cabo pela parede', 'O cabo da nova tomada já está instalado.'], ['Trocar o backbone do andar', 'O backbone atende o andar todo e não muda.'], ['Trocar o patch panel por um hub', 'Um não substitui o outro.']], ['A nova tomada já tem um cabo que termina no patch panel.', 'Falta só ligar aquela porta ao switch, com um cordão.']],
+    [2, 'Qual norma brasileira trata do cabeamento estruturado para edifícios comerciais?', 'ABNT NBR 14565', [['ANSI/TIA-568', 'É a norma dos Estados Unidos.'], ['ISO/IEC 11801', 'É a norma internacional.'], ['IEEE 802.11', 'É o padrão das redes Wi-Fi.']], ['Norma brasileira: ABNT NBR.', 'A 14565 é a dos edifícios comerciais; a 16264, a das residências.']],
+    [3, 'Todos os computadores do 2º andar conversam entre si, mas nenhum alcança os servidores nem a internet. Os outros andares estão normais. Onde está o defeito mais provável?', 'No backbone que liga o 2º andar à sala de equipamentos', [['No cabo horizontal de um dos computadores', 'Isso derrubaria um computador só.'], ['Na linha da operadora', 'Isso deixaria todos os andares sem internet, mas com os servidores.'], ['No switch do 2º andar, que está sem energia', 'Sem o switch, eles nem conversariam entre si.']], ['Eles conversam entre si: o switch do andar funciona.', 'O andar inteiro não sai: o problema está na ligação do andar com o resto.', 'Essa ligação é o backbone.']],
+    [3, 'O que é o enlace permanente?', 'A parte fixa: do patch panel até a tomada, sem os cordões das pontas', [['Todo o caminho do switch ao computador, com os cordões', 'Esse é o canal.'], ['A ligação da operadora com o edifício', 'Essa chega pela entrada do edifício.'], ['A ligação sem fio entre dois prédios', 'O nome se refere ao cabeamento.']], ['Permanente é o que fica instalado e não se mexe.', 'Com os cordões das duas pontas, passa a se chamar canal.']],
+    [3, 'Na norma brasileira, o que é o distribuidor de piso (FD)?', 'O ponto do andar de onde saem os cabos para as tomadas', [['O ponto que liga os vários prédios de um campus', 'Esse é o distribuidor de campus (CD).'], ['O ponto central de um edifício', 'Esse é o distribuidor de edifício (BD).'], ['A tomada em que o usuário liga o computador', 'Essa é a tomada de telecomunicações (TO).']], ['CD: campus. BD: edifício. FD: piso (andar).', 'Do FD sai o cabeamento horizontal até as tomadas (TO).']]
+  ],
+  geradores: [
+    nv => {
+      const caso = nv === 1 ? pick(['ok', 'h']) : pick(['ok', 'h', 'c']); let h, r, m;
+      if (caso === 'ok') { h = nv === 3 ? rnd(86, 90) : rnd(40, 85); r = rnd(1, 5); m = rnd(2, 5); }
+      else if (caso === 'h') { h = rnd(91, 95); r = rnd(1, 2); m = rnd(1, 3); }
+      else { h = rnd(50, 80); m = rnd(3, 5); r = rnd(11 - m, 14 - m); }
+      const { t, c } = lance(h, r, m), op = {
+        ok: ['Sim, está dentro dos limites', caso === 'h' ? `O cabo fixo tem ${nM(h)}, e o limite dele é 90 m.` : `Os cordões somam ${nM(c)}, e o limite deles é 10 m.`],
+        h: ['Não: o cabo horizontal passa de 90 m', `O cabo fixo tem ${nM(h)}: está dentro dos 90 m.`],
+        c: ['Não: os cordões somados passam de 10 m', `Os cordões somam ${nM(c)}: estão dentro dos 10 m.`] };
+      return { nv, q: `Um ponto de rede tem ${nM(h)} de cabo horizontal, um cordão de ${nM(r)} no armário e outro de ${nM(m)} na mesa. Ele respeita os limites do cabeamento estruturado?`, certa: op[caso][0],
+        erradas: Object.keys(op).filter(k => k !== caso).map(k => op[k]).concat([['Não: o total precisa ficar abaixo de 50 m', 'O limite do canal é de 100 m, não de 50 m.']]),
+        passos: [`Cabo fixo: ${nM(h)}. Limite: 90 m. ${h <= 90 ? 'Está certo.' : '<mark>Passou.</mark>'}`, `Cordões: ${r} + ${m} = ${nM(c)}. Limite: 10 m. ${c <= 10 ? 'Está certo.' : '<mark>Passou.</mark>'}`, caso === 'ok' ? `Total do canal: ${h} + ${c} = ${nM(t)}, dentro dos 100 m.` : `O total é ${nM(t)}${t <= 100 ? ', menor que 100 m, mas' : '. Além disso,'} cada parte tem o seu limite.`], mac: '90 fixos + 10 de cordões = 100.' };
+    }
+  ],
+  extra(el) {
+    el.innerHTML = `<h2>Simule uma falha no prédio</h2><p class="dica">ER é a sala de equipamentos; TR, a sala de telecomunicações do andar. Quebre uma parte e veja quem para.</p>
+      <div class="fig"></div><p class="dica" style="text-align:center"><b>✓</b> tudo funciona · <b>!</b> funciona em parte · <b>✗</b> sem rede</p>
+      <div class="chips">${[['horizontal', 'Romper um cabo horizontal'], ['andar', 'Desligar o switch do 3º andar'], ['backbone', 'Romper o backbone do 2º andar'], ['er', 'Desligar a sala de equipamentos'], ['operadora', 'Romper o cabo da operadora']].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+      <div class="acts"><button type="button" class="btn ok">Consertar</button></div><div class="saida" aria-live="polite"></div>
+      <h2 style="font-size:22px;margin:26px 0 8px">Este ponto passa?</h2><p class="dica">Mude os comprimentos e confira a regra dos 90 + 10.</p>
+      <div class="form">${[['h', 'Cabo horizontal', 20, 110, 85], ['r', 'Cordão do armário', 1, 15, 3], ['m', 'Cordão da mesa', 1, 15, 4]].map(([k, t, a, b, v]) => `<label>${t}: <span class="v${k}"></span><input type="range" class="i${k}" min="${a}" max="${b}" value="${v}" style="padding:0;border:0;background:none;accent-color:var(--acc)"></label>`).join('')}</div>
+      <div class="saida res" aria-live="polite"></div>`;
+    let f = 'nada', alvo = 0;
+    const des = () => {
+      el.querySelector('.fig').innerHTML = desenhaPredio(f, alvo);
+      el.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === f));
+      const P = PREDIO[f]; el.querySelector('.saida').innerHTML = `<b>${P.t}</b><p>${P.m}</p>${P.p ? `<p><b>Pista para o técnico:</b> ${P.p}</p>` : ''}`;
+    };
+    el.querySelector('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { f = b.dataset.k; alvo = rnd(0, 8); des(); } };
+    el.querySelector('.ok').onclick = () => { f = 'nada'; des(); };
+    const mede = () => {
+      const [h, r, m] = ['h', 'r', 'm'].map(k => { const v = +el.querySelector('.i' + k).value; el.querySelector('.v' + k).textContent = nM(v); return v; }), x = lance(h, r, m);
+      el.querySelector('.res').innerHTML = `<b>${x.p.length ? 'Não passa' : 'Passa'}</b><p>${h} (fixo) + ${r} (armário) + ${m} (mesa) = <b>${nM(x.t)}</b> de canal.</p>${x.p.length ? x.p.map(p => `<p>✗ ${p}</p>`).join('') + (h > 90 ? '<p>Saída: aproximar a sala de telecomunicações, criar outra no andar ou usar fibra.</p>' : '') : '<p>✓ Cabo fixo até 90 m e cordões até 10 m.</p>'}`;
+    };
+    el.querySelector('.form').addEventListener('input', mede);
+    des(); mede();
+  }
+};
+
+// ================= BANDA E LATÊNCIA =================
+// pings de exemplo, em ms (ida e volta); null = pacote perdido. Notas: 2 bom, 1 regular, 0 ruim
+const CENA = {
+  normal: { t: 'Fibra, sem problemas', banda: 300, ping: [12, 13, 12, 14, 12, 13, 12, 13, 14, 12],
+    m: 'Tempos baixos, parecidos entre si e nenhum pacote perdido. É o que se espera de uma boa conexão.',
+    u: [[2, 'A banda é larga.'], [2, 'A resposta chega rápido.'], [2, 'Som e imagem chegam no ritmo certo.'], [2, 'O comando responde na hora.']] },
+  fila: { t: 'Rede congestionada', banda: 300, ping: [38, 95, 60, 182, 74, 141, 55, 210, 88, 122],
+    m: 'Alguém está enviando muita coisa ao mesmo tempo. Os pacotes esperam na fila do roteador. O plano continua o mesmo, mas a latência sobe e passa a variar: isso é o <b>jitter</b>.',
+    u: [[1, 'Divide a banda com os outros usos.'], [1, 'Demora mais para começar a abrir.'], [0, 'O som picota, porque os pacotes chegam fora do ritmo.'], [0, 'O personagem "pula" na tela.']] },
+  perda: { t: 'Wi-Fi com interferência', banda: 40, ping: [14, 62, null, 18, 95, null, 15, 41, 22, null],
+    m: 'Parte dos pacotes se perde no ar. O que se perde precisa ser enviado de novo ou simplesmente faz falta. Antes de culpar a operadora, teste com cabo.',
+    u: [[1, 'Chega inteiro, mas mais devagar: o TCP reenvia o que se perdeu.'], [1, 'Algumas partes demoram.'], [0, 'A imagem congela: não dá tempo de reenviar.'], [0, 'Alguns comandos somem.']] },
+  satelite: { t: 'Satélite geoestacionário', banda: 100, ping: [604, 598, 610, 601, 606, 599, 603, 611, 600, 605],
+    m: 'O satélite fica a cerca de 36 mil km de altura. Só a viagem pelo espaço leva uns 260 ms para ir e outros 260 ms para voltar. A banda é boa, mas a latência é alta, e <b>aumentar a banda não resolve</b>.',
+    u: [[2, 'Depois que começa, segue bem: aqui vale a banda.'], [1, 'Cada pedido espera mais de meio segundo.'], [1, 'Funciona, mas um fala por cima do outro.'], [0, 'O comando chega tarde demais.']] }
+};
+const USOS = ['Baixar um filme', 'Abrir uma página', 'Chamada de vídeo', 'Jogo on-line'], NOTA = [['Ruim', 'var(--bad)', '✗'], ['Regular', 'var(--dif)', '!'], ['Bom', 'var(--ok)', '✓']];
+const tempoTxt = s => { if (s < 1) return `${fmt(s)} segundo`; if (s < 60) return `${fmt(s, 1)} segundo${s >= 2 ? 's' : ''}`; const t = Math.round(s), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), g = t % 60; return [h && `${h} h`, m && `${m} min`, g && `${g} s`].filter(Boolean).join(' '); };
+const desempenho = {
+  id: 'desempenho', nome: 'Banda e latência',
+  texto: `<p>Você contratou uma internet "de 500 mega" e, mesmo assim, a chamada de vídeo trava. Como pode? É que "velocidade" mistura duas coisas diferentes. Pense em uma <b>estrada</b>:</p>
+    <ul><li>O <b>número de faixas</b> diz quantos carros passam ao mesmo tempo. Na rede, é a <b>largura de banda</b>.</li><li>O <b>tempo de viagem</b> diz quanto cada carro demora para chegar. Na rede, é a <b>latência</b>.</li></ul>
+    <p>Abrir mais faixas deixa passar mais carros, mas não encurta a viagem.</p>
+    <p class="regra"><b>Banda</b> é <b>quanto</b> cabe por segundo. <b>Latência</b> é <b>quanto tempo</b> demora para chegar.</p>
+    <h3>1. Largura de banda</h3>
+    <p>É a capacidade máxima da ligação, medida em <b>bits por segundo</b>: Mb/s (milhões) ou Gb/s (bilhões). O "500 mega" do plano são 500 Mb/s.</p>
+    <p><i>Em cabos e no rádio, "banda" também pode ser uma faixa de frequências, medida em hertz: o cabo Cat 6, por exemplo, é de 250 MHz. A ideia é parecida: faixa maior, mais dados por segundo.</i></p>
+    <h3>2. Bits e bytes: divida por 8</h3>
+    <p>O plano é vendido em <b>bits</b> (b minúsculo). O tamanho dos arquivos aparece em <b>bytes</b> (B maiúsculo). Um byte tem 8 bits. Então:</p>
+    <p>500 Mb/s ÷ 8 = <b>62,5 MB/s</b>. Um arquivo de 625 MB leva, no melhor caso, 625 ÷ 62,5 = <b>10 segundos</b>.</p>
+    <h3>3. Vazão: o que passa de verdade</h3>
+    <p>A <b>vazão</b> (<i>throughput</i>) é quanto a rede entrega na prática. Ela fica abaixo da banda, porque o caminho é dividido com outras pessoas, há erros e parte dos dados são cabeçalhos. A banda é o limite da estrada; a vazão é o trânsito do dia.</p>
+    <h3>4. Latência</h3>
+    <p>É o tempo que o dado leva da origem ao destino, em <b>milissegundos</b> (ms). O <b>ping</b> mede a <b>ida e a volta</b> (RTT). De onde vem a demora:</p>
+    <ul><li><b>Distância:</b> na fibra, a luz leva cerca de 5 ms para cada 1.000 km, só na ida.</li><li><b>Filas:</b> o pacote espera a vez nos roteadores cheios.</li><li><b>Equipamentos:</b> cada um no caminho gasta um tempinho para tratar o pacote.</li><li><b>Envio:</b> o tempo de colocar todos os bits na linha. É só aqui que a banda ajuda.</li></ul>
+    <h3>5. Jitter e perda</h3>
+    <ul><li><b>Jitter:</b> a <b>variação</b> da latência. Se um pacote leva 20 ms e o seguinte leva 200 ms, a voz picota, mesmo com a média boa.</li><li><b>Perda de pacotes:</b> os que não chegaram. Em um download, são reenviados. Em uma conversa ao vivo, não dá tempo.</li></ul>
+    <h3>Quem precisa de quê</h3>
+    ${tab(['Uso', 'O que pesa mais'], [['Baixar arquivos grandes', 'Banda'], ['Chamadas de voz e vídeo', 'Latência baixa, pouco jitter e pouca perda'], ['Jogos on-line', 'Latência baixa e estável; gastam pouca banda']])}
+    <p>Para conversas, a ITU recomenda até <b>150 ms</b> em cada sentido para que quase ninguém note o atraso. E recomenda não planejar redes com mais de 400 ms.</p>
+    <h3>Em resumo</h3>
+    <p>Banda é capacidade, vazão é o que passa de fato, latência é a demora, jitter é a demora que varia. Para saber em quantos segundos um arquivo chega: multiplique os megabytes por 8 e divida pelos Mb/s.</p>`,
+  banco: [
+    [1, 'O que é a largura de banda de uma conexão?', 'A quantidade máxima de dados que ela transmite por segundo', [['O tempo que um pacote leva para chegar', 'Essa é a latência.'], ['A distância máxima do cabo', 'É uma medida em metros, sem relação com o nome.'], ['A quantidade de computadores ligados', 'Mais computadores dividem a banda, mas não a definem.']], ['Banda é capacidade.', 'Mede-se em bits por segundo: Mb/s, Gb/s.']],
+    [1, 'O tempo que um dado leva para ir da origem ao destino é chamado de:', 'Latência', [['Largura de banda', 'É a capacidade por segundo.'], ['Vazão', 'É a quantidade entregue por segundo.'], ['Topologia', 'É o desenho das ligações da rede.']], ['Latência é demora, medida em milissegundos.']],
+    ce(1, 'Contratar um plano com mais megabits sempre diminui a latência.', false, ['Mais banda deixa passar mais dados ao mesmo tempo.', 'A distância e os equipamentos do caminho continuam os mesmos.', 'É como abrir mais faixas: a viagem não fica mais curta.']),
+    [2, 'O que o comando ping mostra, em milissegundos?', 'O tempo de ida e volta até o destino', [['O tempo só de ida', 'O ping conta também a volta da resposta.'], ['A largura de banda do plano', 'O ping não mede a capacidade.'], ['O tamanho do arquivo baixado', 'O ping não baixa arquivos.']], ['O ping envia uma mensagem e espera a resposta.', 'O tempo total é o RTT: ida mais volta.']],
+    [2, 'O que é jitter?', 'A variação da latência entre os pacotes', [['A quantidade de pacotes perdidos', 'Essa é a perda de pacotes.'], ['A velocidade máxima do cabo', 'Essa é a largura de banda.'], ['A média dos tempos de resposta', 'A média é a latência; o jitter é o quanto ela muda.']], ['Um pacote leva 20 ms, o outro 90 ms, o outro 30 ms.', 'Essa irregularidade é o jitter. Ela atrapalha voz e vídeo.']],
+    [2, 'Uma conexão de 100 Mb/s entregou, em um teste, 82 Mb/s. Como se chama esse valor medido na prática?', 'Vazão', [['Largura de banda', 'A largura de banda é a capacidade: 100 Mb/s.'], ['Latência', 'Latência é tempo, medido em ms.'], ['Jitter', 'Jitter é a variação da latência.']], ['100 Mb/s é o limite.', '82 Mb/s é o que passou de verdade: a vazão, ou throughput.']],
+    [2, 'Qual uso sofre menos com uma latência alta e estável?', 'Baixar um arquivo grande', [['Jogar on-line', 'O comando chegaria atrasado.'], ['Falar em uma chamada de voz', 'Um falaria por cima do outro.'], ['Controlar um computador à distância', 'Cada movimento do mouse demoraria a aparecer.']], ['No download, o atraso pesa no começo.', 'Depois, os dados chegam em sequência, e o que conta é a banda.']],
+    [3, 'Uma família tem 500 Mb/s. Quando alguém envia muitos vídeos para a nuvem, a chamada de vídeo do outro começa a picotar. O que mais provavelmente aconteceu?', 'Os pacotes passaram a esperar na fila, o que aumentou a latência e o jitter', [['O cabo ficou mais comprido', 'O comprimento do cabo não muda com o uso.'], ['O plano foi reduzido pela operadora', 'O problema aparece só durante o envio.'], ['A distância até o servidor aumentou', 'O servidor continua no mesmo lugar.']], ['O envio ocupa a ligação.', 'Os pacotes da chamada esperam a vez, uns mais, outros menos.', 'Latência maior e irregular: a chamada picota.']],
+    [3, 'Por que a internet por satélite geoestacionário tem latência alta, mesmo com boa largura de banda?', 'O sinal percorre cerca de 36 mil km até o satélite e volta à Terra', [['O satélite transmite poucos bits por segundo', 'A banda pode ser boa; o problema é o tempo.'], ['O sinal de rádio é bem mais lento que o da fibra', 'No espaço, o rádio viaja até mais rápido que a luz na fibra.'], ['A antena só funciona em half-duplex', 'O sentido da transmissão não explica a demora.']], ['Subir e descer: cerca de 260 ms em cada sentido.', 'Ida e volta passam de meio segundo, só de viagem.', 'Nenhum aumento de banda encurta essa distância.']]
+  ],
+  geradores: [
+    nv => {
+      const B = nv === 1 ? pick([80, 100, 200]) : nv === 2 ? pick([40, 160, 200, 400]) : pick([50, 100, 300, 500]), s = nv === 1 ? rnd(2, 10) : nv === 2 ? rnd(5, 40) : rnd(4, 60) * 2, MB = B * s / 8;
+      return { nv, q: `No melhor caso, em quantos segundos um arquivo de ${fmt(MB)} MB (megabytes) é baixado em uma conexão de ${B} Mb/s (megabits por segundo)?`, certa: `${s} segundo${s > 1 ? 's' : ''}`,
+        erradas: [[`${fmt(s / 8)} segundo${s / 8 >= 2 ? 's' : ''}`, 'Dividiu megabytes por megabits, sem converter.'], [`${fmt(s * 8)} segundos`, 'Multiplicou por 8 uma vez a mais.'], [`${s * 2} segundos`, 'É o dobro do tempo necessário.'], [`${s + 8} segundos`, 'O 8 multiplica, não soma.']],
+        passos: ['O arquivo está em bytes e a conexão, em bits. 1 byte = 8 bits.', `${fmt(MB)} MB × 8 = ${fmt(MB * 8)} Mb.`, `${fmt(MB * 8)} ÷ ${B} = <mark>${s} segundo${s > 1 ? 's' : ''}</mark>.`, 'Na prática demora um pouco mais, porque a vazão fica abaixo da banda.'], mac: 'Megabytes × 8 ÷ Mb/s = segundos.' };
+    },
+    nv => {
+      const B = nv === 1 ? pick([80, 160, 400, 800]) : nv === 2 ? pick([100, 200, 300, 600]) : pick([50, 150, 250, 350, 500]);
+      return { nv, q: `Uma conexão de ${B} Mb/s corresponde, no máximo, a quantos megabytes por segundo?`, certa: `${fmt(B / 8)} MB/s`, erradas: [[`${B * 8} MB/s`, 'Multiplicou por 8. De bits para bytes, divide-se.'], [`${B} MB/s`, 'Bits e bytes não são iguais: 1 byte tem 8 bits.'], [`${fmt(B / 10)} MB/s`, 'Dividiu por 10. O byte tem 8 bits.'], [`${fmt(B / 4)} MB/s`, 'Dividiu por 4. O byte tem 8 bits.']],
+        passos: ['b minúsculo é bit; B maiúsculo é byte.', `1 byte = 8 bits: ${B} ÷ 8 = <mark>${fmt(B / 8)} MB/s</mark>.`], mac: 'De bits para bytes: divida por 8.' };
+    },
+    nv => {
+      const km = nv === 1 ? pick([1000, 2000, 4000]) : nv === 2 ? pick([400, 600, 3000, 5000]) : rnd(3, 19) * 400, ida = km * 5 / 1000, volta = nv > 1, r = volta ? ida * 2 : ida;
+      return { nv, q: `Na fibra, a luz leva cerca de 5 ms para percorrer 1.000 km. Só pela distância, qual é o tempo ${volta ? 'de <b>ida e volta</b>' : '<b>só de ida</b>'} entre duas cidades separadas por ${fmt(km)} km de fibra?`, certa: `${fmt(r)} ms`,
+        erradas: [[`${fmt(volta ? ida : ida * 2)} ms`, volta ? 'Esse é o tempo só de ida.' : 'Esse é o tempo de ida e volta.'], [`${fmt(r * 10)} ms`, 'Errou a casa decimal na conta dos milhares de quilômetros.'], [`${fmt(r * 4)} ms`, 'Multiplicou mais vezes do que o necessário.'], [`${fmt(r + 5)} ms`, 'Somou 1.000 km a mais.']],
+        passos: [`${fmt(km)} km ÷ 1.000 = ${fmt(km / 1000)}.`, `${fmt(km / 1000)} × 5 ms = ${volta ? `${fmt(ida)} ms, só de ida` : `<mark>${fmt(ida)} ms</mark>`}.`].concat(volta ? [`Ida e volta: ${fmt(ida)} × 2 = <mark>${fmt(r)} ms</mark>.`] : []).concat('O ping real é maior: somam-se as filas e os equipamentos.') };
+    }
+  ],
+  extra(el) {
+    let k = 'normal';
+    const ARQ = [['Foto (5 MB)', 5], ['Música (8 MB)', 8], ['Vídeo curto (100 MB)', 100], ['Programa (750 MB)', 750], ['Filme (4,5 GB)', 4500], ['Jogo (60 GB)', 60000]], PL = [10, 50, 100, 300, 500, 1000];
+    el.innerHTML = `<h2>Estrague a conexão</h2><p class="dica">Cada barra é um ping: quanto mais alta, mais demorou. Os números são exemplos.</p>
+      <div class="chips">${[['normal', 'Tudo bem'], ['fila', 'Congestionar a rede'], ['perda', 'Interferência no Wi-Fi'], ['satelite', 'Trocar por satélite']].map(([v, t]) => `<button type="button" data-k="${v}">${t}</button>`).join('')}</div>
+      <div class="fig"></div><div class="saida" aria-live="polite"></div>
+      <h2 style="font-size:22px;margin:26px 0 8px">Quanto tempo demora?</h2><p class="dica">Escolha o arquivo e a conexão para ver a conta.</p>
+      <div class="form"><label>Arquivo<select class="arq">${ARQ.map(([t], i) => `<option value="${i}"${i === 4 ? ' selected' : ''}>${t}</option>`).join('')}</select></label><label>Conexão<select class="pla">${PL.map(b => `<option value="${b}"${b === 300 ? ' selected' : ''}>${b === 1000 ? '1 Gb/s' : b + ' Mb/s'}</option>`).join('')}</select></label></div>
+      <div class="saida res" aria-live="polite"></div>`;
+    const des = () => {
+      const C = CENA[k], ok = C.ping.filter(x => x !== null), max = Math.max.apply(null, ok), min = Math.min.apply(null, ok), med = Math.round(ok.reduce((a, b) => a + b, 0) / ok.length), per = (C.ping.length - ok.length) * 10, topo = max > 300 ? 700 : 250;
+      el.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+      el.querySelector('.fig').innerHTML = `<svg viewBox="0 0 320 170" role="img" aria-label="Dez pings. Média de ${med} ms, perda de ${per}%." style="width:100%;max-width:480px;display:block;margin:14px auto;color:var(--ink)">
+        <path d="M4 146 H316" stroke="currentColor" stroke-width="2"/>${C.ping.map((v, i) => { const x = 8 + i * 31; if (v === null) return `<text x="${x + 12}" y="138" font-size="22" font-weight="800" text-anchor="middle" fill="var(--bad)">✗</text><text x="${x + 12}" y="162" font-size="12" text-anchor="middle" fill="currentColor">—</text>`;
+          const h = Math.max(4, v / topo * 120), c = v > 150 ? 'var(--bad)' : v > 50 ? 'var(--dif)' : 'var(--ok)'; return `<rect x="${x}" y="${146 - h}" width="24" height="${h}" rx="3" fill="${c}"/><text x="${x + 12}" y="162" font-size="12" text-anchor="middle" fill="currentColor">${v}</text>`; }).join('')}<text x="4" y="12" font-size="12" fill="currentColor">ms</text></svg>`;
+      el.querySelector('.saida').innerHTML = `<b>${C.t}</b><p>Banda: <b>${C.banda} Mb/s</b> · Latência média: <b>${med} ms</b> · Do menor ao maior: <b>${min} a ${max} ms</b> · Perda: <b>${per}%</b></p><p>${C.m}</p>
+        <div class="rola"><table><tbody>${USOS.map((u, i) => { const [n, ex] = C.u[i]; return `<tr><td><b>${u}</b><br>${ex}</td><td><b style="color:${NOTA[n][1]};white-space:nowrap">${NOTA[n][2]} ${NOTA[n][0]}</b></td></tr>`; }).join('')}</tbody></table></div>`;
+    };
+    el.querySelector('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { k = b.dataset.k; des(); } };
+    const calc = () => {
+      const [n, MB] = ARQ[+el.querySelector('.arq').value], B = +el.querySelector('.pla').value, s = MB * 8 / B;
+      el.querySelector('.res').innerHTML = `<b>${tempoTxt(s)}</b><ol><li>Arquivo em bits: ${fmt(MB)} MB × 8 = ${fmt(MB * 8)} Mb.</li><li>Divida pela conexão: ${fmt(MB * 8)} ÷ ${fmt(B)} = ${fmt(s)} s.</li></ol><p>É o melhor caso. Na prática demora mais, porque a vazão fica abaixo da banda.</p>`;
+    };
+    el.querySelector('.form').addEventListener('change', calc);
+    des(); calc();
+  }
+};
+
+TI.modulo({ n: 4, nome: 'Redes: fundamentos', topicos: [tiposrede, intranet, topologias, cabos, fibra, estruturado, ethernet, osi, tcpip, equipamentos, dominios, transmissao, desempenho] });
 }

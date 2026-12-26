@@ -56,6 +56,12 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - ITU-T G Suppl. 42 (guia das fibras, incluindo a monomodo G.652): https://www.itu.int/rec/T-REC-G.Sup42-201810-I
 - Cisco, guia de cabos do switch IE3010: https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3010/hardware/installation/guide/IE3010_hig/higcable.pdf
 - Cisco, manual do URWB FM3500 Endo (cores T568A e T568B): https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm3500-endo-usermanual.pdf
+- ABNT NBR 14565, edição de 11/2025 (ficha com escopo e histórico; o texto da norma é pago e não foi lido): https://buscanormas.com.br/norma/nbr-14565-cabeamento-estruturado-pra-edificios-comerciais
+- TIA/EIA-568-B.1 (edição antiga, com texto integral): 90 m, 10 m de cordões, estrela e duas tomadas: https://www.csd.uoc.gr/~hy435/material/TIA-EIA-568-B.1.pdf
+- NIST, definições de intranet e extranet (RFC 4949): https://csrc.nist.gov/glossary/term/intranet e https://csrc.nist.gov/glossary/term/extranet
+- ITU-T G.114, atraso em um sentido: https://www.itu.int/rec/T-REC-G.114-200305-I
+- RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
+- Microsoft, termos de desempenho de rede (RTT, goodput): https://learn.microsoft.com/windows/win32/winsock/network-terminology-2
 - Cisco, guia de cabos Catalyst: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html
 
 ### Módulo 5: Protocolos, IPv4 e sub-redes
