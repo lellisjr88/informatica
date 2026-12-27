@@ -88,3 +88,14 @@ Conferidas em 24/12/2026. Os textos e as questões foram escritos para o app.
 - RFC 792, ICMP: https://www.rfc-editor.org/rfc/rfc792.html
 - RFC 3022, NAT e NAPT: https://www.rfc-editor.org/rfc/rfc3022.html
 - Registro de portas da IANA: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+- RFC 9499 (DNS: modos recursivo e iterativo, indicação, NXDOMAIN): https://www.rfc-editor.org/rfc/rfc9499.html
+- Servidores raiz (13 identidades, muitas instâncias): https://root-servers.org/faq/
+- RFC 7766 (DNS sobre TCP): https://www.rfc-editor.org/rfc/rfc7766.html
+- RFC 9110, seção 3.7 (proxy, gateway ou proxy reverso, túnel, interceptação) e código 407: https://www.rfc-editor.org/rfc/rfc9110.html
+- RFC 1878 (tabela de sub-redes de tamanho variável): https://www.rfc-editor.org/rfc/rfc1878.html
+- RFC 8900 (MTU, fragmentação e seus problemas; mínimo do IPv6): https://www.rfc-editor.org/rfc/rfc8900.html
+- RFC 1191 (descoberta do MTU do caminho): https://www.rfc-editor.org/rfc/rfc1191.html
+- RFC 3410 (SNMP: gerente, agente, MIB e versões): https://www.rfc-editor.org/rfc/rfc3410.html
+- RFC 7860 (SHA-2 no SNMPv3): https://www.rfc-editor.org/rfc/rfc7860.html
+- RFC 2863 (IF-MIB: o que é só leitura e o que aceita alteração): https://www.rfc-editor.org/rfc/rfc2863.txt
+- Microsoft, ipconfig, nslookup e netstat: https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig , .../nslookup e .../netstat

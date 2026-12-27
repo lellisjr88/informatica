@@ -83,6 +83,7 @@ th{background:var(--bg);font-weight:800}
 .relogio{font:700 22px Nunito,system-ui,sans-serif;color:var(--main)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
 .bar i{display:block;height:100%;background:var(--main);transition:width .4s}
+.enun,.alt,.pp,.coment,.saida,.texto{word-wrap:break-word}
 .enun{font-size:18.5px;line-height:1.5;font-weight:600;margin:0 0 14px}
 .alts{border:0;margin:0;padding:0;display:grid;gap:8px}
 .alt{display:grid;grid-template-columns:24px 26px minmax(0,1fr);gap:8px;align-items:start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}

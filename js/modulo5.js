@@ -27,6 +27,18 @@
    - RFC 792 (ICMP): https://www.rfc-editor.org/rfc/rfc792.html
    - RFC 3022 (NAT e NAPT): https://www.rfc-editor.org/rfc/rfc3022.html
    - Registro de portas da IANA: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+   Acrescentadas em 26/12/2026:
+   - RFC 9499 (DNS: modos recursivo e iterativo, indicação, NXDOMAIN): https://www.rfc-editor.org/rfc/rfc9499.html
+   - Servidores raiz (13 identidades, muitas instâncias): https://root-servers.org/faq/
+   - RFC 7766 (DNS sobre TCP): https://www.rfc-editor.org/rfc/rfc7766.html
+   - RFC 9110, seção 3.7 (proxy, gateway ou proxy reverso, túnel, interceptação) e código 407: https://www.rfc-editor.org/rfc/rfc9110.html
+   - RFC 1878 (tabela de sub-redes de tamanho variável): https://www.rfc-editor.org/rfc/rfc1878.html
+   - RFC 8900 (MTU, fragmentação e seus problemas; mínimo do IPv6): https://www.rfc-editor.org/rfc/rfc8900.html
+   - RFC 1191 (descoberta do MTU do caminho): https://www.rfc-editor.org/rfc/rfc1191.html
+   - RFC 3410 (SNMP: gerente, agente, MIB e versões): https://www.rfc-editor.org/rfc/rfc3410.html
+   - RFC 7860 (SHA-2 no SNMPv3): https://www.rfc-editor.org/rfc/rfc7860.html
+   - RFC 2863 (IF-MIB: o que é só leitura e o que aceita alteração): https://www.rfc-editor.org/rfc/rfc2863.txt
+   - Microsoft, ipconfig, nslookup e netstat: https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig , .../nslookup e .../netstat
    Os textos e as questões foram escritos para este app. */
 'use strict';
 {
@@ -520,5 +532,421 @@ const nat = {
   extra(el) { TI.ordenar(el, 'O caminho de um pacote pelo PAT', ['O notebook 192.168.0.10 envia da porta 50001', 'O roteador troca a origem pelo IP público e uma porta nova', 'O roteador anota a troca na tabela', 'O servidor na internet responde para o IP público', 'O roteador procura a porta na tabela', 'A resposta é entregue ao 192.168.0.10, porta 50001']); }
 };
 
-TI.modulo({ n: 5, nome: 'Protocolos, IPv4 e sub-redes', topicos: [transporte, portasrede, web, dns, dhcp, email, ipv4, especiais, mascara, subredes, arpicmp, nat] });
+// ================= RECURSO: MENSAGENS PASSO A PASSO =================
+// cfg: { titulo, dica, alt, nos:{id:{x,y,w,t}}, grupos:[{k, nome, ops:[[valor, texto]...]}], cena(estado) }
+// cena devolve { nos?, p:[[de, para, texto, tipo]...], fim:[título, texto], off:[ids desligados] }; tipo: 'ok' | 'erro' (não chega). de === para: a máquina age sozinha.
+function mensagens(el, cfg) {
+  const est = {}; cfg.grupos.forEach(g => { est[g.k] = typeof g.ops === 'function' ? g.ops(est)[0][0] : g.ops[0][0]; });
+  let n = 0;
+  el.innerHTML = `<h2>${cfg.titulo}</h2><p class="dica">${cfg.dica}</p><div class="gr"></div><div class="fig"></div><div class="acts"><button type="button" class="btn go prox">Próximo passo</button><button type="button" class="btn tudo">Mostrar tudo</button><button type="button" class="btn zera">Recomeçar</button></div><div class="saida" aria-live="polite"></div>`;
+  const borda = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = Math.min(dx ? (a.w / 2 + 3) / Math.abs(dx) : 9, dy ? 19 / Math.abs(dy) : 9); return [a.x + dx * t, a.y + dy * t]; };
+  const ops = g => typeof g.ops === 'function' ? g.ops(est) : g.ops;
+  const grupos = () => { el.querySelector('.gr').innerHTML = cfg.grupos.map(g => `<p style="margin:10px 0 6px"><b>${g.nome}</b></p><div class="chips">${ops(g).map(([v, t]) => `<button type="button" data-g="${g.k}" data-v="${v}" aria-pressed="${est[g.k] === v}">${t}</button>`).join('')}</div>`).join(''); };
+  const des = () => {
+    const c = cfg.cena(est), N = c.nos || cfg.nos, off = c.off || [], at = n ? c.p[n - 1] : null, L = [];
+    const pares = {}; c.p.slice(0, n).forEach(([a, b, , tp]) => { if (a !== b && tp !== 'erro') pares[[a, b].sort().join()] = [a, b]; });
+    Object.keys(pares).forEach(k => { const [a, b] = pares[k], p = borda(N[a], N[b]), q = borda(N[b], N[a]); L.push(`<path d="M${p[0]} ${p[1]} L${q[0]} ${q[1]}" stroke="var(--line)" stroke-width="3"/>`); });
+    if (at && at[0] !== at[1]) {
+      const p = borda(N[at[0]], N[at[1]]), q = borda(N[at[1]], N[at[0]]), er = at[3] === 'erro', cor = er ? 'var(--bad)' : 'var(--ok)';
+      const f = er ? [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2] : q, an = Math.atan2(q[1] - p[1], q[0] - p[0]), pt = d => `${f[0] - 11 * Math.cos(an + d)} ${f[1] - 11 * Math.sin(an + d)}`;
+      L.push(`<path d="M${p[0]} ${p[1]} L${f[0]} ${f[1]}" stroke="${cor}" stroke-width="4"${er ? ' stroke-dasharray="6 5"' : ''}/>` + (er ? `<text x="${f[0]}" y="${f[1] + 7}" font-size="22" font-weight="800" text-anchor="middle" fill="${cor}">✗</text>` : `<path d="M${pt(.5)} L${f[0]} ${f[1]} L${pt(-.5)}" stroke="${cor}" stroke-width="4" fill="none"/>`));
+    }
+    const cx = Object.keys(N).map(k => { const o = N[k], d = off.indexOf(k) >= 0, on = at && (at[0] === k || at[1] === k); return `<rect x="${o.x - o.w / 2}" y="${o.y - 16}" width="${o.w}" height="32" rx="7" fill="${d ? 'var(--badbg)' : on ? 'var(--mark)' : 'var(--sup)'}" stroke="${d ? 'var(--bad)' : on ? 'var(--acc)' : 'currentColor'}" stroke-width="2"/><text x="${o.x}" y="${o.y + 5}" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">${o.t}</text>${d ? `<text x="${o.x}" y="${o.y + 29}" font-size="11" text-anchor="middle" fill="var(--bad)">fora do ar</text>` : ''}`; }).join('');
+    el.querySelector('.fig').innerHTML = `<svg viewBox="0 0 320 ${cfg.alt}" role="img" aria-label="${at ? `Passo ${n}: ${at[2].replace(/<[^>]+>/g, '').replace(/"/g, '')}` : cfg.titulo}" style="width:100%;max-width:500px;display:block;margin:14px auto;color:var(--ink)">${L.join('')}${cx}</svg>`;
+    const fim = n === c.p.length;
+    el.querySelector('.saida').innerHTML = `${n ? `<ol>${c.p.slice(0, n).map(([a, b, t, tp], i) => `<li${i === n - 1 ? ' style="font-weight:700"' : ''}>${a === b ? `<b>${N[a].t}:</b>` : `<b>${N[a].t} → ${N[b].t}:</b>`} ${t}${tp === 'erro' ? ' <span style="color:var(--bad)">✗</span>' : ''}</li>`).join('')}</ol>` : '<p>Toque em "Próximo passo" para começar.</p>'}${fim ? `<p class="regra"><b>${c.fim[0]}</b> ${c.fim[1]}</p>` : ''}`;
+    el.querySelector('.prox').disabled = el.querySelector('.tudo').disabled = fim; el.querySelector('.prox').style.opacity = el.querySelector('.tudo').style.opacity = fim ? .45 : 1;
+  };
+  el.querySelector('.gr').onclick = e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g, v = b.dataset.v; est[g] = v; cfg.grupos.forEach(x => { if (!ops(x).some(o => o[0] === est[x.k])) est[x.k] = ops(x)[0][0]; }); n = 0; grupos(); des(); const f = [].slice.call(el.querySelectorAll('.gr button')).filter(x => x.dataset.g === g && x.dataset.v === v)[0]; if (f) f.focus({ preventScroll: true }); };
+  el.querySelector('.prox').onclick = () => { n++; des(); };
+  el.querySelector('.tudo').onclick = () => { n = cfg.cena(est).p.length; des(); };
+  el.querySelector('.zera').onclick = () => { n = 0; des(); };
+  grupos(); des();
+}
+
+// ================= DNS RECURSIVO E ITERATIVO =================
+const dnsconsulta = {
+  id: 'dnsconsulta', nome: 'DNS: recursiva e iterativa',
+  texto: `<p>Você pede ao colega o telefone de um cliente. Ele pode reagir de dois jeitos:</p>
+    <ul><li>"<b>Deixa comigo.</b>" Ele sai perguntando e volta com o número. Você perguntou uma vez só.</li><li>"<b>Não sei, mas pergunte à Ana.</b>" Quem continua a busca é você.</li></ul>
+    <p>O primeiro jeito é a consulta <b>recursiva</b>. O segundo é a <b>iterativa</b>. O DNS usa os dois, um depois do outro.</p>
+    ${tab(['', 'Recursiva', 'Iterativa'], [['O que se pede', '"Traga a resposta final"', '"Diga o que você sabe"'], ['O que volta', 'O IP ou um erro', 'O IP ou uma <b>indicação</b> de outro servidor'], ['Quem faz o trabalho', 'O servidor consultado', 'Quem perguntou'], ['Onde acontece', 'Do seu computador ao resolvedor', 'Do resolvedor à raiz, ao .br e ao autoritativo']])}
+    <p class="regra"><b>Recursiva:</b> "resolva para mim". <b>Iterativa:</b> "me diga para quem perguntar". O nome é <b>iterativa</b>, de repetir, e não "interativa".</p>
+    <h3>Quem é quem</h3>
+    <ul><li><b>Cliente DNS:</b> a parte do sistema que pergunta. Sozinha, ela não percorre o caminho: depende do resolvedor.</li><li><b>Resolvedor recursivo:</b> o servidor DNS do provedor, da empresa ou um público. Faz a busca e guarda o resultado.</li><li><b>Servidor raiz:</b> não sabe o IP do site, mas sabe quem cuida do <code>.br</code>, do <code>.com</code> e dos demais.</li><li><b>Servidor do .br:</b> sabe quem cuida de <code>exemplo.com.br</code>.</li><li><b>Servidor autoritativo:</b> tem os registros do domínio. É ele que dá a resposta oficial.</li></ul>
+    <h3>O nome é lido de trás para a frente</h3>
+    <p>Em <code>www.exemplo.com.br</code>, a busca começa pela raiz, passa pelo <code>.br</code>, chega a <code>exemplo.com.br</code> e só então encontra o <code>www</code>.</p>
+    <h3>A cache encurta o caminho</h3>
+    <p>O resolvedor guarda cada resposta pelo tempo do <b>TTL</b>. Se outra pessoa pedir o mesmo nome, ele responde na hora. Por isso a raiz é pouco consultada. Quando o <code>nslookup</code> avisa "resposta não autoritativa", a resposta veio de um servidor como esse, e não do dono do domínio. Ela não está errada.</p>
+    <h3>Dois detalhes</h3>
+    <ul><li><b>São 13 servidores raiz?</b> São 13 <b>identidades</b>, de A a M. Por trás delas há mais de mil máquinas espalhadas pelo mundo.</li><li><b>Resposta grande demais para o UDP:</b> ela vem marcada como cortada, e o cliente pergunta de novo por <b>TCP</b>, também na porta 53.</li></ul>
+    <h3>Em resumo</h3>
+    <p>O computador faz uma pergunta recursiva ao resolvedor. O resolvedor faz perguntas iterativas à raiz, ao .br e ao autoritativo. A resposta fica em cache até o TTL acabar.</p>`,
+  banco: [
+    [1, 'Na consulta recursiva, o que o cliente espera receber do servidor DNS?', 'A resposta final ou um erro', [['O endereço de outro servidor para perguntar', 'Essa indicação é própria da consulta iterativa.'], ['A lista de todos os servidores raiz', 'O cliente quer só o IP do nome.'], ['O endereço MAC do site', 'Quem descobre MAC é o ARP, e só na rede local.']], ['Recursiva: "resolva para mim".', 'O servidor assume a busca e volta com o IP ou com um erro.']],
+    [1, 'Na consulta iterativa, um servidor que não sabe a resposta faz o quê?', 'Indica outro servidor a quem perguntar', [['Pergunta aos outros e devolve o IP', 'Isso é a consulta recursiva.'], ['Desliga a conexão sem responder', 'Ele responde com a melhor informação que tem.'], ['Cria um registro novo para o nome', 'Consultas não criam registros.']], ['Iterativa: "não sei, mas pergunte àquele ali".', 'Quem perguntou continua a busca.']],
+    ce(1, 'Em geral, o computador do usuário faz uma consulta recursiva ao servidor DNS do provedor.', true, ['O computador pergunta uma vez e espera o resultado.', 'O resolvedor do provedor faz o resto do caminho.']),
+    [2, 'Sem nada em cache, em que ordem o resolvedor consulta os servidores para achar www.exemplo.com.br?', 'Raiz, .br, autoritativo de exemplo.com.br', [['Autoritativo, .br, raiz', 'Ele ainda não sabe quem é o autoritativo: precisa descobrir.'], ['.br, raiz, autoritativo', 'É a raiz que indica quem cuida do .br.'], ['Raiz, autoritativo, .br', 'É o .br que indica o autoritativo do domínio.']], ['O nome é lido da direita para a esquerda.', 'Raiz indica o .br; o .br indica o autoritativo; o autoritativo dá o IP.']],
+    [2, 'Um servidor raiz recebe a pergunta "qual o IP de www.exemplo.com.br?". O que ele responde?', 'Uma indicação dos servidores do .br', [['O IP do site', 'A raiz não guarda os registros de cada site.'], ['O registro MX do domínio', 'O MX fica no servidor autoritativo.'], ['A página inicial do site', 'O DNS não transporta páginas.']], ['A raiz conhece só o primeiro nível: .br, .com, .org...', 'Ela aponta para quem sabe mais.']],
+    ce(2, 'Se a resposta já está na cache do resolvedor, com o TTL válido, ele não precisa consultar a raiz.', true, ['A cache guarda respostas anteriores.', 'Enquanto o TTL não acaba, o resolvedor responde direto.']),
+    [2, 'O nslookup mostrou "resposta não autoritativa". O que isso quer dizer?', 'A resposta veio de um servidor que não é o responsável pelo domínio', [['A resposta está errada', 'Ela costuma estar certa: só não veio da fonte oficial.'], ['O domínio não existe', 'Nesse caso, o aviso seria de domínio inexistente.'], ['O site está fora do ar', 'O DNS não verifica se o site funciona.']], ['Autoritativo é o servidor que tem os registros do domínio.', 'O resolvedor repassou uma resposta obtida ou guardada em cache.']],
+    [3, 'O servidor autoritativo de um domínio saiu do ar há cinco minutos, mas alguns usuários ainda abrem o site pelo nome. Por quê?', 'O resolvedor deles ainda tem a resposta em cache', [['A raiz passou a responder no lugar dele', 'A raiz não guarda os registros dos domínios.'], ['O ARP descobriu o IP do site', 'O ARP só resolve endereços da rede local.'], ['O DHCP entregou o IP do site', 'O DHCP configura o computador, não resolve nomes.']], ['A resposta foi guardada antes da queda.', 'Ela vale até o fim do TTL.', 'Quem não tem o nome em cache já recebe erro.']],
+    [3, 'Uma resposta DNS não coube na mensagem UDP e veio marcada como cortada (truncada). O que o cliente faz?', 'Repete a consulta por TCP, na porta 53', [['Repete a consulta por ICMP', 'O ICMP não transporta consultas DNS.'], ['Passa a usar a porta 80', 'A porta 80 é do HTTP.'], ['Aceita a resposta pela metade', 'A marca existe justamente para ele pedir de novo.']], ['O DNS prefere o UDP, que é mais leve.', 'Se a resposta não cabe, usa-se o TCP, na mesma porta 53.']]
+  ],
+  extra(el) {
+    const site = 'www.exemplo.com.br', IP = '203.0.113.10';
+    mensagens(el, { titulo: 'Siga a consulta e simule uma falha', dica: 'Escolha o que o resolvedor já tem em cache e o que está com defeito. Depois, avance passo a passo.', alt: 214,
+      nos: { pc: { x: 34, y: 107, w: 60, t: 'Você' }, res: { x: 136, y: 107, w: 88, t: 'Resolvedor' }, raiz: { x: 268, y: 26, w: 92, t: 'Raiz' }, br: { x: 268, y: 107, w: 92, t: 'DNS do .br' }, aut: { x: 268, y: 180, w: 92, t: 'Autoritativo' } },
+      grupos: [{ k: 'c', nome: 'Cache do resolvedor', ops: [['nada', 'Vazia'], ['br', 'Já conhece o .br'], ['tudo', 'Já tem a resposta']] }, { k: 'f', nome: 'Defeito', ops: [['ok', 'Nenhum'], ['res', 'Resolvedor fora do ar'], ['aut', 'Autoritativo fora do ar'], ['nx', 'Nome digitado errado']] }],
+      cena(e) {
+        const nome = e.f === 'nx' ? 'wwww.exemplo.com.br' : site, p = [['pc', 'res', `"Qual é o IP de ${nome}? Resolva para mim." (recursiva)`, e.f === 'res' ? 'erro' : 'ok']];
+        if (e.f === 'res') { p.push(['pc', 'pc', 'Espera, tenta de novo e desiste.']); return { p, off: ['res'], fim: ['Nenhum nome abre.', 'A internet pode estar boa, mas sem o resolvedor ninguém traduz os nomes. A cache dele também fica inacessível. Por isso se configura um segundo servidor DNS.'] }; }
+        if (e.c === 'tudo' && e.f !== 'nx') { p.push(['res', 'res', 'Procura na cache e encontra.'], ['res', 'pc', `"É ${IP}."`, 'ok']); return { p, off: e.f === 'aut' ? ['aut'] : [], fim: e.f === 'aut' ? ['Funciona, mesmo com o autoritativo parado.', 'A cache segura a resposta até o TTL acabar. Depois disso, viria o erro.'] : ['Duas mensagens bastaram.', 'Ninguém mais foi consultado. É assim que a maioria das consultas termina.'] }; }
+        if (e.c === 'nada') p.push(['res', 'raiz', `"Qual é o IP de ${nome}?" (iterativa)`, 'ok'], ['raiz', 'res', '"Não sei, mas estes servidores cuidam do .br."', 'ok']);
+        p.push(['res', 'br', `"Qual é o IP de ${nome}?" (iterativa)`, 'ok'], ['br', 'res', '"Não sei, mas este servidor cuida de exemplo.com.br."', 'ok']);
+        if (e.f === 'aut') { p.push(['res', 'aut', `"Qual é o IP de ${nome}?" (iterativa)`, 'erro'], ['res', 'pc', '"Não consegui resolver." (falha do servidor)', 'ok']); return { p, off: ['aut'], fim: ['O caminho parou no último passo.', 'A raiz e o .br funcionam, mas só o autoritativo sabe o IP. Todos os outros sites continuam abrindo.'] }; }
+        p.push(['res', 'aut', `"Qual é o IP de ${nome}?" (iterativa)`, 'ok']);
+        if (e.f === 'nx') { p.push(['aut', 'res', '"Esse nome não existe." (NXDOMAIN)', 'ok'], ['res', 'pc', '"Esse nome não existe."', 'ok']); return { p, fim: ['Resposta válida, mas negativa.', 'O DNS está funcionando. O erro é do nome: há um "w" a mais. O "não existe" também fica guardado em cache por um tempo.'] }; }
+        p.push(['aut', 'res', `"É ${IP}."`, 'ok'], ['res', 'res', 'Guarda na cache pelo tempo do TTL.'], ['res', 'pc', `"É ${IP}."`, 'ok']);
+        return { p, fim: ['Você perguntou uma vez.', `O resolvedor perguntou ${e.c === 'nada' ? 'três' : 'duas'} vezes: ${e.c === 'nada' ? 'raiz, .br e autoritativo' : 'a raiz foi dispensada pela cache'}.`] };
+      } });
+  }
+};
+
+// ================= PROXY =================
+const proxy = {
+  id: 'proxy', nome: 'Proxy',
+  texto: `<p>Em uma repartição, você não vai direto ao arquivo: faz o pedido no balcão, e o atendente busca o documento por você. O <b>proxy</b> (procurador) é esse atendente. Ele recebe o pedido, busca o conteúdo <b>em nome de quem pediu</b> e devolve a resposta.</p>
+    <p>O computador conversa com o proxy, e o proxy conversa com o site. Para o site, quem pediu foi o proxy.</p>
+    <h3>Para que serve</h3>
+    <ul><li><b>Controlar:</b> permitir ou bloquear sites, por endereço, horário ou usuário.</li><li><b>Registrar:</b> guardar quem acessou o quê.</li><li><b>Acelerar:</b> guardar cópias (cache) do que é muito pedido.</li><li><b>Proteger:</b> evitar o contato direto entre os dois lados.</li></ul>
+    <h3>Os três tipos</h3>
+    ${tab(['Tipo', 'Trabalha para', 'Quem sabe que ele existe'], [['<b>Direto</b> (forward)', 'Os usuários da rede', 'O computador: o proxy é configurado nele'], ['<b>Transparente</b>', 'A rede, que desvia o tráfego até ele', 'Nada é configurado no computador'], ['<b>Reverso</b>', 'Os servidores do site', 'Quem acessa acha que ele é o próprio site']])}
+    <p class="regra"><b>Direto</b> fica na saída, na frente dos <b>usuários</b>. <b>Reverso</b> fica na entrada, na frente dos <b>servidores</b>.</p>
+    <h3>O proxy reverso de perto</h3>
+    <p>Ele recebe todos os acessos do site e reparte entre vários servidores. Isso é o <b>balanceamento de carga</b>. Se um servidor cai, os pedidos vão para os outros. Ele também pode guardar cópias e cuidar da criptografia.</p>
+    <h3>E com HTTPS?</h3>
+    <p>O navegador pede ao proxy que abra um <b>túnel</b> até o site, com o método <code>CONNECT</code>. O proxy vê o <b>nome do site</b>, mas não a página, porque o conteúdo vai cifrado. Para ler o conteúdo, a empresa precisa instalar um certificado próprio nos computadores.</p>
+    <h3>Proxy, firewall e NAT</h3>
+    <ul><li><b>Firewall de pacotes:</b> decide por IP, porta e protocolo. Bloquear a porta 443 derruba todos os sites seguros.</li><li><b>Proxy:</b> entende a aplicação. Consegue bloquear um site e deixar os outros.</li><li><b>NAT:</b> só troca endereços. O proxy abre <b>outra conexão</b>, em nome próprio.</li></ul>
+    <h3>No computador</h3>
+    <p>No Windows, fica em <b>Configurações &gt; Rede e Internet &gt; Proxy</b>. Há três formas: detectar automaticamente, usar um script ou informar o endereço e a porta à mão. O Squid, um proxy muito usado, escuta por padrão na porta <b>3128</b>.</p>
+    <h3>Em resumo</h3>
+    <p>O proxy pede em nome de alguém. Se esse alguém é o usuário, é direto (ou transparente, quando nada é configurado). Se é o servidor, é reverso.</p>`,
+  banco: [
+    [1, 'O que faz um servidor proxy?', 'Recebe o pedido do cliente e busca o conteúdo em nome dele', [['Entrega endereços IP aos computadores', 'Isso é o DHCP.'], ['Traduz nomes em endereços IP', 'Isso é o DNS.'], ['Liga os computadores por cabo', 'Isso é o switch.']], ['Proxy quer dizer procurador.', 'Ele fica no meio: conversa com o cliente de um lado e com o site do outro.']],
+    [1, 'Qual tipo de proxy fica na frente dos servidores de um site e reparte os acessos entre eles?', 'Reverso', [['Direto', 'O direto trabalha para os usuários da rede.'], ['Transparente', 'O transparente intercepta o tráfego dos usuários.'], ['Manual', 'Manual é uma forma de configurar o cliente.']], ['Repartir os acessos é o balanceamento de carga.', 'Quem fica na frente dos servidores é o proxy reverso.'], 'Direto: na frente dos usuários. Reverso: na frente dos servidores.'],
+    ce(1, 'O proxy pode guardar cópias de conteúdos muito pedidos, para responder mais rápido.', true, ['Essa cópia é a cache.', 'O segundo pedido pode ser respondido sem ir até o site.']),
+    [2, 'Em uma empresa, os acessos passam por um proxy, mas nada foi configurado nos navegadores. Qual é o tipo?', 'Transparente', [['Reverso', 'O reverso fica na frente dos servidores de um site.'], ['Direto com configuração manual', 'Nesse caso, o endereço do proxy estaria no navegador.'], ['Autoritativo', 'Esse termo é do DNS.']], ['A própria rede desvia o tráfego até o proxy.', 'O usuário não configura nada: é o transparente.']],
+    [2, 'A empresa quer bloquear um único site e manter os outros sites HTTPS funcionando. O que é mais indicado?', 'Uma regra no proxy com o nome do site', [['Bloquear a porta 443 no firewall', 'Isso derrubaria todos os sites HTTPS.'], ['Desligar o servidor DHCP', 'Os computadores ficariam sem configuração de rede.'], ['Trocar a máscara de sub-rede', 'A máscara não escolhe sites.']], ['Filtrar por porta atinge todos os sites que usam aquela porta.', 'O proxy conhece o nome do site pedido e pode negar só ele.']],
+    ce(2, 'Com um proxy direto, o site de destino recebe a conexão vinda do proxy, e não do computador do usuário.', true, ['São duas conexões: do computador ao proxy e do proxy ao site.', 'O site vê o endereço do proxy.']),
+    [2, 'O navegador está configurado para usar um proxy, e esse proxy parou. A internet da empresa está normal. O que acontece?', 'O navegador não abre os sites', [['Tudo abre, só que mais rápido', 'O navegador continua tentando falar com o proxy.'], ['Só os sites HTTPS abrem', 'Os pedidos HTTPS também passam pelo proxy.'], ['O computador perde o endereço IP', 'O IP não depende do proxy.']], ['Os pedidos vão para um servidor que não responde.', 'Outros programas, que não usam o proxy, podem continuar funcionando.', 'Por isso vale conferir a configuração de proxy quando "só o navegador" falha.']],
+    [3, 'Em um acesso HTTPS por túnel, sem inspeção de conteúdo, o que o proxy consegue ver?', 'O nome do site, mas não o conteúdo da página', [['A senha digitada na página', 'Ela vai cifrada dentro do túnel.'], ['O texto completo da página', 'O conteúdo está cifrado entre o navegador e o site.'], ['Nada, nem o nome do site', 'O navegador precisa dizer ao proxy até onde abrir o túnel.']], ['O navegador pede: CONNECT site:443.', 'Depois disso, o proxy só repassa dados cifrados.']],
+    [3, 'O navegador recebeu o código HTTP 407. O que falta?', 'Autenticar-se no proxy', [['Autenticar-se no site', 'Para o site, o código é 401.'], ['Corrigir o endereço da página', 'Página não encontrada é 404.'], ['Esperar o servidor voltar', 'Serviço indisponível é 503.']], ['407: Proxy Authentication Required.', 'O proxy exige usuário e senha antes de buscar o conteúdo.']]
+  ],
+  extra(el) {
+    const usuario = [['um', 'Pedir uma página'], ['dois', 'Pedir a mesma página de novo'], ['bloq', 'Pedir um site proibido'], ['cai', 'Derrubar o proxy']];
+    mensagens(el, { titulo: 'Quem pediu? Simule o proxy', dica: 'Troque o tipo de proxy e o que acontece. Repare em quem o site enxerga. Aqui o acesso é HTTP, sem cifra.', alt: 190,
+      grupos: [{ k: 't', nome: 'Tipo de proxy', ops: [['dir', 'Direto'], ['tra', 'Transparente'], ['rev', 'Reverso']] }, { k: 'f', nome: 'O que acontece', ops: e => e.t === 'rev' ? [['um', 'Pedir uma página'], ['serv', 'Derrubar o servidor 1'], ['cai', 'Derrubar o proxy']] : usuario }],
+      cena(e) {
+        if (e.t === 'rev') {
+          const nos = { c: { x: 40, y: 95, w: 70, t: 'Visitante' }, x: { x: 158, y: 95, w: 66, t: 'Proxy' }, s1: { x: 274, y: 45, w: 80, t: 'Servidor 1' }, s2: { x: 274, y: 145, w: 80, t: 'Servidor 2' } };
+          if (e.f === 'cai') return { nos, off: ['x'], p: [['c', 'x', '"Quero a página do site."', 'erro']], fim: ['O site inteiro sai do ar.', 'Os dois servidores estão bons, mas a única porta de entrada caiu. Por isso os sites importantes têm mais de um proxy.'] };
+          const c = e.f === 'serv', s = c ? 's2' : 's1', p = [['c', 'x', '"Quero a página do site."', 'ok']];
+          if (c) p.push(['x', 's1', 'Verifica o servidor 1: não responde.', 'erro']);
+          p.push(['x', s, 'Repassa o pedido.', 'ok'], [s, 'x', 'Entrega a página.', 'ok'], ['x', 'c', 'Entrega a página.', 'ok']);
+          return { nos, off: c ? ['s1'] : [], p, fim: c ? ['O visitante nem percebe.', 'O proxy manda os pedidos para o servidor que sobrou.'] : ['O visitante só conhece o proxy.', 'Para ele, o proxy é o site. O próximo pedido pode ir para o servidor 2: é o balanceamento de carga.'] };
+        }
+        const T = e.t === 'tra', nos = { c: { x: 46, y: 95, w: 84, t: 'Computador' }, x: { x: 164, y: 95, w: 66, t: 'Proxy' }, s: { x: 280, y: 95, w: 66, t: 'Site' } }, ped = T ? '"Site, quero a página." A rede desvia o pedido para o proxy.' : '"Proxy, busque esta página para mim."';
+        if (e.f === 'cai') return { nos, off: ['x'], p: [['c', 'x', ped, 'erro']], fim: T ? ['Para de abrir, e o usuário não entende por quê.', 'Nada foi configurado no computador dele. O técnico precisa saber que há um proxy no caminho.'] : ['O navegador não abre nada.', 'O site e a internet estão bons. O defeito está no proxy ou no endereço dele nas configurações.'] };
+        if (e.f === 'bloq') return { nos, p: [['c', 'x', ped, 'ok'], ['x', 'x', 'Consulta as regras: este site não é permitido.'], ['x', 'c', '"Acesso negado." O pedido fica registrado.', 'ok']], fim: ['O site nem ficou sabendo.', 'O proxy recusou antes de buscar. Os outros sites continuam liberados.'] };
+        if (e.f === 'dois') return { nos, p: [['c', 'x', ped, 'ok'], ['x', 'x', 'Tem uma cópia válida na cache.'], ['x', 'c', 'Entrega a cópia.', 'ok']], fim: ['Mais rápido e sem gastar a internet.', 'A página não foi buscada de novo. Isso vale para conteúdo que pode ser guardado e que o proxy consegue ler.'] };
+        return { nos, p: [['c', 'x', ped, 'ok'], ['x', 'x', 'Consulta as regras: permitido.'], ['x', 's', '"Quero a página." O pedido sai com o endereço do proxy.', 'ok'], ['s', 'x', 'Entrega a página.', 'ok'], ['x', 'c', 'Guarda uma cópia e entrega a página.', 'ok']], fim: ['O site enxerga o proxy.', T ? 'A diferença para o direto está no computador: ele acha que falou com o site.' : 'O computador sabe que usa um proxy, porque o endereço dele está nas configurações.'] };
+      } });
+  }
+};
+
+// ================= VLSM =================
+const tamDe = h => 2 ** Math.ceil(Math.log2(h + 2));       // menor bloco que comporta h computadores
+const prefDe = t => 32 - Math.round(Math.log2(t));
+// reparte: devolve [{ i (posição na lista original), h, t (tamanho), ini }]; cada bloco começa em um múltiplo do próprio tamanho
+function reparte(hs, modo) {
+  let l = hs.map((h, i) => ({ i, h, t: tamDe(h) }));
+  if (modo === 'igual') { const m = Math.max.apply(null, l.map(x => x.t)); l.forEach(x => { x.t = m; }); }
+  if (modo === 'maior') l = l.slice().sort((a, b) => b.t - a.t || a.i - b.i);
+  let p = 0; l.forEach(x => { x.ini = Math.ceil(p / x.t) * x.t; p = x.ini + x.t; });
+  return l;
+}
+const SET4 = ['Atendimento', 'Vendas', 'Financeiro', 'Ligação entre roteadores'];
+const vlsm = {
+  id: 'vlsm', nome: 'VLSM: sub-redes de tamanhos diferentes',
+  texto: `<p>Imagine repartir uma pizza de 8 fatias entre quatro pessoas. Dar 2 para cada uma parece justo, mas uma queria 4 e outra só 1. Com sub-redes acontece igual: cortar tudo do mesmo tamanho <b>desperdiça</b> endereços de um lado e <b>falta</b> do outro.</p>
+    <p><b>VLSM</b> (máscara de sub-rede de tamanho variável) é cortar cada pedaço <b>do tamanho que o setor precisa</b>. Cada sub-rede tem a sua própria máscara.</p>
+    <h3>Primeiro, a tabela de tamanhos</h3>
+    ${tab(['Prefixo', 'Endereços', 'Computadores'], [30, 29, 28, 27, 26, 25].map(p => ['/' + p, bloco(p), hostsDe(p)]))}
+    <p>Procure sempre a primeira linha em que os computadores <b>cabem</b>. Precisa de 30? /27. Precisa de 31? Já é /26.</p>
+    <h3>O método, em quatro passos</h3>
+    <ol><li><b>Coloque os setores em ordem, do maior para o menor.</b></li><li>Para cada um, ache o menor bloco que serve.</li><li>O primeiro começa no início da rede. Cada um dos outros começa <b>onde o anterior terminou</b>.</li><li>Anote rede, faixa de computadores e broadcast de cada um.</li></ol>
+    <h3>Exemplo, com 192.168.10.0/24</h3>
+    <p>Vendas precisa de 100 computadores, o Financeiro de 50, o Atendimento de 20, e a ligação entre dois roteadores precisa de 2.</p>
+    ${tab(['Setor', 'Bloco', 'Rede', 'Hosts', 'Broadcast'], reparte([20, 100, 50, 2], 'maior').map(x => [`${SET4[x.i]} (${x.h})`, `/${prefDe(x.t)}`, '.' + x.ini, `.${x.ini + 1} a .${x.ini + x.t - 2}`, '.' + (x.ini + x.t - 1)]))}
+    <p>Sobram os endereços de .228 a .255 para o futuro. Com quatro pedaços iguais (/26, de 62 computadores), Vendas <b>não caberia</b>.</p>
+    <p class="regra">Comece pelo <b>maior</b>. Um bloco só pode começar em um <b>múltiplo do próprio tamanho</b>: um /25 (128 endereços) começa em 0 ou em 128, nunca em 32.</p>
+    <h3>Por que a ordem importa</h3>
+    <p>Se o Atendimento (bloco de 32) vier primeiro, ele ocupa de 0 a 31. Vendas precisa de 128 e só pode começar em 128. De 32 a 127 fica um <b>buraco</b>. Quem só segue em frente acha que a rede acabou. Quem percebe precisa voltar e encaixar os outros setores ali, uma conta em que é fácil errar e sobrepor redes. Do maior para o menor, os buracos não aparecem.</p>
+    <h3>VLSM e CIDR</h3>
+    <p>O VLSM <b>divide</b> uma rede em pedaços diferentes. O CIDR é a notação <code>/n</code>, que aceita qualquer tamanho, e permite também o caminho inverso: <b>juntar</b> redes vizinhas em uma só rota.</p>
+    <h3>Em resumo</h3>
+    <p>Ordene do maior para o menor, dê a cada setor o menor bloco que serve e encaixe um depois do outro.</p>`,
+  banco: [
+    [1, 'O que o VLSM permite fazer?', 'Usar máscaras de tamanhos diferentes dentro da mesma rede', [['Usar endereços IP repetidos na mesma rede', 'Endereço repetido causa conflito.'], ['Trocar endereços privados por públicos', 'Isso é o NAT.'], ['Entregar endereços automaticamente', 'Isso é o DHCP.']], ['VLSM: máscara de sub-rede de tamanho variável.', 'Cada sub-rede fica do tamanho que precisa.']],
+    [1, 'No cálculo de VLSM, por qual sub-rede se começa?', 'Pela que precisa de mais computadores', [['Pela que precisa de menos computadores', 'Isso deixa buracos no meio da rede, e é preciso voltar para preenchê-los.'], ['Pela primeira em ordem alfabética', 'O nome do setor não muda a conta.'], ['Por qualquer uma: a ordem nunca importa', 'Um bloco grande só pode começar em certos endereços.']], ['Do maior para o menor.', 'Assim, cada bloco começa exatamente onde o anterior terminou.']],
+    [1, 'Qual é o menor bloco para uma ligação entre dois roteadores, com 2 endereços utilizáveis?', '/30', [['/29', 'Tem 6 endereços utilizáveis: sobram 4.'], ['/28', 'Tem 14 endereços utilizáveis.'], ['/24', 'Tem 254: um desperdício.']], ['/30 deixa 2 bits de host.', '2<sup>2</sup> − 2 = 2: um endereço para cada roteador.']],
+    ce(2, 'Com o VLSM, a rede 192.168.1.0/24 pode ter, ao mesmo tempo, uma sub-rede /25 e duas /26.', true, ['/25: de 0 a 127.', 'Primeira /26: de 128 a 191. Segunda /26: de 192 a 255.', 'As três se encaixam, sem sobreposição.']),
+    [2, 'Um setor tem 31 computadores. Qual é o menor bloco que serve?', '/26', [['/27', 'O /27 tem só 30 endereços para computadores.'], ['/25', 'Serve, mas desperdiça: são 126.'], ['/28', 'Tem só 14.']], ['31 + 2 (rede e broadcast) = 33 endereços.', '32 não basta; o próximo bloco é 64.', '64 endereços = /26.']],
+    [2, 'Em 192.168.5.0/24, a primeira sub-rede é um /25. Onde começa a próxima?', '192.168.5.128', [['192.168.5.64', 'O /25 ocupa de 0 a 127.'], ['192.168.5.127', 'Esse é o broadcast da primeira.'], ['192.168.5.129', 'Esse já seria o primeiro computador da próxima.']], ['Um /25 tem 128 endereços: de 0 a 127.', 'A próxima começa no 128.']],
+    ce(3, 'A sub-rede 192.168.1.32/25 é um bloco válido.', false, ['Um /25 tem 128 endereços.', 'Ele só pode começar em um múltiplo de 128: 0 ou 128.', 'O endereço 32 fica dentro do bloco que começa em 0.']),
+    [3, 'Uma rede /24 deve atender setores de 60, 60, 60 e 100 computadores. É possível com VLSM?', 'Não: seriam necessários 320 endereços', [['Sim: a soma é 280, e o /24 tem 256', 'A soma dos computadores já passa de 254.'], ['Sim, desde que se comece pelo menor', 'Mudar a ordem não cria endereços.'], ['Não: o VLSM só aceita setores iguais', 'O VLSM existe justamente para tamanhos diferentes.']], ['60 computadores pedem um bloco de 64. São três: 192.', '100 computadores pedem um bloco de 128.', '192 + 128 = 320, e o /24 tem 256.']]
+  ],
+  geradores: [
+    nv => { const op = [2, 5, 6, 10, 14, 20, 25, 30, 40, 50, 60]; let hs; do { hs = nv === 1 ? [pick([70, 90, 100, 120]), pick([35, 50, 60])] : nv === 2 ? [pick([80, 100, 126]), pick([40, 50, 62]), pick([12, 14, 20, 28])] : [pick([50, 60, 62]), pick([33, 45, 58]), pick([18, 25, 30]), pick(op.slice(0, 5))]; } while (new Set(hs.map(tamDe)).size < hs.length && nv < 3);
+      const l = reparte(hs, 'maior'), k = nv === 1 ? 1 : l.length - 1, x = l[k], b = `192.168.${rnd(0, 200)}.`, r = (i, t) => `${b}${i}/${prefDe(t)}`, certa = r(x.ini, x.t);
+      const er = [[r(0, x.t), 'Esse começo já foi ocupado pela sub-rede maior.'], [r(x.ini, x.t * 2), 'O bloco é maior do que o necessário.'], x.t > 4 ? [r(x.ini, x.t / 2), 'Nesse bloco os computadores não cabem.'] : [r(x.ini, 16), 'O bloco é maior do que o necessário.'], [r(x.ini + x.t, x.t), 'Pulou um bloco: ela começa onde a anterior termina.'], [r(l[k - 1].ini, x.t), 'Esse começo já é da sub-rede anterior.']].filter(z => z[0] !== certa);
+      return { nv, q: `Divida ${cod(b + '0/24')} com VLSM, do maior para o menor, em sub-redes de ${hs.slice(0, -1).join(', ')} e ${hs[hs.length - 1]} computadores. Qual é a sub-rede do setor de ${x.h} computadores?`, certa, erradas: er,
+        passos: l.map((z, i) => `${z.h} computadores + 2 = ${z.h + 2}: bloco de ${z.t} (/${prefDe(z.t)}), ${i ? `a partir do .${z.ini}` : 'no início da rede'}: de .${z.ini} a .${z.ini + z.t - 1}.`).concat(`Resposta: <mark>${certa}</mark>.`), mac: 'Do maior para o menor, cada bloco começa onde o anterior terminou.' }; },
+    nv => { const h = nv === 1 ? pick([5, 12, 25, 60, 100]) : nv === 2 ? pick([6, 7, 14, 15, 30, 31, 62, 63]) : pick([126, 127, 200, 254, 255, 500, 510, 511, 1000]), t = tamDe(h), p = prefDe(t);
+      return { nv, q: `Qual é o menor bloco que atende um setor com ${fmt(h)} computadores?`, certa: `/${p}, com ${fmt(t)} endereços`, erradas: [[`/${p + 1}, com ${fmt(t / 2)} endereços`, `Tem só ${fmt(t / 2 - 2)} endereços para computadores.`], [`/${p - 1}, com ${fmt(t * 2)} endereços`, 'Serve, mas desperdiça: há um bloco menor.'], [`/${p + 2}, com ${fmt(t / 4)} endereços`, 'É pequeno demais.'], [`/${p - 2}, com ${fmt(t * 4)} endereços`, 'É quatro vezes maior do que o necessário.']],
+        passos: [`Some rede e broadcast: ${fmt(h)} + 2 = ${fmt(h + 2)} endereços.`, `Potências de 2: ${fmt(t / 2)} não basta; ${fmt(t)} basta.`, `${fmt(t)} = 2<sup>${32 - p}</sup>, então são ${32 - p} bits de host: 32 − ${32 - p} = <mark>/${p}</mark>.`], mac: 'Some 2 e suba até a próxima potência de 2.' }; }
+  ],
+  extra(el) {
+    const hs = [20, 100, 50, 2], OP = [2, 6, 10, 14, 20, 30, 31, 50, 62, 100, 126]; let modo = 'maior';
+    const COR = ['var(--acc)', 'var(--ok)', 'var(--dif)', 'var(--soft)'];
+    el.innerHTML = `<h2>Reparta a rede 192.168.10.0/24</h2><p class="dica">São 256 endereços. Mude o tamanho dos setores e a forma de dividir.</p><div class="form">${SET4.map((s, i) => `<label>${i + 1}. ${s}<select data-i="${i}">${OP.map(o => `<option${o === hs[i] ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="chips">${[['maior', 'VLSM: do maior para o menor'], ['lista', 'Na ordem da lista, sem voltar'], ['igual', 'Todos do mesmo tamanho']].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div><div class="fig"></div><div class="saida" aria-live="polite"></div>`;
+    const des = () => {
+      const l = reparte(hs, modo), fora = l.filter(x => x.ini + x.t > 256), dentro = l.filter(x => x.ini + x.t <= 256), W = 304 / 256;
+      el.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === modo));
+      el.querySelector('.fig').innerHTML = `<svg viewBox="0 0 320 92" role="img" aria-label="Ocupação dos 256 endereços: ${dentro.map(x => `${SET4[x.i]} de ${x.ini} a ${x.ini + x.t - 1}`).join('; ')}" style="width:100%;max-width:640px;display:block;margin:14px auto;color:var(--ink)">
+        <rect x="8" y="22" width="304" height="40" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>${dentro.map(x => `<rect x="${8 + x.ini * W}" y="22" width="${x.t * W}" height="40" fill="${COR[x.i]}" stroke="var(--sup)" stroke-width="1.5"/>${x.t >= 16 ? `<text x="${8 + (x.ini + x.t / 2) * W}" y="48" font-size="15" font-weight="800" text-anchor="middle" fill="var(--sobre)">${x.i + 1}</text>` : `<text x="${8 + (x.ini + x.t / 2) * W}" y="16" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">${x.i + 1}</text>`}`).join('')}
+        ${[0, 64, 128, 192, 255].map(v => `<text x="${8 + v * W}" y="80" font-size="12" text-anchor="${v ? v === 255 ? 'end' : 'middle' : 'start'}" fill="currentColor">.${v}</text>`).join('')}</svg>`;
+      const livre = 256 - dentro.reduce((s, x) => s + x.t, 0);
+      el.querySelector('.saida').innerHTML = `<b>${fora.length ? 'Não coube tudo' : 'Coube'}</b>${tab(['Setor', 'Sub-rede', 'Faixa'], l.map(x => { const f = x.ini + x.t > 256; return [`${x.i + 1}. ${SET4[x.i]} (${x.h})`, f ? `precisa de um /${prefDe(x.t)}` : `.${x.ini}/${prefDe(x.t)}`, f ? '<b style="color:var(--bad)">✗ passou do fim</b>' : `.${x.ini} a .${x.ini + x.t - 1}`]; }))}<p>Endereços livres: <b>${livre}</b>.</p><p>${modo === 'igual' ? `Todos receberam um /${prefDe(l[0].t)}, do tamanho que o maior setor exige. ${fora.length ? 'Os setores pequenos ocuparam blocos grandes, e faltou lugar.' : 'Funciona, mas os setores pequenos ficam com endereços sobrando.'}`
+        : modo === 'lista' ? (fora.length ? `Cada bloco só começa em um múltiplo do próprio tamanho. Pondo um depois do outro, a rede chegou ao fim antes de todos entrarem. ${reparte(hs, 'maior').some(x => x.ini + x.t > 256) ? 'Aqui, a soma dos blocos também passa de 256.' : 'Mas há lugar: seria preciso voltar e usar o buraco que ficou no meio. Compare com o VLSM do maior para o menor.'}` : 'Nesta combinação deu certo. Com outros tamanhos, a mesma ordem pode deixar buracos no meio da rede.')
+        : fora.length ? 'Nem do maior para o menor coube: a soma dos blocos passa de 256. É preciso uma rede maior, como um /23.' : 'Cada bloco começa onde o anterior termina, e o espaço livre fica inteiro, no fim.'}</p>`;
+    };
+    el.querySelector('.form').addEventListener('change', e => { hs[+e.target.dataset.i] = +e.target.value; des(); });
+    el.querySelector('.chips').onclick = e => { const b = e.target.closest('button'); if (b) { modo = b.dataset.k; des(); } };
+    des();
+  }
+};
+
+// ================= MTU E FRAGMENTAÇÃO =================
+// total: tamanho do pacote com 20 bytes de cabeçalho; devolve os fragmentos [{ d: dados, ini: posição, off, mf }]
+function fragmenta(total, mtu) {
+  if (total <= mtu) return [{ d: total - 20, ini: 0, off: 0, mf: 0 }];
+  const D = total - 20, m = Math.floor((mtu - 20) / 8) * 8, r = [];
+  for (let i = 0; i < D; i += m) r.push({ d: Math.min(m, D - i), ini: i, off: i / 8, mf: i + m < D ? 1 : 0 });
+  return r;
+}
+const by = n => fmt(n) + ' bytes';
+const mtu = {
+  id: 'mtu', nome: 'MTU e fragmentação',
+  texto: `<p>Um caminhão alto chega a um túnel baixo. Há duas saídas: <b>dividir a carga</b> em caminhões menores ou <b>voltar e avisar</b> que ali não passa. Na rede, a altura do túnel é o <b>MTU</b>.</p>
+    <p><b>MTU</b> (unidade máxima de transmissão) é o tamanho do maior pacote que um trecho da rede aceita. Na Ethernet comum são <b>1.500 bytes</b>, contando o cabeçalho IP. Cada trecho do caminho pode ter o seu.</p>
+    <h3>Dividir a carga: a fragmentação</h3>
+    <p>No IPv4, se o pacote é maior que o próximo trecho, o roteador pode cortá-lo em <b>fragmentos</b>. Cada fragmento vira um pacote, com o seu próprio cabeçalho.</p>
+    <p class="regra">Quem <b>corta</b> é a origem ou um roteador do caminho. Quem <b>junta</b> é só o <b>destino</b>.</p>
+    <h3>Como o destino remonta</h3>
+    ${tab(['Campo do cabeçalho', 'Para que serve'], [['<b>Identificação</b>', 'O mesmo número em todos os pedaços do mesmo pacote'], ['<b>MF</b> (mais fragmentos)', '1 = ainda vem mais; 0 = este é o último'], ['<b>Deslocamento</b> (offset)', 'Em que posição o pedaço se encaixa, contada <b>de 8 em 8 bytes</b>'], ['<b>DF</b> (não fragmentar)', '1 = proibido cortar']])}
+    <h3>A conta, passo a passo</h3>
+    <p>Um pacote de 4.000 bytes vai passar por um trecho de MTU 1.500.</p>
+    <ol><li>Tire o cabeçalho: 4.000 − 20 = <b>3.980</b> bytes de dados.</li><li>Em cada fragmento cabem 1.500 − 20 = <b>1.480</b> bytes de dados. Esse número precisa ser múltiplo de 8, e 1.480 é.</li><li>Divida: 1.480 + 1.480 + 1.020 = 3.980. São <b>3 fragmentos</b>.</li><li>Devolva 20 bytes de cabeçalho a cada um.</li></ol>
+    ${tab(['Nº', 'Dados', 'Total', 'MF', 'Deslocamento'], fragmenta(4000, 1500).map((x, i) => [`${i + 1}º`, fmt(x.d), fmt(x.d + 20), x.mf, `${fmt(x.ini)} ÷ 8 = <b>${x.off}</b>`]))}
+    <h3>Voltar e avisar: o DF</h3>
+    <p>Com <b>DF = 1</b>, o roteador não pode cortar. Ele <b>descarta</b> o pacote e avisa a origem por ICMP (destino inalcançável, "é preciso fragmentar"). A origem passa a mandar pacotes menores. Assim ela descobre o menor MTU do caminho, o <b>MTU do caminho</b> (Path MTU).</p>
+    <p>Se um firewall bloqueia esse ICMP, a origem nunca recebe o aviso. O sintoma é curioso: a conexão abre, textos curtos passam, mas páginas e arquivos grandes <b>travam</b>.</p>
+    <h3>Por que evitar fragmentos</h3>
+    <ul><li>Se <b>um</b> pedaço se perde, o pacote <b>inteiro</b> é perdido.</li><li>Cada pedaço gasta mais 20 bytes de cabeçalho.</li></ul>
+    <h3>No IPv6</h3>
+    <p>Os roteadores <b>não fragmentam</b>. Só a origem pode dividir. Em troca, todo trecho precisa aceitar pelo menos <b>1.280 bytes</b>.</p>
+    <h3>Em resumo</h3>
+    <p>MTU é o tamanho máximo por trecho. Pacote maior é cortado (DF = 0) ou descartado com aviso (DF = 1). O destino junta os pedaços pelo número, pelo MF e pelo deslocamento.</p>`,
+  banco: [
+    [1, 'O que é o MTU de um trecho da rede?', 'O tamanho do maior pacote que ele aceita', [['A velocidade máxima, em Mb/s', 'Essa é a largura de banda.'], ['O número máximo de roteadores no caminho', 'Quem limita isso é o TTL.'], ['A distância máxima do cabo', 'Essa é uma medida física, em metros.']], ['MTU: unidade máxima de transmissão.', 'É um tamanho, medido em bytes.']],
+    [1, 'Qual é o MTU da Ethernet comum?', '1.500 bytes', [['1.480 bytes', 'Esse é o espaço para dados, sem os 20 do cabeçalho IP.'], ['1.280 bytes', 'Esse é o mínimo exigido pelo IPv6.'], ['65.535 bytes', 'Esse é o tamanho máximo de um pacote IPv4.']], ['O valor padrão é 1.500 bytes.', 'Ele inclui o cabeçalho IP.']],
+    [1, 'No IPv4, quem junta os fragmentos de um pacote?', 'O computador de destino', [['O primeiro roteador do caminho', 'Roteadores podem cortar, mas não juntam.'], ['O último roteador do caminho', 'Ele apenas repassa os pedaços.'], ['O switch da rede local', 'O switch não trabalha com fragmentos IP.']], ['Os pedaços podem seguir caminhos diferentes.', 'Só no destino todos se encontram.']],
+    ce(2, 'Se um dos fragmentos se perde, o destino aproveita os outros e entrega o pacote incompleto.', false, ['Falta uma parte dos dados.', 'O destino descarta tudo, e o pacote inteiro é considerado perdido.']),
+    [2, 'Um pacote com DF = 1 chega a um trecho com MTU menor que ele. O que o roteador faz?', 'Descarta o pacote e avisa a origem por ICMP', [['Corta o pacote mesmo assim', 'DF = 1 proíbe o corte.'], ['Guarda o pacote até o MTU aumentar', 'O MTU do trecho não muda sozinho.'], ['Envia o pacote inteiro, sem avisar', 'O trecho não aceita esse tamanho.']], ['DF: não fragmentar.', 'Sem poder cortar, só resta descartar e avisar.', 'Com o aviso, a origem manda pacotes menores.']],
+    [2, 'Qual campo indica que um fragmento é o último?', 'MF = 0', [['DF = 1', 'DF proíbe a fragmentação.'], ['Deslocamento = 0', 'Deslocamento 0 é do primeiro fragmento.'], ['TTL = 0', 'O TTL conta os roteadores.']], ['MF: mais fragmentos.', '1 = ainda vem mais. 0 = acabou.']],
+    ce(2, 'No IPv6, os roteadores do caminho não fragmentam os pacotes.', true, ['No IPv6, só a origem pode fragmentar.', 'Isso alivia o trabalho dos roteadores.']),
+    [3, 'Um fragmento tem deslocamento 185. Em que byte dos dados originais ele começa?', '1.480', [['185', 'O campo é contado em blocos de 8 bytes.'], ['1.500', 'Esse é o MTU da Ethernet.'], ['23', 'Dividiu por 8, em vez de multiplicar.']], ['O deslocamento conta de 8 em 8 bytes.', '185 × 8 = 1.480.']],
+    [3, 'Depois da troca de um equipamento, sites abrem o texto inicial, mas travam ao carregar arquivos grandes. O ping comum funciona. O que investigar?', 'O MTU do caminho e o bloqueio de mensagens ICMP', [['O servidor DNS', 'O site abriu pelo nome: o DNS respondeu.'], ['A falta de endereço IP', 'Sem IP, nada abriria.'], ['A porta 53 no firewall', 'A 53 é do DNS, que está funcionando.']], ['Pacotes pequenos passam; os grandes, não.', 'Se o ICMP de aviso está bloqueado, a origem não sabe que deve reduzir o tamanho.', 'É um problema clássico de MTU.']]
+  ],
+  geradores: [
+    nv => { const M = nv === 1 ? 1500 : nv === 2 ? pick([1500, 1020, 820]) : pick([1400, 1000, 576]), m = Math.floor((M - 20) / 8) * 8, k = nv === 1 ? rnd(2, 3) : rnd(2, 5), T = m * (k - 1) + pick([200, 280, 360, 440]) + 20, F = fragmenta(T, M), n = F.length;
+      return { nv, q: `Um pacote IPv4 de ${by(T)}, com 20 de cabeçalho, vai passar por um trecho de MTU ${by(M)}. Em quantos fragmentos ele será dividido?`, certa: String(n), erradas: [[String(n + 1), 'Contou um pedaço a mais.'], [String(n - 1), 'Faltou o pedaço com o resto dos dados.'], [String(n + 2), 'Contou dois pedaços a mais.'], [String(n * 2), 'Não há motivo para dobrar.']],
+        passos: [`Dados: ${fmt(T)} − 20 = ${fmt(T - 20)} bytes.`, `Dados por fragmento: ${fmt(M)} − 20 = ${fmt(M - 20)}${(M - 20) % 8 ? `. Não é múltiplo de 8: desce para ${fmt(m)}` : ', que é múltiplo de 8'}.`, `Divida: ${F.map(x => fmt(x.d)).join(' + ')} = ${fmt(T - 20)}.`, `São <mark>${n} fragmentos</mark>.`], mac: 'Tire 20, divida pelo que cabe e arredonde para cima.' }; },
+    nv => { const M = nv < 3 ? 1500 : pick([1020, 820, 620]), m = M - 20, k = nv === 1 ? 2 : rnd(2, 4), T = m * (k - 1) + pick([200, 300, 420, 500]) + 20, F = fragmenta(T, M), u = F[F.length - 1];
+      return { nv, q: `Um pacote IPv4 de ${by(T)}, com 20 de cabeçalho, é fragmentado para um trecho de MTU ${by(M)}. Qual é o tamanho total do <b>último</b> fragmento?`, certa: by(u.d + 20), erradas: [[by(u.d), 'Esses são só os dados: faltou somar o cabeçalho de 20.'], [by(M), 'Esse é o tamanho dos fragmentos cheios.'], [by(T - M * (F.length - 1)), 'Dividiu o pacote pelo MTU, sem descontar os cabeçalhos.'], [by(u.d + 40), 'Somou o cabeçalho duas vezes.']].filter(e => e[0] !== by(u.d + 20)),
+        passos: [`Dados: ${fmt(T)} − 20 = ${fmt(T - 20)}. Cabem ${fmt(m)} por fragmento.`, `Os primeiros levam ${F.length - 1} × ${fmt(m)} = ${fmt(m * (F.length - 1))}. Sobram ${fmt(u.d)}.`, `Some o cabeçalho: ${fmt(u.d)} + 20 = <mark>${by(u.d + 20)}</mark>.`], mac: 'Cada fragmento ganha o seu cabeçalho de 20 bytes.' }; },
+    nv => { const M = nv < 3 ? 1500 : pick([1020, 820, 620]), m = M - 20, i = nv === 1 ? 2 : rnd(2, 4), b = m * (i - 1);
+      return { nv, q: `Os fragmentos de um pacote levam ${fmt(m)} bytes de dados cada um. Qual é o valor do campo deslocamento no ${i}º fragmento?`, certa: fmt(b / 8), erradas: [[fmt(b), 'Essa é a posição em bytes: faltou dividir por 8.'], [fmt(m * i / 8), `Esse é o valor do ${i + 1}º fragmento.`], [fmt(b / 4), 'Dividiu por 4. O campo conta de 8 em 8.'], [String(i - 1), 'Esse é o número de fragmentos anteriores.']],
+        passos: [`Antes dele vieram ${i - 1} × ${fmt(m)} = ${fmt(b)} bytes.`, `O campo conta de 8 em 8: ${fmt(b)} ÷ 8 = <mark>${fmt(b / 8)}</mark>.`], mac: 'Deslocamento = bytes anteriores ÷ 8.' }; }
+  ],
+  extra(el) {
+    const S = { t: '1500', m: '1000', d: '0', f: 'ok' };
+    const G = [['t', 'Tamanho do pacote', [['600', '600 bytes'], ['1200', '1.200 bytes'], ['1500', '1.500 bytes']]], ['m', 'MTU do trecho do meio', [['1500', '1.500'], ['1400', '1.400'], ['1000', '1.000'], ['576', '576']]], ['d', 'Pode cortar?', [['0', 'Sim (DF = 0)'], ['1', 'Não (DF = 1)']]], ['f', 'Falha', [['ok', 'Nenhuma'], ['perde', 'Perder um pacote no caminho'], ['icmp', 'Firewall bloqueia o ICMP']]]];
+    el.innerHTML = `<h2>Faça o pacote passar no túnel</h2><p class="dica">O trecho do meio é o mais estreito. Mude o tamanho, a permissão de corte e a falha.</p>${G.map(([k, t, o]) => `<p style="margin:10px 0 6px"><b>${t}</b></p><div class="chips" data-g="${k}">${o.map(([v, x]) => `<button type="button" data-v="${v}">${x}</button>`).join('')}</div>`).join('')}<div class="fig"></div><div class="saida" aria-live="polite"></div>`;
+    const des = () => {
+      const T = +S.t, M = +S.m, cabe = T <= M, corta = !cabe && S.d === '0', F = corta ? fragmenta(T, M) : [{ d: T - 20, ini: 0, off: 0, mf: 0 }], barra = !cabe && S.d === '1', perde = S.f === 'perde' && !barra;
+      el.querySelectorAll('.chips').forEach(c => c.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', S[c.dataset.g] === b.dataset.v)));
+      const alt = 14 + M / 1500 * 44, y0 = 62, px = barra ? 0 : F.length;
+      const ultimo = perde ? F.length - 1 : -1, esc = 58 / 1500;
+      const cx = (x, w, txt, cor) => `<rect x="${x}" y="${y0 - 11}" width="${w}" height="22" rx="3" fill="${cor}"/><text x="${x + w / 2}" y="107" font-size="12" text-anchor="middle" fill="currentColor">${txt}</text>`;
+      let gx = 118; const peda = F.map((f, i) => { const w = Math.max(9, (f.d + 20) * esc), r = i === ultimo ? cx(gx, w, '✗', 'var(--bad)') : cx(gx, w, fmt(f.d + 20), 'var(--ok)'); gx += Math.max(w, 24) + 5; return r; }).join('');
+      const okd = !barra && !perde;
+      el.querySelector('.fig').innerHTML = `<svg viewBox="0 0 320 124" role="img" aria-label="${barra ? 'O pacote é descartado antes do túnel' : corta ? `O pacote passa em ${F.length} fragmentos` : 'O pacote passa inteiro'}${perde ? ', mas um se perde' : ''}" style="width:100%;max-width:600px;display:block;margin:14px auto;color:var(--ink)">
+        <path d="M2 ${y0 - alt / 2} H2 M108 14 V${y0 - alt / 2} H228 V14 M108 110 V${y0 + alt / 2} H228 V110" stroke="currentColor" stroke-width="3" fill="none"/><text x="168" y="12" font-size="12" font-weight="800" text-anchor="middle" fill="currentColor">MTU ${fmt(M)}</text>
+        ${cx(20, T * esc, fmt(T), 'var(--acc)')}<text x="50" y="${y0 - 26}" font-size="12" font-weight="800" text-anchor="middle" fill="currentColor">Origem</text>
+        ${barra ? `<text x="98" y="${y0 + 8}" font-size="24" font-weight="800" text-anchor="middle" fill="var(--bad)">✗</text>` : peda}
+        <text x="274" y="${y0 - 26}" font-size="12" font-weight="800" text-anchor="middle" fill="currentColor">Destino</text><text x="274" y="${y0 + 9}" font-size="26" font-weight="800" text-anchor="middle" fill="${okd ? 'var(--ok)' : 'var(--bad)'}">${okd ? '✓' : '✗'}</text></svg>`;
+      const tb = corta ? tab(['Nº', 'Dados', 'Total', 'MF', 'Desloc.'], F.map((f, i) => [`${i + 1}º${i === ultimo ? ' <b style="color:var(--bad)">✗</b>' : ''}`, fmt(f.d), fmt(f.d + 20), f.mf, f.off])) : '';
+      let t, m;
+      if (barra) { t = S.f === 'icmp' ? 'Travou, e ninguém avisou' : 'Descartado, com aviso'; m = S.f === 'icmp' ? 'O roteador descartou o pacote e enviou o aviso, mas o firewall o bloqueou. A origem repete o mesmo tamanho e espera. É o caso do site que abre e trava nos arquivos grandes.' : `O roteador não pode cortar. Ele descarta e avisa por ICMP: "o máximo aqui é ${fmt(M)}". A origem reenvia em pacotes de até ${by(M)}, e a conversa segue.${S.f === 'perde' ? ' Nada chegou a entrar no túnel para se perder.' : ''}`; }
+      else if (corta) { t = perde ? 'Um pedaço se perdeu, e tudo se perdeu' : `Passou em ${px} pedaços`; m = perde ? 'O destino recebeu os outros, mas não consegue remontar. Descarta tudo. Se for TCP, a origem reenvia os dados inteiros.' : `Cabem ${fmt(M)} − 20 = ${fmt(M - 20)} bytes de dados${(M - 20) % 8 ? `, mas o corte tem de ser múltiplo de 8: ${fmt(F[0].d)}` : ''}. O destino junta os pedaços.${S.f === 'icmp' ? ' O bloqueio do ICMP não atrapalhou, porque não foi preciso avisar ninguém.' : ''}`; }
+      else { t = perde ? 'O pacote se perdeu' : 'Passou inteiro'; m = perde ? 'Era um pacote só. Se for TCP, a origem percebe a falta e envia de novo.' : `${by(T)} cabem no MTU de ${fmt(M)}. Não é preciso cortar, e o DF não faz diferença.`; }
+      el.querySelector('.saida').innerHTML = `<b>${t}</b>${tb}<p>${m}</p>`;
+    };
+    el.querySelectorAll('.chips').forEach(c => { c.onclick = e => { const b = e.target.closest('button'); if (b) { S[c.dataset.g] = b.dataset.v; des(); } }; });
+    des();
+  }
+};
+
+// ================= COMANDOS DE REDE =================
+const CMDS = [['ipconfig', 'Mostra o IP, a máscara e o gateway de cada adaptador'], ['ipconfig /all', 'Mostra a configuração completa, com MAC, servidor DHCP e servidores DNS'], ['ipconfig /release', 'Devolve o endereço recebido do DHCP'], ['ipconfig /renew', 'Pede uma nova configuração ao servidor DHCP'], ['ipconfig /flushdns', 'Limpa a cache de DNS do computador'], ['ipconfig /displaydns', 'Mostra a cache de DNS do computador'], ['nslookup', 'Consulta um servidor DNS sobre um nome ou um IP'], ['netstat -a', 'Mostra as conexões e as portas que estão à escuta'], ['netstat -r', 'Mostra a tabela de rotas do computador']];
+const DEF = ['O DHCP não entregou um endereço', 'O roteador (gateway) não responde', 'A ligação do roteador com a internet caiu', 'O servidor DNS não responde', 'A cache de DNS do computador está velha'];
+const T1 = 'Esgotado o tempo limite do pedido.', IPOK = 'Endereço IPv4 . . . : 192.168.0.20\nMáscara . . . . . . : 255.255.255.0\nGateway Padrão. . . : 192.168.0.1\nServidores DNS. . . : 192.168.0.53', GWOK = 'Resposta de 192.168.0.1: tempo=1ms TTL=64', EXOK = 'Resposta de 203.0.113.10: tempo=18ms TTL=54', NSOK = 'Servidor: 192.168.0.53\nResposta não autoritativa:\nNome:     www.exemplo.com.br\nEndereço: 203.0.113.10', NSNO = 'Servidor: 192.168.0.53\nDNS request timed out.', NOHOST = 'A solicitação ping não pôde encontrar o host www.exemplo.com.br.';
+const CLIQUES = ['ipconfig /all', 'ping 192.168.0.1', 'ping 203.0.113.10', 'nslookup www.exemplo.com.br', 'ping www.exemplo.com.br'];
+const CASOS = [
+  { d: 0, s: ['Endereço IPv4 . . . : 169.254.10.20\nMáscara . . . . . . : 255.255.0.0\nGateway Padrão. . . :\nServidores DNS. . . :', 'Falha na transmissão.', 'Falha na transmissão.', 'Nenhum servidor DNS configurado.', NOHOST], e: 'O endereço 169.254 e o gateway vazio entregam: o computador pediu ao DHCP e ninguém respondeu. Confira o cabo ou o Wi-Fi e o servidor DHCP. Depois, use <code>ipconfig /renew</code>.' },
+  { d: 1, s: [IPOK, T1, T1, NSOK, T1], e: 'A configuração está certa e o servidor DNS, que fica na rede local, ainda responde com o que tem em cache. Mas o gateway não responde. Sem ele, nada sai da rede: verifique o roteador.' },
+  { d: 2, s: [IPOK, GWOK, T1, NSNO, NOHOST], e: 'O gateway responde, então a rede local está boa. Nem o endereço IP de fora responde: o problema está dali para a frente. O DNS falha junto, porque ele também precisa da internet para resolver nomes de fora.' },
+  { d: 3, s: [IPOK, GWOK, EXOK, NSNO, NOHOST], e: 'O endereço IP de fora responde, então a internet funciona. Só a tradução do nome falha. Teste outro servidor DNS com <code>nslookup www.exemplo.com.br 1.1.1.1</code>.' },
+  { d: 4, s: [IPOK, GWOK, EXOK, NSOK, 'Disparando contra www.exemplo.com.br [203.0.113.99]\n' + T1], e: 'Compare os endereços: o <code>nslookup</code>, que pergunta direto ao servidor, traz o final <b>.10</b>. O <code>ping</code>, que usa a cache do computador, foi para o final <b>.99</b>. O site mudou de endereço. Limpe com <code>ipconfig /flushdns</code>.' }
+];
+const comandosrede = {
+  id: 'comandosrede', nome: 'ipconfig, nslookup e netstat',
+  texto: `<p>"A internet não funciona." Antes de reiniciar tudo, o técnico faz três perguntas. Cada uma tem o seu comando no Windows:</p>
+    ${tab(['Pergunta', 'Comando'], [['Este computador está bem configurado?', '<code>ipconfig</code>'], ['O nome do site vira endereço?', '<code>nslookup</code>'], ['Quem está conversando com quem?', '<code>netstat</code>']])}
+    <p>Junto deles entra o <code>ping</code>, para saber se um endereço responde. Para usar, abra o Prompt de Comando: tecla Windows, digite <code>cmd</code> e Enter.</p>
+    <h3>1. ipconfig: a configuração</h3>
+    ${tab(['Comando', 'O que faz'], CMDS.slice(0, 6).map(([c, t]) => [cod(c), t]))}
+    <p><b>O que olhar:</b></p>
+    <ul><li>Endereço que começa com <b>169.254</b>: o DHCP não respondeu.</li><li><b>Gateway</b> vazio: o computador não tem por onde sair da rede.</li><li><b>Servidores DNS</b> errados: os nomes não abrem.</li></ul>
+    <p class="regra"><b>/release</b> solta o endereço, <b>/renew</b> pede de novo, <b>/flushdns</b> joga fora os nomes guardados.</p>
+    <h3>2. nslookup: a tradução dos nomes</h3>
+    <ul><li><code>nslookup www.exemplo.com.br</code>: pergunta ao servidor DNS configurado.</li><li><code>nslookup www.exemplo.com.br 1.1.1.1</code>: pergunta a <b>outro</b> servidor. Serve para comparar.</li><li><code>nslookup -type=mx exemplo.com.br</code>: pede um tipo de registro, aqui o do e-mail.</li><li><code>nslookup</code>, sozinho: entra no modo interativo; <code>exit</code> sai.</li></ul>
+    ${tab(['Resposta', 'O que quer dizer'], [['Resposta não autoritativa', 'Veio do resolvedor, e não do dono do domínio. É normal.'], ['Non-existent domain', 'O nome não existe: confira se foi digitado certo.'], ['Timed out', 'O servidor DNS não respondeu a tempo.']])}
+    <p>O <code>nslookup</code> pergunta <b>direto ao servidor</b>, sem usar a cache do Windows. Já o navegador e o <code>ping</code> usam a cache. Se os dois mostram endereços diferentes, a cache pode estar velha.</p>
+    <h3>3. netstat: as conexões</h3>
+    ${tab(['Opção', 'O que mostra'], [[cod('-a'), 'Todas as conexões e as portas à escuta'], [cod('-n'), 'Endereços e portas em números, sem traduzir nomes'], [cod('-o'), 'O número do processo (PID) dono de cada conexão'], [cod('-b'), 'O nome do programa; exige abrir o Prompt como administrador'], [cod('-r'), 'A tabela de rotas, igual ao <code>route print</code>'], [cod('-e') + ' e ' + cod('-s'), 'Estatísticas da placa e de cada protocolo']])}
+    <p>As opções se juntam: <code>netstat -ano</code> é a combinação mais útil. Com o PID, você acha o programa no Gerenciador de Tarefas.</p>
+    ${tab(['Estado', 'Significado'], [['LISTENING', 'Porta aberta, esperando alguém se conectar'], ['ESTABLISHED', 'Conexão ativa, com dados podendo passar'], ['TIME_WAIT', 'Conexão já encerrada, aguardando um tempo antes de sumir'], ['CLOSE_WAIT', 'O outro lado encerrou; falta o programa daqui fechar']])}
+    <h3>A ordem do diagnóstico</h3>
+    <ol><li><code>ipconfig /all</code>: tenho IP, gateway e DNS?</li><li><code>ping</code> no gateway: a rede local funciona?</li><li><code>ping</code> em um IP de fora: a internet funciona?</li><li><code>nslookup</code>: o nome é traduzido?</li></ol>
+    <p>Vá do mais perto para o mais longe. O primeiro passo que falhar mostra onde está o problema. Só não esqueça: alguns equipamentos são configurados para <b>não responder</b> ao ping.</p>
+    <p>No Linux, os equivalentes são <code>ip addr</code>, <code>dig</code> (ou <code>nslookup</code>) e <code>ss</code>.</p>
+    <h3>Em resumo</h3>
+    <p>ipconfig olha para dentro do computador, nslookup testa os nomes, netstat mostra as conversas em andamento.</p>`,
+  banco: [
+    [1, 'Qual comando do Windows mostra o endereço IP, a máscara e o gateway do computador?', 'ipconfig', [['nslookup', 'Consulta servidores DNS.'], ['netstat', 'Mostra conexões e portas.'], ['tracert', 'Mostra o caminho até um destino.']], ['IP config: a configuração do IP.', 'Com /all, mostra também o MAC, o DHCP e o DNS.']],
+    [1, 'Qual comando testa se um nome de site é traduzido em endereço IP?', 'nslookup', [['netstat', 'Mostra conexões, não traduz nomes.'], ['ipconfig /release', 'Devolve o endereço ao DHCP.'], ['arp -a', 'Mostra a tabela de IP e MAC da rede local.']], ['NS vem de name server, servidor de nomes.', 'Lookup quer dizer procurar: ele procura o nome no DNS.']],
+    [1, 'Qual comando mostra as conexões abertas no computador?', 'netstat', [['ipconfig', 'Mostra a configuração da placa.'], ['nslookup', 'Consulta o DNS.'], ['ping', 'Testa se um endereço responde.']], ['Net de rede, stat de estatísticas e estado.', 'Ele lista conexões, portas e o estado de cada uma.']],
+    [2, 'O computador recebeu um endereço errado do DHCP, que já foi corrigido no servidor. Quais comandos trazem a nova configuração?', 'ipconfig /release e depois ipconfig /renew', [['ipconfig /flushdns e depois netstat -a', 'Um limpa a cache de nomes, e o outro lista conexões.'], ['nslookup e depois exit', 'Isso só consulta o DNS.'], ['ipconfig /displaydns, duas vezes', 'Ele apenas mostra a cache de nomes.']], ['/release devolve o endereço atual.', '/renew pede uma nova configuração ao DHCP.']],
+    [2, 'Um site mudou de servidor. Nos outros computadores ele abre, mas em um deles o nome ainda leva ao endereço antigo. O que tentar primeiro?', 'ipconfig /flushdns', [['ipconfig /release', 'Devolveria o IP do computador, que está correto.'], ['netstat -r', 'Só mostra a tabela de rotas.'], ['Trocar o cabo de rede', 'A rede funciona: os outros sites abrem.']], ['O computador guardou a resposta antiga na cache de DNS.', '/flushdns limpa a cache, e a próxima consulta traz o endereço novo.']],
+    ce(2, 'No netstat, o estado LISTENING indica uma porta que espera por conexões.', true, ['Listening quer dizer escutando.', 'Há um programa pronto para atender naquela porta.', 'Conexão em andamento é ESTABLISHED.']),
+    [2, 'Qual opção do netstat mostra o número do processo (PID) dono de cada conexão?', '-o', [['-r', 'Mostra a tabela de rotas.'], ['-n', 'Mostra endereços e portas em números.'], ['-e', 'Mostra estatísticas da placa de rede.']], ['Pense em "o" de owner, dono.', 'Com o PID, o Gerenciador de Tarefas mostra o programa.']],
+    [3, 'O ping para um IP da internet responde, mas o ping para o nome do site diz que não encontrou o host. Onde está o problema?', 'Na tradução de nomes (DNS)', [['No cabo de rede', 'Com o cabo ruim, nem o IP responderia.'], ['No gateway', 'O IP de fora respondeu: o gateway funciona.'], ['No DHCP', 'O computador já tem configuração e sai para a internet.']], ['O caminho até a internet está bom.', 'Só falha quando é preciso traduzir o nome.', 'Confirme com o nslookup.']],
+    [3, 'O nslookup responde pelo servidor 1.1.1.1, mas dá "timed out" com o servidor configurado no computador. O que concluir?', 'O servidor DNS configurado não está respondendo', [['O site está fora do ar', 'O nslookup não acessa o site.'], ['O nome não existe', 'O outro servidor encontrou o nome.'], ['O computador está sem internet', 'Ele conseguiu consultar um servidor de fora.']], ['O mesmo nome, com outro servidor, funcionou.', 'A diferença está no servidor consultado.', 'Corrija ou troque o DNS nas configurações.']]
+  ],
+  geradores: [
+    nv => { const c = pick(nv === 1 ? [CMDS[0], CMDS[4], CMDS[6], CMDS[7]] : CMDS), o = TI.embaralhar(CMDS.filter(x => x !== c)), inv = nv > 1 && Math.random() < .5;
+      return inv ? { nv, q: `Qual comando faz isto: "${c[1]}"?`, certa: cod(c[0]), erradas: o.map(x => [cod(x[0]), `${x[1]}.`]), passos: ['Separe pelo assunto: configuração é ipconfig, nome é nslookup, conexão é netstat.', `Resposta: <mark>${c[0]}</mark>.`] }
+        : { nv, q: `O que faz o comando ${cod(c[0])}?`, certa: c[1], erradas: o.map(x => [x[1], `Isso é o ${cod(x[0])}.`]), passos: ['Separe pelo assunto: configuração é ipconfig, nome é nslookup, conexão é netstat.', `${cod(c[0])}: <mark>${c[1]}</mark>.`] }; }
+  ],
+  extra(el) {
+    let c = pick(CASOS), usados = [], voto = -1; const fila = () => { const o = CASOS.filter(x => x !== c); c = pick(o); usados = []; voto = -1; des(); };
+    el.innerHTML = '<div class="a"></div><hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><div class="b"></div>';
+    const A = el.querySelector('.a');
+    const des = () => {
+      A.innerHTML = `<h2 style="font-size:22px;margin-bottom:12px">Descubra o defeito</h2><p class="dica">Um usuário diz: "o site www.exemplo.com.br não abre". Toque nos comandos, leia as respostas (resumidas) e dê o seu diagnóstico.</p>
+        <div class="chips cm">${CLIQUES.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${usados.indexOf(i) >= 0}"><code>${t}</code></button>`).join('')}</div>
+        <div class="term" aria-live="polite"><pre>${usados.length ? usados.map(i => `C:\\&gt; ${CLIQUES[i]}\n${c.s[i]}`).join('\n\n') : 'C:\\&gt; _'}</pre></div>
+        <p style="margin:14px 0 6px"><b>Qual é o defeito?</b></p><div class="chips dg">${DEF.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${voto === i}">${t}</button>`).join('')}</div>
+        <div class="saida" aria-live="polite">${voto < 0 ? '<p>Dica: comece pelo que está mais perto do computador.</p>' : voto === c.d ? `<b>Isso mesmo</b><p>${c.e}</p>` : '<b>Ainda não</b><p>Esse defeito não combina com todas as respostas. Veja qual foi o primeiro teste que falhou e compare os endereços.</p>'}</div>
+        <div class="acts"><button type="button" class="btn novo">Outro caso</button></div>`;
+      const pre = A.querySelector('pre'); pre.scrollTop = pre.scrollHeight;
+      A.querySelector('.cm').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; usados = usados.filter(x => x !== i).concat(i); des(); A.querySelectorAll('.cm button')[i].focus({ preventScroll: true }); };
+      A.querySelector('.dg').onclick = e => { const b = e.target.closest('button'); if (!b) return; voto = +b.dataset.i; des(); A.querySelectorAll('.dg button')[voto].focus({ preventScroll: true }); };
+      A.querySelector('.novo').onclick = fila;
+    };
+    des();
+    TI.classificar(el.querySelector('.b'), 'Leia o netstat', ['LISTENING', 'ESTABLISHED', 'TIME_WAIT'], [
+      ['O servidor web está ligado, mas ninguém acessou ainda', 0, 'A porta espera por conexões.'], ['Um arquivo está sendo baixado agora', 1, 'A conexão está ativa.'], ['A página já carregou, e a conexão acabou de ser encerrada', 2, 'Ela aguarda um tempo antes de sumir da lista.'], ['Um compartilhamento de arquivos pronto para receber acessos', 0, 'O serviço escuta em uma porta.'], ['Uma sessão de acesso remoto em uso', 1, 'Os dois lados estão conectados.']]);
+  }
+};
+
+// ================= SNMP =================
+const OPS = [['Get', 'O gerente pede o valor de um item'], ['GetNext', 'O gerente pede o próximo item da lista'], ['Set', 'O gerente altera um valor no equipamento'], ['Response', 'O agente responde a um pedido'], ['Trap', 'O agente avisa um evento, sem esperar confirmação'], ['Inform', 'Aviso de um evento, com confirmação de recebimento']];
+const snmp = {
+  id: 'snmp', nome: 'SNMP: monitorar a rede',
+  texto: `<p>Em um hospital, a enfermeira passa nos quartos de tempos em tempos e anota os sinais. E, se algo grave acontece, o paciente aperta a campainha. Uma rede com 200 equipamentos precisa das duas coisas. Quem faz isso é o <b>SNMP</b> (protocolo simples de gerenciamento de rede).</p>
+    <h3>Os personagens</h3>
+    <ul><li><b>Gerente:</b> o programa central, que pergunta, guarda e mostra tudo em um painel. Exemplos: Zabbix, Nagios, PRTG.</li><li><b>Agente:</b> o programa que roda <b>dentro</b> de cada equipamento: roteador, switch, impressora, servidor.</li><li><b>MIB:</b> a lista organizada do que pode ser consultado, como tempo ligado, tráfego de cada porta e nível do toner.</li><li><b>OID:</b> o número que identifica cada item da MIB. O tempo ligado, por exemplo, é <code>1.3.6.1.2.1.1.3</code>.</li></ul>
+    <h3>Perguntar ou ser avisado</h3>
+    ${tab(['Mensagem', 'O que faz'], OPS)}
+    <p class="regra">O gerente pergunta ao agente na porta <b>UDP 161</b>. Os avisos (Trap e Inform) chegam ao gerente na <b>UDP 162</b>.</p>
+    <h3>Trap ou Inform?</h3>
+    <p>O SNMP usa <b>UDP</b>, que é leve, mas não garante a entrega. Se uma <b>Trap</b> se perde, ninguém fica sabendo. O <b>Inform</b> resolve isso: quem recebe confirma, e, sem confirmação, o aviso é reenviado.</p>
+    <p>E, se o equipamento ficou <b>sem energia</b>, ele não consegue avisar nada. Por isso as consultas periódicas continuam necessárias.</p>
+    <h3>As versões</h3>
+    ${tab(['Versão', 'Segurança'], [['SNMPv1 e SNMPv2c', 'Uma senha simples, a <b>comunidade</b>, que viaja sem cifra. Quem captura o tráfego consegue ler.'], ['<b>SNMPv3</b>', 'Usuário com autenticação e criptografia. É a recomendada.']])}
+    <p>Muitos equipamentos saem de fábrica com as comunidades <code>public</code> (leitura) e <code>private</code> (alteração). Troque ou desative. No SNMPv3, prefira autenticação <b>SHA-2</b> e cifra <b>AES</b>; o MD5 ainda aparece, mas é antigo.</p>
+    <h3>Nem tudo pode ser alterado</h3>
+    <p>Cada item da MIB diz se é só de leitura ou se aceita alteração. O estado <b>desejado</b> de uma porta (<code>ifAdminStatus</code>) aceita Set: dá para desligar a porta de longe. Já o estado <b>real</b> (<code>ifOperStatus</code>) é só de leitura.</p>
+    <h3>Em resumo</h3>
+    <p>O gerente pergunta (161), o agente responde e também avisa (162). A MIB é a lista, o OID é o número de cada item. Para segurança, SNMPv3.</p>`,
+  banco: [
+    [1, 'Para que serve o SNMP?', 'Monitorar e gerenciar equipamentos de rede', [['Enviar e-mails entre servidores', 'Isso é o SMTP. As siglas são parecidas.'], ['Traduzir nomes em endereços IP', 'Isso é o DNS.'], ['Transferir arquivos', 'Isso é o FTP, por exemplo.']], ['O nome diz: protocolo simples de gerenciamento de rede.', 'Ele acompanha roteadores, switches, impressoras e servidores.'], 'S<b>N</b>MP: <b>n</b>etwork. S<b>M</b>TP: <b>m</b>ail.'],
+    [1, 'No SNMP, como se chama o programa que roda dentro do equipamento monitorado?', 'Agente', [['Gerente', 'O gerente é o programa central, que consulta.'], ['MIB', 'A MIB é a lista de itens que podem ser consultados.'], ['Resolvedor', 'Esse termo é do DNS.']], ['Gerente: pergunta e mostra no painel.', 'Agente: fica no equipamento e responde.']],
+    [1, 'Em qual porta o agente SNMP recebe as consultas do gerente?', 'UDP 161', [['UDP 162', 'Na 162, o gerente recebe os avisos.'], ['TCP 80', 'É a porta do HTTP.'], ['UDP 53', 'É a porta do DNS.']], ['Pergunta ao agente: 161.', 'Aviso ao gerente: 162.'], '161 pergunta, 162 avisa.'],
+    ce(2, 'Uma Trap é enviada pelo agente sem que o gerente tenha perguntado.', true, ['A Trap é um aviso espontâneo.', 'Exemplo: a porta de um switch caiu.']),
+    [2, 'O que é a MIB?', 'A lista organizada dos itens que podem ser consultados em um equipamento', [['A senha usada nas versões 1 e 2', 'Essa é a comunidade.'], ['O programa que mostra o painel', 'Esse é o gerente.'], ['O cabo que liga os equipamentos', 'A MIB não é um componente físico.']], ['MIB: base de informações de gerenciamento.', 'Cada item tem um número, o OID.']],
+    [2, 'Qual versão do SNMP oferece autenticação por usuário e criptografia?', 'SNMPv3', [['SNMPv1', 'Usa só a comunidade, sem cifra.'], ['SNMPv2c', 'O "c" é de comunidade: também sem cifra.'], ['Nenhuma versão', 'A versão 3 foi criada para isso.']], ['Nas versões 1 e 2c, a senha viaja aberta.', 'A versão 3 confere quem é o usuário e pode cifrar os dados.']],
+    [2, 'Qual é a diferença entre Trap e Inform?', 'O Inform pede confirmação; a Trap, não', [['A Trap usa TCP; o Inform usa UDP', 'Os dois costumam usar UDP.'], ['A Trap altera valores; o Inform só lê', 'Quem altera valores é o Set.'], ['A Trap é do gerente; o Inform é do usuário', 'Os dois são avisos sobre eventos.']], ['Os dois avisam um evento.', 'Sem a confirmação do Inform, quem enviou tenta de novo.']],
+    [3, 'Um switch ficou sem energia, e nenhuma Trap chegou. Como o gerente descobre?', 'As consultas periódicas ficam sem resposta', [['O switch envia a Trap depois de desligado', 'Sem energia, ele não envia nada.'], ['A MIB do gerente avisa sozinha', 'A MIB é uma lista, não um vigia.'], ['O DNS informa que o switch caiu', 'O DNS não acompanha equipamentos.']], ['Desligado, o equipamento não consegue avisar.', 'O gerente pergunta de tempos em tempos.', 'Sem resposta em várias tentativas, ele marca o switch como fora do ar.']],
+    [3, 'Um switch está com SNMPv2c e a comunidade "private" de fábrica, com permissão de alteração. Qual é o risco?', 'Alguém na rede pode mudar a configuração do switch', [['O switch deixa de encaminhar quadros', 'O SNMP não interfere na comutação normal.'], ['As Traps passam a usar a porta 161', 'A comunidade não muda as portas.'], ['O switch perde a tabela MAC a cada consulta', 'Consultar não apaga a tabela.']], ['"private" é uma senha conhecida por todos.', 'Com ela, um Set pode, por exemplo, desligar uma porta.', 'Troque a comunidade, limite quem consulta ou use o SNMPv3.']]
+  ],
+  geradores: [
+    nv => { const m = pick(nv === 1 ? [OPS[0], OPS[2], OPS[3], OPS[4]] : OPS), o = TI.embaralhar(OPS.filter(x => x !== m)), inv = Math.random() < .5;
+      return inv ? { nv, q: `No SNMP, qual mensagem corresponde a isto: "${m[1]}"?`, certa: m[0], erradas: o.map(x => [x[0], `${x[1]}.`]), passos: ['Get e Set partem do gerente. Response e Trap partem do agente.', `Resposta: <mark>${m[0]}</mark>.`] }
+        : { nv, q: `No SNMP, o que faz a mensagem ${m[0]}?`, certa: m[1], erradas: o.map(x => [x[1], `Essa é a mensagem ${x[0]}.`]), passos: ['Get e Set partem do gerente. Response e Trap partem do agente.', `${m[0]}: <mark>${m[1]}</mark>.`] }; }
+  ],
+  extra(el) {
+    mensagens(el, { titulo: 'Vigie a rede e simule um problema', dica: 'Escolha o que acontece e avance. Repare em como o gerente fica sabendo.', alt: 200,
+      nos: { g: { x: 52, y: 100, w: 84, t: 'Gerente' }, r: { x: 262, y: 28, w: 92, t: 'Roteador' }, s: { x: 262, y: 100, w: 92, t: 'Switch' }, i: { x: 262, y: 172, w: 92, t: 'Impressora' } },
+      grupos: [{ k: 'f', nome: 'O que acontece', ops: [['ok', 'Ronda normal'], ['cabo', 'Uma porta do switch caiu'], ['perde', 'A Trap se perdeu'], ['inf', 'O Inform se perdeu'], ['luz', 'O switch ficou sem energia'], ['set', 'Desligar uma porta de longe']] }],
+      cena(e) {
+        const get = (d, q, r) => [['g', d, `Get: "${q}" (UDP 161)`, 'ok'], [d, 'g', `Response: "${r}"`, 'ok']];
+        if (e.f === 'cabo') return { p: [['s', 's', 'Percebe que a porta 3 caiu.'], ['s', 'g', 'Trap: "a porta 3 caiu" (UDP 162)', 'ok']].concat(get('s', 'Como estão as portas?', 'A 3 está fora; as outras estão boas.')), fim: ['Aviso na hora.', 'A Trap chegou sem esperar a próxima ronda, e o gerente foi buscar os detalhes.'] };
+        if (e.f === 'perde') return { p: [['s', 's', 'Percebe que a porta 3 caiu.'], ['s', 'g', 'Trap: "a porta 3 caiu" (UDP 162)', 'erro'], ['g', 'g', 'Não recebeu nada. O painel continua verde.']].concat(get('s', 'Como estão as portas?', 'A 3 está fora.')), fim: ['Só a ronda seguinte descobriu.', 'O UDP não garante a entrega, e a Trap não pede confirmação. Por isso não se confia só nela.'] };
+        if (e.f === 'inf') return { p: [['s', 's', 'Percebe que a porta 3 caiu.'], ['s', 'g', 'Inform: "a porta 3 caiu" (UDP 162)', 'erro'], ['s', 's', 'A confirmação não veio. Vai repetir.'], ['s', 'g', 'Inform: "a porta 3 caiu"', 'ok'], ['g', 's', 'Response: "recebido"', 'ok']], fim: ['O aviso chegou na segunda tentativa.', 'A confirmação custa uma mensagem a mais, mas evita o aviso perdido.'] };
+        if (e.f === 'luz') return { off: ['s'], p: [['g', 's', 'Get: "Está tudo bem?" (UDP 161)', 'erro'], ['g', 's', 'Get: "Está tudo bem?" (nova tentativa)', 'erro'], ['g', 'g', 'Marca o switch como fora do ar e alerta a equipe.']], fim: ['O silêncio também é um sinal.', 'Sem energia, o switch não envia Trap nem Inform. Só a consulta periódica percebe.'] };
+        if (e.f === 'set') return { p: [['g', 's', 'Set: "desligue a porta 7" (UDP 161)', 'ok'], ['s', 's', 'Confere a permissão e desliga a porta.'], ['s', 'g', 'Response: "feito"', 'ok']], fim: ['O SNMP também altera.', 'É útil e perigoso: com a comunidade de fábrica, qualquer um na rede poderia fazer o mesmo. Prefira o SNMPv3.'] };
+        return { p: get('r', 'Há quanto tempo está ligado?', '41 dias.').concat(get('s', 'Quanto tráfego passou na porta 1?', '12 GB.'), get('i', 'Quanto toner resta?', '18%.')), fim: ['Tudo verde no painel.', 'O gerente repete a ronda a cada poucos minutos. O toner em 18% já permite comprar antes de acabar.'] };
+      } });
+  }
+};
+
+TI.modulo({ n: 5, nome: 'Protocolos, IPv4 e sub-redes', topicos: [transporte, portasrede, web, proxy, dns, dnsconsulta, dhcp, email, ipv4, especiais, mascara, subredes, vlsm, arpicmp, mtu, nat, comandosrede, snmp] });
 }

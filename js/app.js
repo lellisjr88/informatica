@@ -11,7 +11,7 @@ const TRILHA = [
     [3, 'Energia e Windows', 'Eletricidade, fontes, nobreak, instalação, arquivos, permissões, proteção, impressoras, CMD, PowerShell e recuperação.'],
     [4, 'Redes: fundamentos', 'Tipos, intranet, topologias, cabos, cabeamento estruturado, Ethernet, modelo OSI, TCP/IP, equipamentos, banda e latência.']]],
   ['Intermediário', [
-    [5, 'Protocolos, IPv4 e sub-redes', 'Portas, HTTP, DNS, DHCP, máscaras, cálculo de sub-redes e NAT.'],
+    [5, 'Protocolos, IPv4 e sub-redes', 'Portas, HTTP, proxy, DNS, DHCP, máscaras, sub-redes, VLSM, MTU, NAT, comandos de rede e SNMP.'],
     [6, 'Linux', 'Diretórios, comandos, usuários, permissões, processos e serviços.'],
     [7, 'Segurança e backup', 'Princípios, malware, golpes, firewall, criptografia, certificados e cópias de segurança.'],
     [8, 'Suporte ao usuário', 'Office, navegadores, e-mail, atendimento e solução de problemas.']]],
