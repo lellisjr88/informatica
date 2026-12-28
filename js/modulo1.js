@@ -1,6 +1,10 @@
 /* Módulo 1 — Fundamentos da computação
    Cada questão do banco: [nível 1-3, pergunta, resposta certa, [[errada, por que está errada]...], [passos], para memorizar]
-   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros. */
+   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros.
+
+   Fontes conferidas em 28/12/2026. Os nomes estão em FONTES, no fim deste arquivo; os endereços, no README.
+   Sem fonte oficial, mantidos por serem conhecimento básico: peopleware, thin client, analógico x digital, conversão de bases,
+   complemento de 2, tabelas das portas lógicas, meio somador, NAND universal e as três análises do compilador. */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab } = TI;
@@ -15,7 +19,8 @@ const fundamentos = {
     <p><b>Firmware</b> fica no meio do caminho: é um software gravado em um chip do próprio equipamento, como a BIOS/UEFI da placa-mãe.</p>
     <h3>O modelo de Von Neumann</h3>
     <p>É a base dos PCs até hoje. A ideia central: <b>programas e dados ficam na mesma memória</b>. Ele tem cinco partes: entrada, memória, unidade lógica e aritmética (ULA), unidade de controle e saída.</p>
-    <p class="regra">Na arquitetura <b>Harvard</b> é diferente: há uma memória para as instruções e outra para os dados.</p>`,
+    <p class="regra">Na arquitetura <b>Harvard</b> é diferente: há uma memória para as instruções e outra para os dados.</p>
+    <p>Os processadores atuais costumam misturar as duas ideias: programas e dados ficam na mesma RAM, mas a cache mais próxima do núcleo é dividida em duas, uma para instruções e outra para dados.</p>`,
   banco: [
     [1, 'Qual item é um exemplo de hardware?', 'Memória RAM', [['Windows', 'É software: um sistema operacional.'], ['Navegador', 'É software: um aplicativo.'], ['Usuário', 'É peopleware: a pessoa que usa o sistema.']], ['Hardware é a parte física: pergunte "dá para tocar?".', 'O módulo de RAM é uma peça encaixada na placa-mãe. É hardware.'], 'Hardware se toca, software se executa, peopleware usa.'],
     [1, 'O sistema operacional pertence a qual categoria?', 'Software básico', [['Hardware', 'Hardware é a parte física. O sistema operacional é um programa.'], ['Software aplicativo', 'Aplicativo serve a uma tarefa do usuário, como escrever um texto.'], ['Peopleware', 'Peopleware são as pessoas.']], ['O sistema operacional é um conjunto de programas. Então é software.', 'Ele controla o hardware e serve de base para os outros programas. Por isso é chamado de software básico.']],
@@ -24,7 +29,8 @@ const fundamentos = {
     [2, 'No modelo de Von Neumann, onde ficam as instruções do programa e os dados?', 'Na mesma memória', [['Em memórias separadas', 'Essa é a característica da arquitetura Harvard.'], ['Somente na ULA', 'A ULA calcula; ela não armazena programas.'], ['Somente nos dispositivos de saída', 'A saída só mostra resultados.']], ['Von Neumann propôs guardar programa e dados juntos, em uma memória única.', 'O lado ruim é o "gargalo": instruções e dados disputam o mesmo caminho até a CPU.'], 'Von Neumann = uma memória. Harvard = duas.'],
     ce(2, 'Um monitor touchscreen funciona como dispositivo de entrada e de saída.', true, ['Ele mostra a imagem: isso é saída.', 'Ele também recebe o toque do dedo: isso é entrada.', 'Quem faz as duas coisas é um dispositivo de entrada e saída (E/S).']),
     ce(2, 'Thin client é um computador que faz sozinho todo o processamento, sem depender de servidor.', false, ['"Thin client" quer dizer "cliente magro".', 'O terminal é simples e o processamento pesado acontece no servidor. A frase diz o contrário.']),
-    [3, 'O "gargalo de Von Neumann" acontece porque', 'instruções e dados disputam o mesmo caminho entre CPU e memória', [['a memória RAM perde os dados ao desligar', 'Isso é volatilidade, outro assunto.'], ['a CPU não tem registradores para guardar valores', 'Toda CPU tem registradores.'], ['existem duas memórias que precisam ser sincronizadas', 'Duas memórias são da arquitetura Harvard, que reduz esse problema.']], ['No modelo há uma memória e um barramento para tudo.', 'Enquanto a CPU busca uma instrução, não consegue buscar um dado pelo mesmo caminho.', 'A memória cache ajuda a diminuir essa espera.']]
+    [3, 'O "gargalo de Von Neumann" acontece porque', 'instruções e dados disputam o mesmo caminho entre CPU e memória', [['a memória RAM perde os dados ao desligar', 'Isso é volatilidade, outro assunto.'], ['a CPU não tem registradores para guardar valores', 'Toda CPU tem registradores.'], ['existem duas memórias que precisam ser sincronizadas', 'Duas memórias são da arquitetura Harvard, que reduz esse problema.']], ['No modelo há uma memória e um barramento para tudo.', 'Enquanto a CPU busca uma instrução, não consegue buscar um dado pelo mesmo caminho.', 'A memória cache ajuda a diminuir essa espera.']],
+    ce(3, 'Um processador atual pode ter uma cache só para instruções e outra só para dados, mesmo que os dois fiquem na mesma RAM.', true, ['Na RAM, programa e dados ficam juntos: é a ideia de Von Neumann.', 'Na cache mais próxima do núcleo, é comum haver uma parte para instruções e outra para dados: é a ideia de Harvard.', 'Assim o processador busca uma instrução e um dado ao mesmo tempo.'])
   ]
 };
 
@@ -37,9 +43,9 @@ const unidades = {
     <p class="regra"><b>b</b> minúsculo é bit. <b>B</b> maiúsculo é byte. Para passar de bit a byte, divida por 8.</p>
     <h3>A escada das unidades</h3>
     <ul class="fluxo"><li>byte</li><li>KB</li><li>MB</li><li>GB</li><li>TB</li><li>PB</li></ul>
-    <p>Descendo a escada (de TB para GB), <b>multiplique</b>. Subindo (de MB para GB), <b>divida</b>. Cada degrau vale 1.024 na conta mais usada em informática.</p>
+    <p>Descendo a escada (de TB para GB), <b>multiplique</b>. Subindo (de MB para GB), <b>divida</b>. Aqui, cada degrau vale 1.024, que é a conta feita pelo Windows.</p>
     <h3>1.000 ou 1.024?</h3>
-    <p>Pelo padrão internacional, "quilo" é 1.000, e os múltiplos de 1.024 têm nomes próprios: KiB, MiB, GiB. Na prática, o Windows mostra "GB" mas conta de 1.024 em 1.024, e o fabricante do disco conta de 1.000 em 1.000. É por isso que um disco de 500 GB aparece com cerca de 465 GB.</p>
+    <p>Pelo padrão internacional, "quilo" é 1.000, e os múltiplos de 1.024 têm nomes próprios: KiB, MiB, GiB (kibibyte, mebibyte, gibibyte). Pelo mesmo padrão, o símbolo de quilobyte é kB, com k minúsculo, mas a forma KB é muito comum. Na prática, o Windows mostra "GB" mas conta de 1.024 em 1.024, e o fabricante do disco conta de 1.000 em 1.000. É por isso que um disco de 500 GB aparece com cerca de 465 GB.</p>
     <h3>Tamanho e velocidade</h3>
     <p>Arquivos são medidos em <b>bytes</b> (MB, GB). Velocidade de internet é medida em <b>bits por segundo</b> (Mbps).</p>`,
   banco: [
@@ -139,11 +145,11 @@ const numeracao = {
 const historia = {
   id: 'historia', nome: 'Gerações e tipos de computador',
   texto: `<p>A história do computador é a história de uma peça que foi <b>encolhendo</b>. A cada geração, o componente que faz o papel de chave liga/desliga ficou menor, mais rápido e mais econômico.</p>
-    ${tab(['Geração', 'Peça principal', 'O que mudou'], [['1ª (anos 1940 e 50)', 'Válvula', 'Máquinas enormes, quentes e que queimavam muito. Exemplo: ENIAC'], ['2ª (anos 1950 e 60)', 'Transistor', 'Menor, mais confiável e com menos calor'], ['3ª (anos 1960 e 70)', 'Circuito integrado', 'Vários transistores em um chip'], ['4ª (anos 1970 em diante)', 'Microprocessador', 'A CPU inteira em um chip. Nasce o computador pessoal']])}
+    ${tab(['Geração', 'Peça principal', 'O que mudou'], [['1ª (anos 1940 e 50)', 'Válvula', 'Máquinas enormes, quentes e que queimavam muito. Exemplo: ENIAC, com cerca de 18 mil válvulas'], ['2ª (anos 1950 e 60)', 'Transistor', 'Menor, mais confiável e com menos calor'], ['3ª (anos 1960 e 70)', 'Circuito integrado', 'Vários transistores em um chip'], ['4ª (anos 1970 em diante)', 'Microprocessador', 'A CPU inteira em um chip, como o Intel 4004, de 1971. Abre caminho para o computador pessoal']])}
     <p><b>Analógico ou digital?</b> O analógico trabalha com valores contínuos, como o ponteiro de um relógio. O digital trabalha com valores separados, no caso 0 e 1.</p>
     <h3>Tipos de computador</h3>
     <ul><li><b>Desktop, all in one, notebook:</b> uso pessoal. No all in one, o gabinete fica dentro do monitor.</li><li><b>Servidor:</b> atende outros computadores pela rede, dia e noite.</li><li><b>Mainframe:</b> grande porte, para um volume enorme de transações, como as de um banco.</li><li><b>Supercomputador:</b> feito para cálculos gigantescos, como a previsão do tempo.</li><li><b>Embarcado:</b> fica dentro de outro aparelho e tem função própria, como na máquina de lavar.</li></ul>
-    <p class="regra"><b>Arquitetura</b> é o que o programador enxerga: as instruções que a máquina entende. <b>Organização</b> é como isso foi construído por dentro. Dois processadores podem ter a mesma arquitetura e desempenhos diferentes.</p>`,
+    <p class="regra"><b>Arquitetura</b> é o que o programador enxerga: as instruções que a máquina entende. <b>Organização</b> é como isso foi construído por dentro; os fabricantes chamam de <b>microarquitetura</b>. Dois processadores podem ter a mesma arquitetura e desempenhos diferentes.</p>`,
   banco: [
     [1, 'Qual componente marcou a primeira geração de computadores?', 'Válvula', [['Transistor', 'Marcou a segunda geração.'], ['Circuito integrado', 'Marcou a terceira geração.'], ['Microprocessador', 'Marcou a quarta geração.']], ['Os primeiros computadores eletrônicos usavam válvulas, parecidas com lâmpadas.', 'Elas esquentavam e queimavam com frequência, e por isso foram trocadas pelo transistor.'], 'Válvula, transistor, circuito integrado, microprocessador.'],
     [1, 'Qual máquina é feita para atender outros computadores pela rede?', 'Servidor', [['All in one', 'É um computador pessoal com o gabinete dentro do monitor.'], ['Notebook', 'É um computador pessoal portátil.'], ['Embarcado', 'Fica dentro de um aparelho e cumpre uma função própria.']], ['Servir é fornecer algo: arquivos, páginas, impressão, e-mail.', 'O servidor fornece e os clientes pedem.']],
@@ -184,7 +190,7 @@ const comp2 = n => (256 - n).toString(2);
 const codigos = {
   id: 'codigos', nome: 'Texto, negativos e soma binária',
   texto: `<p>O computador só guarda 0 e 1. Para guardar texto, cada caractere recebe um <b>número</b>, e esse número vai para o binário.</p>
-    <ul><li><b>ASCII:</b> usa 7 bits, com 128 códigos. Cobre letras sem acento, números e sinais. O "A" é 65 e o "a" é 97.</li><li><b>Unicode:</b> dá um número a caracteres de praticamente todas as línguas, e também aos emojis.</li><li><b>UTF-8:</b> é a forma mais usada na web de gravar o Unicode. Gasta de 1 a 4 bytes por caractere e é compatível com o ASCII.</li></ul>
+    <ul><li><b>ASCII:</b> usa 7 bits, com 128 códigos. Cobre letras sem acento, números e sinais. O "A" é 65 e o "a" é 97.</li><li><b>Unicode:</b> dá um número a caracteres de praticamente todas as línguas, e também aos emojis.</li><li><b>UTF-8:</b> é uma forma de gravar o Unicode, e é a que o padrão da web manda usar nas páginas. Gasta de 1 a 4 bytes por caractere e é compatível com o ASCII.</li></ul>
     <p class="regra">Sabe quando "ação" vira "aÃ§Ã£o"? O texto foi gravado em UTF-8 e lido como se fosse outro código.</p>
     <h3>Somar em binário</h3>
     <p>É igual à soma comum, mas o "vai um" acontece no 2: 0+0=0, 0+1=1, <b>1+1=10</b> (fica 0, vai 1) e 1+1+1=11 (fica 1, vai 1).</p>
@@ -278,7 +284,8 @@ const tradutores = {
     <h3>O caminho do programa compilado</h3>
     <ul class="fluxo"><li>Código-fonte<small>o que você escreve</small></li><li>Compilador<small>traduz</small></li><li>Código-objeto<small>.o ou .obj</small></li><li>Ligador<small>junta com as bibliotecas</small></li><li>Executável<small>.exe</small></li></ul>
     <p>Por dentro, o compilador faz três verificações: <b>léxica</b> (as palavras existem?), <b>sintática</b> (a frase está bem montada?) e <b>semântica</b> (faz sentido?). Somar um número com um texto, em muitas linguagens, é erro semântico.</p>
-    <p class="regra"><b>Java</b> mistura os dois: compila para <b>bytecode</b>, que roda na máquina virtual (JVM). Por isso o mesmo programa funciona em sistemas diferentes.</p>`,
+    <p class="regra"><b>Java</b> mistura os dois: compila para <b>bytecode</b>, que roda na máquina virtual (JVM). Por isso o mesmo programa funciona em sistemas diferentes.</p>
+    <p>A divisão nem sempre é rígida. O <b>Python</b> é chamado de interpretado porque você roda o código-fonte direto, sem criar um executável. Mas, por dentro, ele também compila para um bytecode próprio antes de executar.</p>`,
   banco: [
     [1, 'Qual linguagem o processador executa diretamente?', 'Linguagem de máquina', [['Python', 'É de alto nível e precisa ser traduzida.'], ['Assembly', 'É próxima da máquina, mas ainda precisa do montador.'], ['Java', 'É compilada para bytecode, que roda na JVM.']], ['O processador só entende instruções em binário.', 'Todas as outras linguagens passam por algum tradutor.']],
     [1, 'Qual tradutor converte o programa antes da execução e gera um arquivo?', 'Compilador', [['Interpretador', 'Traduz durante a execução, sem gerar um executável.'], ['Navegador', 'É um aplicativo para acessar páginas.'], ['Depurador', 'Ajuda a encontrar erros; não traduz o programa.']], ['Compilar é traduzir tudo com antecedência.', 'O resultado fica pronto e costuma rodar mais rápido.'], 'Compilador traduz antes. Interpretador traduz durante.'],
@@ -286,10 +293,22 @@ const tradutores = {
     ce(2, 'Um mesmo código Assembly funciona em qualquer processador.', false, ['O Assembly representa as instruções de um processador específico.', 'O Assembly de um chip x86 é diferente do Assembly de um chip ARM.']),
     [3, 'Esquecer de fechar um parêntese é um erro de que tipo?', 'Sintático', [['Léxico', 'Seria um símbolo ou palavra que não existe na linguagem.'], ['Semântico', 'Seria algo bem escrito, mas sem sentido, como somar tipos incompatíveis.'], ['De ligação', 'Seria uma biblioteca ou função não encontrada ao juntar os arquivos.']], ['O parêntese existe na linguagem, então não é léxico.', 'O problema é a montagem da frase: é a gramática, ou sintaxe.'], 'Léxico: palavra. Sintático: frase. Semântico: sentido.'],
     [2, 'Por que um programa em Java roda em sistemas diferentes?', 'Porque o bytecode é executado pela máquina virtual (JVM)', [['Porque o Java é escrito diretamente em linguagem de máquina', 'Ele é de alto nível.'], ['Porque todos os sistemas usam o mesmo tipo de processador', 'Os processadores variam; quem se adapta é a JVM.'], ['Porque o código-fonte é recompilado pelo usuário a cada uso', 'O usuário não precisa compilar nada.']], ['O compilador Java gera bytecode, igual para todos.', 'Cada sistema tem a sua JVM, que transforma o bytecode em instruções daquela máquina.']],
-    ce(1, 'Linguagem de alto nível é a que fica mais próxima do hardware.', false, ['"Alto" aqui indica distância do hardware.', 'Alto nível: perto do ser humano. Baixo nível: perto da máquina.'])
+    ce(1, 'Linguagem de alto nível é a que fica mais próxima do hardware.', false, ['"Alto" aqui indica distância do hardware.', 'Alto nível: perto do ser humano. Baixo nível: perto da máquina.']),
+    [3, 'Por que o Python é chamado de linguagem interpretada?', 'Porque o código-fonte é executado direto, sem criar antes um executável', [['Porque o processador entende Python sem nenhuma tradução', 'O processador só entende linguagem de máquina.'], ['Porque ele nunca passa por nenhum tipo de compilação', 'Por dentro, o Python compila o código para um bytecode próprio.'], ['Porque ele só funciona em um tipo de processador', 'Quem depende do processador é o Assembly. O Python é de alto nível.']], ['Você escreve o arquivo e manda o interpretador rodar.', 'Não é preciso gerar um executável antes, como em C.', 'Por dentro há um bytecode, mas isso acontece sozinho.']]
   ],
   extra(el) { TI.ordenar(el, 'Do código ao programa', ['Escrever o código-fonte', 'O compilador analisa e traduz', 'Surge o código-objeto', 'O ligador junta as bibliotecas', 'O executável fica pronto', 'O sistema carrega o programa na RAM']); }
 };
 
-TI.modulo({ n: 1, nome: 'Fundamentos da computação', topicos: [fundamentos, historia, software, unidades, numeracao, codigos, logica, tradutores] });
+// ================= FONTES (nomes no rodapé; endereços no README) =================
+const FONTES = {
+  fundamentos: ['Arm, arquiteturas Harvard e Von Neumann', 'Microchip, organização da memória', 'NIST, definição de firmware'],
+  historia: ['Computer History Museum, história dos computadores e do microprocessador', 'Intel, o transistor', 'IBM, mainframe', 'Arm, arquitetura e microarquitetura', 'NIST, computador embarcado'],
+  software: ['Projeto GNU, definição de software livre e copyleft', 'Open Source Initiative, licenças MIT e BSD', 'SQLite, domínio público', 'WinRAR e Adobe, contratos de licença', 'Linux e LibreOffice, licenças'],
+  unidades: ['NIST, prefixos binários', 'BIPM, prefixos do SI', 'Seagate e Kingston, capacidade dos discos'],
+  codigos: ['RFC 20, ASCII', 'RFC 3629, UTF-8', 'WHATWG, padrão de codificação da web'],
+  logica: ['Apple, número de transistores do chip M4'],
+  tradutores: ['Oracle, especificação da máquina virtual Java', 'GNU, compilador GCC e montador as', 'Microsoft, ligador (linker)', 'Python, glossário oficial']
+};
+const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };
+TI.modulo({ n: 1, nome: 'Fundamentos da computação', topicos: [fundamentos, historia, software, unidades, numeracao, codigos, logica, tradutores].map(comFontes) });
 }

@@ -38,6 +38,41 @@ As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão p
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
 
+### Módulo 1: Fundamentos da computação (conferido em 28/12/2026)
+- Arm, Harvard e Von Neumann: https://support.arm.com/documentation/ka002816/latest
+- Arm, caches de instruções e de dados: https://support.arm.com/documentation/den0042/0100/Caches
+- Microchip, organização da memória (Harvard e Von Neumann): https://ww1.microchip.com/downloads/en/DeviceDoc/31004a.pdf
+- IBM Research, gargalo de Von Neumann: https://research.ibm.com/blog/why-von-neumann-architecture-is-impeding-the-power-of-ai-computing
+- NIST, firmware: https://pages.nist.gov/vulntology/specification/values/context/
+- NIST, computador embarcado (NISTIR 7298): https://nvlpubs.nist.gov/nistpubs/ir/2013/nist.ir.7298r2.pdf
+- Computer History Museum, linha do tempo (ENIAC): https://www.computerhistory.org/timeline/computers/
+- Computer History Museum, computadores com transistores: https://www.computerhistory.org/siliconengine/transistorized-computers-emerge/
+- Computer History Museum, microprocessador (1971): https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/
+- Intel, o transistor e as válvulas: https://newsroom.intel.com/tech101/the-transistor-explained
+- IBM, mainframe e supercomputador: https://www.ibm.com/think/topics/mainframe
+- Arm, arquitetura e microarquitetura: https://developer.arm.com/documentation/DEN0130/0100/About-the-Arm-architecture
+- Projeto GNU, as quatro liberdades: https://www.gnu.org/philosophy/philosophy.en.html
+- Projeto GNU, livro com a definição de software livre, copyleft e venda de cópias: https://www.gnu.org/doc/fsfs3-hardcover.pdf
+- Open Source Initiative, licenças permissivas (MIT e BSD): https://opensource.org/education/releasing-open-source-software e https://opensource.org/license/mit
+- SQLite, domínio público: https://www.sqlite.org/copyright.html
+- WinRAR, contrato de licença (teste de até 40 dias): https://www.win-rar.com/winrarlicense.html?L=0
+- Adobe, contrato de licença do Acrobat Reader: https://www.adobe.com/content/dam/cc/en/legal/licenses-terms/pdf/Reader-EULA-en_US_20220701.pdf
+- Linux, licença do kernel: https://github.com/torvalds/linux/blob/master/COPYING
+- LibreOffice, licenças: https://github.com/LibreOffice/core
+- NIST, prefixos binários (KiB, MiB, GiB): https://physics.nist.gov/cuu/Units/binary.html
+- BIPM, prefixos do SI: https://www.bipm.org/documents/20126/54630884/SI-Prefixes.pdf
+- Seagate, capacidade do disco no Windows: https://www.seagate.com/support/kb/why-does-my-hard-drive-report-less-capacity-than-indicated-on-the-drives-label-172191en/
+- Kingston, conta de 1 TB = 931 GB: https://www.kingston.com/unitedkingdom/en/support
+- RFC 20, ASCII: https://www.rfc-editor.org/rfc/rfc20
+- RFC 3629, UTF-8: https://www.rfc-editor.org/rfc/rfc3629
+- WHATWG, Encoding (UTF-8 obrigatório para autores de páginas): https://encoding.spec.whatwg.org/
+- Apple, chip M4 (28 bilhões de transistores): https://www.apple.com/newsroom/2024/05/apple-introduces-m4-chip/
+- Oracle, especificação da máquina virtual Java: https://docs.oracle.com/javase/specs/jvms/se27/jvms27.pdf
+- GCC, etapas de compilação, montagem e ligação: https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html
+- GNU as, montador: https://sourceware.org/binutils/docs/as.html
+- Microsoft Learn, ligador: https://learn.microsoft.com/en-us/cpp/build/reference/linking?view=msvc-170
+- Python, glossário (bytecode e linguagem interpretada): https://docs.python.org/3/glossary.html
+
 ### Módulo 2: Hardware (conferido em 27 e 28/12/2026)
 - Intel, Hyper-Threading: https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html
 - Arm, conjunto de instruções A64: https://support.arm.com/documentation/ddi0487/md/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-1-About-the-A64-instruction-set
