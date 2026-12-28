@@ -42,6 +42,25 @@
    Acrescentadas em 28/12/2026:
    - CISA, SNMPv3 e comunidades de fábrica: https://us-cert.cisa.gov/ncas/alerts/TA17-156A e https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a
    - Microsoft, ping: https://learn.microsoft.com/windows-server/administration/windows-commands/ping
+   Pontos soltos conferidos em 28/12/2026, no texto original das RFCs:
+   - RFC 3021, prefixo /31 em ligações ponto a ponto: https://www.rfc-editor.org/rfc/rfc3021.txt
+   - RFC 6335, faixas de portas: https://www.rfc-editor.org/rfc/rfc6335.txt
+   - RFC 959, FTP (porta de dados vizinha à de controle): https://www.rfc-editor.org/rfc/rfc959.txt
+   - RFC 8314, e-mail com TLS (465 e 587): https://www.rfc-editor.org/rfc/rfc8314.txt
+   - RFC 5936, transferência de zona do DNS por TCP: https://www.rfc-editor.org/rfc/rfc5936.txt
+   - RFC 5737, endereços de documentação: https://www.rfc-editor.org/rfc/rfc5737.txt
+   - RFC 2663, NAT estático e dinâmico: https://www.rfc-editor.org/rfc/rfc2663.txt
+   - RFC 8200, IPv6 (só a origem fragmenta; mínimo de 1.280 bytes): https://www.rfc-editor.org/rfc/rfc8200.txt
+   - RFC 2923, conexão que trava quando o ICMP é bloqueado: https://www.rfc-editor.org/rfc/rfc2923.txt
+   - RFC 894, IP sobre Ethernet (1.500 bytes): https://www.rfc-editor.org/rfc/rfc894.txt
+   - RFC 2308, cache de respostas negativas do DNS: https://www.rfc-editor.org/rfc/rfc2308.txt
+   - RFC 3416, mensagens do SNMP: https://www.rfc-editor.org/rfc/rfc3416.txt
+   - RFC 3417, portas 161 e 162: https://www.rfc-editor.org/rfc/rfc3417.txt
+   - RFC 3418, sysUpTime (1.3.6.1.2.1.1.3): https://www.rfc-editor.org/rfc/rfc3418.txt
+   - RFC 2790, hrSystemUptime: https://www.rfc-editor.org/rfc/rfc2790.txt
+   - RFC 3826, AES no SNMPv3: https://www.rfc-editor.org/rfc/rfc3826.txt
+   - Manual do iproute2, ip address e ss: https://man7.org/linux/man-pages/man8/ip-address.8.html e https://man7.org/linux/man-pages/man8/ss.8.html
+   - Manual do BIND (ISC), dig: https://man.archlinux.org/man/dig.1.txt
    Os textos e as questões foram escritos para este app. */
 'use strict';
 {
@@ -119,7 +138,7 @@ const transporte = {
 const SERV = [
   [20, 'FTP (dados)', 'TCP', 1], [21, 'FTP (controle)', 'TCP', 1], [22, 'SSH', 'TCP', 1], [23, 'Telnet', 'TCP', 1], [25, 'SMTP', 'TCP', 1],
   [53, 'DNS', 'UDP e TCP', 1], [67, 'DHCP (servidor)', 'UDP', 2], [68, 'DHCP (cliente)', 'UDP', 2], [80, 'HTTP', 'TCP', 1], [110, 'POP3', 'TCP', 1],
-  [143, 'IMAP', 'TCP', 1], [443, 'HTTPS', 'TCP (e UDP, no HTTP/3)', 1], [465, 'SMTPS (envio de e-mail com TLS)', 'TCP', 3], [587, 'Envio de e-mail (submission)', 'TCP', 3],
+  [143, 'IMAP', 'TCP', 1], [443, 'HTTPS', 'TCP (e UDP, no HTTP/3)', 1], [465, 'Envio de e-mail com TLS desde o início (submissions)', 'TCP', 3], [587, 'Envio de e-mail com STARTTLS (submission)', 'TCP', 3],
   [993, 'IMAPS (IMAP com TLS)', 'TCP', 2], [995, 'POP3S (POP3 com TLS)', 'TCP', 2], [3389, 'RDP (Área de Trabalho Remota)', 'TCP', 2]
 ];
 const portasrede = {
@@ -127,7 +146,7 @@ const portasrede = {
   texto: `<p>Cada serviço de rede "escuta" em uma porta combinada. O cliente sabe onde bater porque a porta padrão é pública, registrada pela <b>IANA</b>.</p>
     ${tab(['Porta', 'Serviço', 'Para quê'], [['20 e 21', 'FTP', 'Transferir arquivos (21 controla, 20 leva os dados)'], ['22', 'SSH', 'Acesso remoto seguro, criptografado'], ['23', 'Telnet', 'Acesso remoto antigo, sem criptografia'], ['25', 'SMTP', 'Enviar e-mail entre servidores'], ['53', 'DNS', 'Traduzir nomes em endereços IP'], ['67 e 68', 'DHCP', 'Entregar IP automaticamente (67 servidor, 68 cliente)'], ['80', 'HTTP', 'Páginas web sem criptografia'], ['110', 'POP3', 'Baixar e-mail'], ['143', 'IMAP', 'Ler e-mail direto no servidor'], ['443', 'HTTPS', 'Páginas web com TLS (por TCP ou, no HTTP/3, por UDP)'], ['3389', 'RDP', 'Área de Trabalho Remota do Windows']])}
     <h3>As versões com TLS</h3>
-    <p>Alguns serviços ganharam uma porta própria para a versão criptografada: <b>993</b> (IMAP com TLS), <b>995</b> (POP3 com TLS) e <b>465</b> (envio de e-mail com TLS). A porta <b>587</b> é a de envio de e-mail pelo programa do usuário.</p>
+    <p>Alguns serviços ganharam uma porta própria para a versão criptografada: <b>993</b> (IMAP com TLS), <b>995</b> (POP3 com TLS) e <b>465</b> (envio de e-mail com TLS). A porta <b>587</b> também é de envio pelo programa do usuário. A diferença: na 465, a criptografia começa junto com a conexão; na 587, a conexão abre comum e passa a ser cifrada com o comando <b>STARTTLS</b>.</p>
     <p class="regra">Porta padrão é combinação, não obrigação: um serviço pode ser configurado em outra porta, mas aí o cliente precisa saber qual é.</p>`,
   banco: [
     [1, 'Qual é a porta padrão do HTTPS?', '443', [['80', 'É a do HTTP, sem criptografia.'], ['22', 'É a do SSH.'], ['8080', 'É uma porta alternativa comum, não a padrão do HTTPS.']], ['HTTPS é o HTTP protegido por TLS.', 'A porta registrada para ele é a 443.'], 'Web: 80 aberta, 443 protegida.'],
@@ -229,7 +248,7 @@ const dhcp = {
     <ul class="fluxo"><li>Discover<small>cliente procura servidores (broadcast)</small></li><li>Offer<small>servidor oferece um IP</small></li><li>Request<small>cliente pede aquele IP</small></li><li>Ack<small>servidor confirma</small></li></ul>
     <p>O endereço vem <b>emprestado</b> por um tempo, a <b>concessão</b> (lease). Antes de acabar, o cliente pede renovação.</p>
     <h3>Outras mensagens</h3>
-    <ul><li><b>NAK:</b> o servidor recusa, por exemplo, porque o cliente mudou de rede.</li><li><b>Decline:</b> o cliente avisa que o endereço oferecido já está em uso.</li><li><b>Release:</b> o cliente devolve o endereço antes do fim.</li><li><b>Inform:</b> o cliente já tem IP fixo e só quer as outras configurações.</li></ul>
+    <ul><li><b>NAK:</b> o servidor recusa, por exemplo, porque o cliente mudou de rede ou a concessão venceu.</li><li><b>Decline:</b> depois do Ack, o cliente percebe que o endereço já está em uso por outro aparelho e o recusa. O processo recomeça.</li><li><b>Release:</b> o cliente devolve o endereço antes do fim.</li><li><b>Inform:</b> o cliente já tem IP fixo e só quer as outras configurações.</li></ul>
     <p class="regra">DHCP usa <b>UDP</b>: o servidor escuta na porta <b>67</b> e o cliente na <b>68</b>.</p>
     <p>Uma <b>reserva</b> faz o servidor entregar sempre o mesmo IP para um aparelho, identificado pelo endereço MAC. É comum para impressoras.</p>`,
   banco: [
@@ -238,7 +257,7 @@ const dhcp = {
     ce(1, 'O DHCP Discover é enviado em broadcast, porque o cliente ainda não sabe onde está o servidor.', true, ['O cliente acabou de ligar e não tem IP nem conhece o servidor.', 'Então ele grita para a rede toda: um broadcast.']),
     [2, 'O tempo pelo qual o servidor DHCP empresta um endereço ao cliente se chama', 'concessão (lease)', [['TTL', 'TTL é o tempo de vida de um pacote ou de um registro DNS.'], ['reserva', 'Reserva é fixar sempre o mesmo IP para um aparelho.'], ['escopo', 'Escopo é a faixa de endereços que o servidor pode entregar.']], ['O endereço não é dado para sempre: é emprestado.', 'Esse empréstimo tem prazo, chamado concessão. Antes de acabar, o cliente pede renovação.']],
     [2, 'Uma impressora deve receber sempre o mesmo IP pelo DHCP. O que se configura no servidor?', 'Uma reserva ligada ao endereço MAC da impressora', [['Uma concessão infinita para toda a rede', 'Afeta todos os aparelhos e não garante qual IP a impressora recebe.'], ['Um registro MX', 'MX é do DNS, para e-mail.'], ['Um broadcast fixo', 'Broadcast não é uma configuração de reserva.']], ['O servidor reconhece a impressora pelo MAC dela.', 'A reserva amarra aquele MAC a um IP escolhido.']],
-    [2, 'Qual mensagem o cliente usa para avisar o servidor de que o endereço oferecido já está em uso por outro aparelho?', 'DHCPDECLINE', [['DHCPRELEASE', 'Serve para devolver um endereço que o cliente estava usando.'], ['DHCPNAK', 'É enviada pelo servidor, não pelo cliente.'], ['DHCPINFORM', 'Serve para pedir só as outras configurações.']], ['Decline quer dizer "recusar".', 'O cliente testou o IP oferecido, viu que alguém já usa e recusa a oferta.']],
+    [2, 'Qual mensagem o cliente usa para avisar o servidor de que o endereço recebido já está em uso por outro aparelho?', 'DHCPDECLINE', [['DHCPRELEASE', 'Serve para devolver um endereço que o cliente estava usando.'], ['DHCPNAK', 'É enviada pelo servidor, não pelo cliente.'], ['DHCPINFORM', 'Serve para pedir só as outras configurações.']], ['Decline quer dizer "recusar".', 'Depois do Ack, o cliente pode testar o IP, por exemplo com o ARP.', 'Se alguém já usa, ele envia o Decline e recomeça o processo.']],
     ce(3, 'O servidor DHCP escuta na porta UDP 68 e o cliente na 67.', false, ['Está invertido.', 'Servidor: 67. Cliente: 68.']),
     [3, 'Um notebook com Windows não encontrou servidor DHCP e ficou com um IP 169.254.x.x. O que isso indica?', 'Ele se deu um endereço link-local, que só funciona na rede local', [['O DHCP entregou um IP público', 'A faixa 169.254 não é pública.'], ['O DNS está fora do ar', 'O problema está na obtenção do IP, antes do DNS.'], ['O cabo está perfeito e a internet funciona normalmente', 'Sem gateway e sem IP válido, não há acesso à internet.']], ['Sem resposta do DHCP, o sistema escolhe sozinho um endereço da faixa 169.254.0.0/16.', 'No Windows, isso ficou conhecido como APIPA.', 'Esse endereço não leva à internet. Verifique o cabo, o Wi-Fi e o servidor DHCP.']]
   ],
@@ -295,7 +314,7 @@ const ipv4 = {
   geradores: [
     nv => { const n = nv === 1 ? pick(OCT.slice(1)) : rnd(1, 254), flip = k => [`<code>${bin8(n ^ (1 << k))}</code>`, 'Um dos bits está trocado: confira a soma das posições.'];
       const ss = []; let f = n; [128, 64, 32, 16, 8, 4, 2, 1].forEach(v => { if (f >= v) { ss.push(v); f -= v; } });
-      return { nv, q: `Como se escreve o octeto ${n} em binário?`, certa: cod(bin8(n)), erradas: [...TI.embaralhar([0, 1, 2, 3, 4, 5, 6, 7]).map(flip), [cod(bin8(n).split('').reverse().join('')), 'Os bits estão na ordem invertida: o de valor 128 fica à esquerda.']],
+      return { nv, q: `Como se escreve o octeto ${n} em binário?`, certa: cod(bin8(n)), erradas: [...TI.embaralhar([0, 1, 2, 3, 4, 5, 6, 7]).map(flip), [cod(bin8(n).split('').reverse().join('')), 'Os bits estão na ordem invertida: o de valor 128 fica à esquerda.']].filter(e => e[0] !== cod(bin8(n))),
         passos: ['Use as posições 128, 64, 32, 16, 8, 4, 2, 1.', `${n} = ${ss.join(' + ')}`, `Marque 1 nessas posições e 0 nas demais: <mark>${bin8(n)}</mark>`], mac: '128 64 32 16 8 4 2 1.' }; },
     nv => { const n = nv === 1 ? pick(OCT.slice(1)) : rnd(1, 254), b = bin8(n), ss = [...b].map((x, i) => x === '1' ? 128 >> i : 0).filter(Boolean);
       return { nv, q: `Quanto vale o octeto binário <code>${b}</code> em decimal?`, certa: String(n), erradas: [n + 1, n - 1, n + 2, n - 2, n ^ 16, n ^ 64].filter(x => x >= 0 && x <= 255 && x !== n).map(x => [String(x), 'Refaça a soma das posições que têm 1.']),
@@ -367,7 +386,9 @@ const mascara = {
     <p>Esses valores vêm da soma 128 + 64 + 32 + ... Exemplo: /26 = 24 + 2 bits, então o último octeto tem 2 bits ligados: 192. Máscara: <code>255.255.255.192</code>.</p>
     <h3>Quantos hosts cabem</h3>
     <p>Com <b>h</b> bits de host, cabem 2<sup>h</sup> endereços. Tiram-se 2, o de <b>rede</b> (todos os bits de host em 0) e o de <b>broadcast</b> (todos em 1):</p>
-    <p class="regra"><b>Hosts utilizáveis = 2<sup>h</sup> − 2</b>, com h = 32 − prefixo. Um /24 tem 2<sup>8</sup> − 2 = 254 hosts.</p>`,
+    <p class="regra"><b>Hosts utilizáveis = 2<sup>h</sup> − 2</b>, com h = 32 − prefixo. Um /24 tem 2<sup>8</sup> − 2 = 254 hosts.</p>
+    <h3>As duas exceções: /31 e /32</h3>
+    <ul><li><b>/31:</b> tem só 2 endereços. Em uma ligação <b>ponto a ponto</b>, como a de dois roteadores, os dois são usados, um em cada ponta. Ali não há endereço de rede nem broadcast da sub-rede.</li><li><b>/32:</b> é um endereço só. Serve para apontar um único aparelho, por exemplo em uma rota.</li></ul>`,
   banco: [
     [1, 'Qual máscara corresponde a /24?', '255.255.255.0', [['255.255.0.0', 'É o /16.'], ['255.0.0.0', 'É o /8.'], ['255.255.255.255', 'É o /32, um único endereço.']], ['/24 são 24 bits 1.', 'São 3 octetos cheios (255) e o último zerado.']],
     [1, 'Quantos hosts utilizáveis existem em uma rede /24?', '254', [['256', 'Esse é o total de endereços; faltou tirar rede e broadcast.'], ['255', 'Tirou só um dos dois endereços reservados.'], ['24', 'É o prefixo, não a quantidade de hosts.']], ['Bits de host: 32 − 24 = 8.', '2<sup>8</sup> = 256 endereços.', '256 − 2 = 254 hosts.']],
@@ -376,7 +397,8 @@ const mascara = {
     ce(2, 'A máscara 255.255.255.200 é válida.', false, ['Em binário, 200 é 11001000.', 'Os bits 1 não estão todos juntos à esquerda.', 'Os únicos valores válidos para um octeto da máscara são 0, 128, 192, 224, 240, 248, 252, 254 e 255.']),
     [2, 'Uma rede /30 é muito usada em links ponto a ponto entre roteadores. Quantos hosts ela comporta?', '2', [['4', 'São 4 endereços, mas 2 são rede e broadcast.'], ['6', 'Esse é o valor de um /29.'], ['30', 'É o prefixo.']], ['Bits de host: 32 − 30 = 2.', '2<sup>2</sup> − 2 = 2 hosts: exatamente um de cada lado do link.']],
     [3, 'Qual é a máscara de um /20?', '255.255.240.0', [['255.255.255.240', 'É o /28: os 4 bits estão no último octeto.'], ['255.255.224.0', 'É o /19.'], ['255.255.248.0', 'É o /21.']], ['20 = 16 + 4: dois octetos cheios e 4 bits no terceiro.', '4 bits ligados = 128 + 64 + 32 + 16 = 240.', 'Máscara: 255.255.240.0.']],
-    [3, 'Quantos hosts utilizáveis existem em uma rede /22?', '1.022', [['1.024', 'Faltou tirar rede e broadcast.'], ['510', 'É o valor de um /23.'], ['2.046', 'É o valor de um /21.']], ['Bits de host: 32 − 22 = 10.', '2<sup>10</sup> = 1.024.', '1.024 − 2 = 1.022.']]
+    [3, 'Quantos hosts utilizáveis existem em uma rede /22?', '1.022', [['1.024', 'Faltou tirar rede e broadcast.'], ['510', 'É o valor de um /23.'], ['2.046', 'É o valor de um /21.']], ['Bits de host: 32 − 22 = 10.', '2<sup>10</sup> = 1.024.', '1.024 − 2 = 1.022.']],
+    [3, 'Dois roteadores estão ligados ponto a ponto, com um prefixo /31. Quantos endereços podem ser usados nessa ligação?', '2', [['0', 'A conta 2<sup>1</sup> − 2 daria zero, mas ela não vale para o /31 ponto a ponto.'], ['1', 'O /31 tem dois endereços, um para cada ponta.'], ['4', 'Esse é o total de endereços de um /30.']], ['32 − 31 = 1 bit de host: são 2 endereços.', 'Na ligação ponto a ponto não é preciso reservar rede e broadcast.', 'Cada roteador fica com um dos dois.'], 'O /31 é a exceção: nos links ponto a ponto, os 2 endereços valem.']
   ],
   geradores: [
     nv => { const p = nv === 1 ? pick([8, 16, 24, 25, 26, 27, 28]) : nv === 2 ? rnd(17, 30) : rnd(9, 30);
@@ -397,7 +419,7 @@ const mascara = {
     el.innerHTML = `<h2>Conversor de prefixo e máscara</h2><div class="form"><label>Prefixo<select id="cvp">${Array.from({ length: 33 }, (_, i) => `<option value="${i}"${i === p ? ' selected' : ''}>/${i}</option>`).join('')}</select></label><label>Ou digite uma máscara<input id="cvm" value="${mascIp(p)}" inputmode="decimal" autocomplete="off" spellcheck="false"></label></div><div class="saida" aria-live="polite"></div>`;
     const s = el.querySelector('.saida'), sel = el.querySelector('#cvp'), inp = el.querySelector('#cvm');
     const des = () => { const b = binIp(masc(p)).replace(/\./g, '');
-      s.innerHTML = `<b>/${p} = ${mascIp(p)}</b><p>${[0, 8, 16, 24].map(i => cod(`<mark>${b.slice(i, Math.min(i + 8, Math.max(i, p)))}</mark>${b.slice(Math.max(i, Math.min(i + 8, p)), i + 8)}`)).join('.')}</p><p>${p} bits de rede e ${32 - p} de host: ${fmt(bloco(p))} endereço${p === 32 ? '' : 's'} no bloco.${p <= 30 ? ` Hosts utilizáveis: 2<sup>${32 - p}</sup> − 2 = <b>${fmt(hostsDe(p))}</b>.` : ' Prefixos /31 e /32 têm uso especial e não seguem a conta do 2<sup>h</sup> − 2.'}</p>`; };
+      s.innerHTML = `<b>/${p} = ${mascIp(p)}</b><p>${[0, 8, 16, 24].map(i => cod(`<mark>${b.slice(i, Math.min(i + 8, Math.max(i, p)))}</mark>${b.slice(Math.max(i, Math.min(i + 8, p)), i + 8)}`)).join('.')}</p><p>${p} bits de rede e ${32 - p} de host: ${fmt(bloco(p))} endereço${p === 32 ? '' : 's'} no bloco.${p <= 30 ? ` Hosts utilizáveis: 2<sup>${32 - p}</sup> − 2 = <b>${fmt(hostsDe(p))}</b>.` : p === 31 ? ' A conta do 2<sup>h</sup> − 2 não vale aqui: em uma ligação ponto a ponto, os <b>2</b> endereços são usados.' : ' A conta do 2<sup>h</sup> − 2 não vale aqui: é <b>um único</b> endereço.'}</p>`; };
     sel.onchange = () => { p = +sel.value; inp.value = mascIp(p); des(); };
     inp.oninput = () => { const q = lerMasc(inp.value.trim()); if (q < 0) { s.innerHTML = '<p>Máscara inválida: são 4 octetos, e os bits 1 precisam vir todos juntos à esquerda. Valores possíveis em cada octeto: 0, 128, 192, 224, 240, 248, 252, 254 e 255.</p>'; return; } p = q; sel.value = p; des(); };
     des();
@@ -419,7 +441,7 @@ const subredes = {
   banco: [
     [1, 'Qual é o endereço de rede do host 192.168.5.130/24?', '192.168.5.0', [['192.168.5.255', 'É o broadcast.'], ['192.168.5.1', 'É o primeiro host.'], ['192.168.0.0', 'Zerou um octeto que é de rede no /24.']], ['/24: os 3 primeiros octetos são de rede.', 'Zere o último: 192.168.5.0.']],
     [1, 'Qual é o broadcast da rede 10.1.1.0/24?', '10.1.1.255', [['10.1.1.0', 'É o endereço de rede.'], ['10.1.1.254', 'É o último host.'], ['10.255.255.255', 'Seria o broadcast de um /8.']], ['No broadcast, os bits de host ficam todos em 1.', 'No /24 o último octeto é de host: 255.']],
-    ce(1, 'O endereço de rede e o broadcast não podem ser atribuídos a computadores.', true, ['O de rede identifica a sub-rede inteira.', 'O de broadcast fala com todos ao mesmo tempo.', 'Por isso a conta de hosts tira esses 2.']),
+    ce(1, 'Em uma rede /24, o endereço de rede e o de broadcast não são dados a computadores.', true, ['O de rede identifica a sub-rede inteira.', 'O de broadcast fala com todos ao mesmo tempo.', 'Por isso a conta de hosts tira esses 2. A exceção é o /31, em ligações ponto a ponto.']),
     [2, 'Qual é o endereço de rede do host 172.16.10.77/26?', '172.16.10.64', [['172.16.10.0', 'Seria o caso de um /24.'], ['172.16.10.127', 'É o broadcast da sub-rede.'], ['172.16.10.65', 'É o primeiro host.']], ['/26 = 255.255.255.192. Salto: 256 − 192 = 64.', 'Sub-redes: 0, 64, 128, 192.', 'O 77 está entre 64 e 127: rede 172.16.10.64.']],
     [2, 'Uma rede /24 foi dividida em sub-redes /26. Quantas sub-redes surgiram?', '4', [['2', 'Esse seria o caso de /25.'], ['8', 'Esse seria o caso de /27.'], ['64', 'É o tamanho de cada sub-rede, não a quantidade.']], ['Bits emprestados: 26 − 24 = 2.', '2<sup>2</sup> = 4 sub-redes.']],
     [2, 'Os hosts 192.168.1.10/25 e 192.168.1.200/25 estão na mesma sub-rede?', 'Não: o primeiro está em 192.168.1.0 e o segundo em 192.168.1.128', [['Sim: os dois estão em 192.168.1.0', 'Com /25, o 200 já passou para a segunda metade.'], ['Sim: os dois estão em 192.168.1.128', 'O 10 está na primeira metade.'], ['Não dá para saber sem o gateway', 'A máscara basta para decidir.']], ['/25: salto de 128. Sub-redes: 0 e 128.', '10 está entre 0 e 127; 200 está entre 128 e 255.', 'São redes diferentes: a conversa precisa passar por um roteador.']],
@@ -529,7 +551,7 @@ const nat = {
     [2, 'Uma empresa quer que um servidor interno seja sempre alcançado pela internet no mesmo IP público. Qual tipo de NAT é o indicado?', 'NAT estático', [['NAT dinâmico', 'O público emprestado pode mudar.'], ['PAT sem regras', 'Sem redirecionamento, conexões vindas de fora não sabem para onde ir.'], ['APIPA', 'É autoconfiguração link-local, sem relação com NAT.']], ['O servidor precisa de um endereço público fixo e conhecido.', 'O NAT estático amarra o privado do servidor a um público, um para um.']],
     [2, 'No PAT, como o roteador sabe para qual computador interno entregar uma resposta?', 'Pela porta registrada na tabela de tradução', [['Pelo endereço MAC do pacote vindo da internet', 'O MAC muda a cada trecho e não identifica o computador interno.'], ['Pelo DNS do provedor', 'O DNS não participa da tradução.'], ['Envia a resposta em broadcast para todos', 'O roteador entrega só para quem fez a conexão.']], ['Na saída, o roteador anota: privado e porta de dentro, público e porta de fora.', 'Na volta, procura a porta de fora na tabela e acha o computador.']],
     ce(2, 'O NAT substitui o firewall, porque esconde os computadores internos.', false, ['Esconder endereços não é o mesmo que filtrar tráfego.', 'A proteção depende de regras de firewall.']),
-    [3, 'No NAT dinâmico com um conjunto de 4 IPs públicos, o que acontece quando o quinto computador tenta sair ao mesmo tempo?', 'Ele fica sem acesso até um endereço ser liberado', [['Ele recebe um IP público novo do provedor', 'O roteador só usa os endereços do conjunto.'], ['Ele passa a usar o IP privado na internet', 'Privados não circulam na internet.'], ['Ele divide o IP com outro, separado por porta', 'Isso é PAT, não NAT dinâmico puro.']], ['No NAT dinâmico, cada conexão ativa ocupa um público inteiro.', 'Com 4 ocupados, o quinto espera. Por isso o PAT, que compartilha um IP por portas, é o mais usado.']],
+    [3, 'No NAT dinâmico com um conjunto de 4 IPs públicos, o que acontece quando o quinto computador tenta sair ao mesmo tempo?', 'Ele fica sem acesso até um endereço ser liberado', [['Ele recebe um IP público novo do provedor', 'O roteador só usa os endereços do conjunto.'], ['Ele passa a usar o IP privado na internet', 'Privados não circulam na internet.'], ['Ele divide o IP com outro, separado por porta', 'Isso é PAT, não NAT dinâmico puro.']], ['No NAT dinâmico, cada computador com conexões ativas ocupa um público inteiro.', 'Com 4 ocupados, o quinto espera. Por isso o PAT, que compartilha um IP por portas, é o mais usado.']],
     [3, 'O redirecionamento de porta (port forwarding) no roteador serve para', 'encaminhar o que chega a uma porta do IP público para um computador interno', [['trocar a porta 80 por 443 automaticamente', 'Isso seria redirecionamento HTTP, outra coisa.'], ['bloquear todas as portas externas', 'Isso é regra de firewall.'], ['converter IPv4 em IPv6', 'Isso exige outros mecanismos de transição.']], ['Sem regra, conexões vindas de fora não sabem para qual computador ir.', 'A regra diz: "porta X do público vai para o IP e a porta Y de dentro".']]
   ],
   extra(el) { TI.ordenar(el, 'O caminho de um pacote pelo PAT', ['O notebook 192.168.0.10 envia da porta 50001', 'O roteador troca a origem pelo IP público e uma porta nova', 'O roteador anota a troca na tabela', 'O servidor na internet responde para o IP público', 'O roteador procura a porta na tabela', 'A resposta é entregue ao 192.168.0.10, porta 50001']); }
@@ -688,6 +710,7 @@ const vlsm = {
     <h3>Primeiro, a tabela de tamanhos</h3>
     ${tab(['Prefixo', 'Endereços', 'Computadores'], [30, 29, 28, 27, 26, 25].map(p => ['/' + p, bloco(p), hostsDe(p)]))}
     <p>Procure sempre a primeira linha em que os computadores <b>cabem</b>. Precisa de 30? /27. Precisa de 31? Já é /26.</p>
+    <p>Na ligação entre dois roteadores também existe o <b>/31</b>, que usa os 2 endereços e não reserva rede nem broadcast. Aqui usamos o /30, que segue a conta normal.</p>
     <h3>O método, em quatro passos</h3>
     <ol><li><b>Coloque os setores em ordem, do maior para o menor.</b></li><li>Para cada um, ache o menor bloco que serve.</li><li>O primeiro começa no início da rede. Cada um dos outros começa <b>onde o anterior terminou</b>.</li><li>Anote rede, faixa de computadores e broadcast de cada um.</li></ol>
     <h3>Exemplo, com 192.168.10.0/24</h3>
@@ -704,7 +727,7 @@ const vlsm = {
   banco: [
     [1, 'O que o VLSM permite fazer?', 'Usar máscaras de tamanhos diferentes dentro da mesma rede', [['Usar endereços IP repetidos na mesma rede', 'Endereço repetido causa conflito.'], ['Trocar endereços privados por públicos', 'Isso é o NAT.'], ['Entregar endereços automaticamente', 'Isso é o DHCP.']], ['VLSM: máscara de sub-rede de tamanho variável.', 'Cada sub-rede fica do tamanho que precisa.']],
     [1, 'No cálculo de VLSM, por qual sub-rede se começa?', 'Pela que precisa de mais computadores', [['Pela que precisa de menos computadores', 'Isso deixa buracos no meio da rede, e é preciso voltar para preenchê-los.'], ['Pela primeira em ordem alfabética', 'O nome do setor não muda a conta.'], ['Por qualquer uma: a ordem nunca importa', 'Um bloco grande só pode começar em certos endereços.']], ['Do maior para o menor.', 'Assim, cada bloco começa exatamente onde o anterior terminou.']],
-    [1, 'Qual é o menor bloco para uma ligação entre dois roteadores, com 2 endereços utilizáveis?', '/30', [['/29', 'Tem 6 endereços utilizáveis: sobram 4.'], ['/28', 'Tem 14 endereços utilizáveis.'], ['/24', 'Tem 254: um desperdício.']], ['/30 deixa 2 bits de host.', '2<sup>2</sup> − 2 = 2: um endereço para cada roteador.']],
+    [1, 'Reservando os endereços de rede e de broadcast, qual é o menor bloco para uma ligação entre dois roteadores?', '/30', [['/29', 'Tem 6 endereços utilizáveis: sobram 4.'], ['/28', 'Tem 14 endereços utilizáveis.'], ['/24', 'Tem 254: um desperdício.']], ['/30 deixa 2 bits de host.', '2<sup>2</sup> − 2 = 2: um endereço para cada roteador.', 'Sem reservar os dois, um /31 também serviria na ligação ponto a ponto.']],
     ce(2, 'Com o VLSM, a rede 192.168.1.0/24 pode ter, ao mesmo tempo, uma sub-rede /25 e duas /26.', true, ['/25: de 0 a 127.', 'Primeira /26: de 128 a 191. Segunda /26: de 192 a 255.', 'As três se encaixam, sem sobreposição.']),
     [2, 'Um setor tem 31 computadores. Qual é o menor bloco que serve?', '/26', [['/27', 'O /27 tem só 30 endereços para computadores.'], ['/25', 'Serve, mas desperdiça: são 126.'], ['/28', 'Tem só 14.']], ['31 + 2 (rede e broadcast) = 33 endereços.', '32 não basta; o próximo bloco é 64.', '64 endereços = /26.']],
     [2, 'Em 192.168.5.0/24, a primeira sub-rede é um /25. Onde começa a próxima?', '192.168.5.128', [['192.168.5.64', 'O /25 ocupa de 0 a 127.'], ['192.168.5.127', 'Esse é o broadcast da primeira.'], ['192.168.5.129', 'Esse já seria o primeiro computador da próxima.']], ['Um /25 tem 128 endereços: de 0 a 127.', 'A próxima começa no 128.']],
@@ -858,7 +881,7 @@ const comandosrede = {
     <h3>A ordem do diagnóstico</h3>
     <ol><li><code>ipconfig /all</code>: tenho IP, gateway e DNS?</li><li><code>ping</code> no gateway: a rede local funciona?</li><li><code>ping</code> em um IP de fora: a internet funciona?</li><li><code>nslookup</code>: o nome é traduzido?</li></ol>
     <p>Vá do mais perto para o mais longe. O primeiro passo que falhar mostra onde está o problema. Só não esqueça: alguns equipamentos são configurados para <b>não responder</b> ao ping.</p>
-    <p>No Linux, os equivalentes são <code>ip addr</code>, <code>dig</code> (ou <code>nslookup</code>) e <code>ss</code>.</p>
+    <p>No Linux, <code>ip addr</code> mostra os endereços de cada placa, <code>dig</code> (ou <code>nslookup</code>) consulta o DNS e <code>ss</code> mostra as conexões, como o netstat.</p>
     <h3>Em resumo</h3>
     <p>ipconfig olha para dentro do computador, nslookup testa os nomes, netstat mostra as conversas em andamento.</p>`,
   banco: [
@@ -905,7 +928,8 @@ const snmp = {
   id: 'snmp', nome: 'SNMP: monitorar a rede',
   texto: `<p>Em um hospital, a enfermeira passa nos quartos de tempos em tempos e anota os sinais. E, se algo grave acontece, o paciente aperta a campainha. Uma rede com 200 equipamentos precisa das duas coisas. Quem faz isso é o <b>SNMP</b> (protocolo simples de gerenciamento de rede).</p>
     <h3>Os personagens</h3>
-    <ul><li><b>Gerente:</b> o programa central, que pergunta, guarda e mostra tudo em um painel. Exemplos: Zabbix, Nagios, PRTG.</li><li><b>Agente:</b> o programa que roda <b>dentro</b> de cada equipamento: roteador, switch, impressora, servidor.</li><li><b>MIB:</b> a lista organizada do que pode ser consultado, como tempo ligado, tráfego de cada porta e nível do toner.</li><li><b>OID:</b> o número que identifica cada item da MIB. O tempo ligado, por exemplo, é <code>1.3.6.1.2.1.1.3</code>.</li></ul>
+    <ul><li><b>Gerente:</b> o programa central, que pergunta, guarda e mostra tudo em um painel. Exemplos: Zabbix, Nagios, PRTG.</li><li><b>Agente:</b> o programa que roda <b>dentro</b> de cada equipamento: roteador, switch, impressora, servidor.</li><li><b>MIB:</b> a lista organizada do que pode ser consultado, como tempo de funcionamento, tráfego de cada porta e nível do toner.</li><li><b>OID:</b> o número que identifica cada item da MIB. O <code>1.3.6.1.2.1.1.3</code>, por exemplo, é o <b>sysUpTime</b>.</li></ul>
+    <p>Cuidado com o <b>sysUpTime</b>: ele conta o tempo desde que o <b>agente</b> (a parte de gerenciamento) foi iniciado. Se só o agente reiniciar, o contador volta a zero, mesmo com o equipamento ligado. Em computadores e servidores, o tempo da máquina é outro item, o <b>hrSystemUptime</b>.</p>
     <h3>Perguntar ou ser avisado</h3>
     ${tab(['Mensagem', 'O que faz'], OPS)}
     <p class="regra">O gerente pergunta ao agente na porta <b>UDP 161</b>. Os avisos (Trap e Inform) chegam ao gerente na <b>UDP 162</b>.</p>
@@ -928,7 +952,8 @@ const snmp = {
     [2, 'Qual versão do SNMP oferece autenticação por usuário e criptografia?', 'SNMPv3', [['SNMPv1', 'Usa só a comunidade, sem cifra.'], ['SNMPv2c', 'O "c" é de comunidade: também sem cifra.'], ['Nenhuma versão', 'A versão 3 foi criada para isso.']], ['Nas versões 1 e 2c, a senha viaja aberta.', 'A versão 3 confere quem é o usuário e pode cifrar os dados.']],
     [2, 'Qual é a diferença entre Trap e Inform?', 'O Inform pede confirmação; a Trap, não', [['A Trap usa TCP; o Inform usa UDP', 'Os dois costumam usar UDP.'], ['A Trap altera valores; o Inform só lê', 'Quem altera valores é o Set.'], ['A Trap é do gerente; o Inform é do usuário', 'Os dois são avisos sobre eventos.']], ['Os dois avisam um evento.', 'Sem a confirmação do Inform, quem enviou tenta de novo.']],
     [3, 'Um switch ficou sem energia, e nenhuma Trap chegou. Como o gerente descobre?', 'As consultas periódicas ficam sem resposta', [['O switch envia a Trap depois de desligado', 'Sem energia, ele não envia nada.'], ['A MIB do gerente avisa sozinha', 'A MIB é uma lista, não um vigia.'], ['O DNS informa que o switch caiu', 'O DNS não acompanha equipamentos.']], ['Desligado, o equipamento não consegue avisar.', 'O gerente pergunta de tempos em tempos.', 'Sem resposta em várias tentativas, ele marca o switch como fora do ar.']],
-    [3, 'Um switch está com SNMPv2c e a comunidade "private" de fábrica, com permissão de alteração. Qual é o risco?', 'Alguém na rede pode mudar a configuração do switch', [['O switch deixa de encaminhar quadros', 'O SNMP não interfere na comutação normal.'], ['As Traps passam a usar a porta 161', 'A comunidade não muda as portas.'], ['O switch perde a tabela MAC a cada consulta', 'Consultar não apaga a tabela.']], ['"private" é uma senha conhecida por todos.', 'Com ela, um Set pode, por exemplo, desligar uma porta.', 'Troque a comunidade, limite quem consulta ou use o SNMPv3.']]
+    [3, 'Um switch está com SNMPv2c e a comunidade "private" de fábrica, com permissão de alteração. Qual é o risco?', 'Alguém na rede pode mudar a configuração do switch', [['O switch deixa de encaminhar quadros', 'O SNMP não interfere na comutação normal.'], ['As Traps passam a usar a porta 161', 'A comunidade não muda as portas.'], ['O switch perde a tabela MAC a cada consulta', 'Consultar não apaga a tabela.']], ['"private" é uma senha conhecida por todos.', 'Com ela, um Set pode, por exemplo, desligar uma porta.', 'Troque a comunidade, limite quem consulta ou use o SNMPv3.']],
+    [3, 'O painel mostra sysUpTime de 2 horas em um servidor que está ligado há 40 dias. Qual é a explicação mais provável?', 'O agente SNMP foi reiniciado há 2 horas', [['O servidor foi desligado há 2 horas', 'Ele está ligado há 40 dias: quem recomeçou foi só o agente.'], ['A comunidade está errada', 'Com a comunidade errada, a consulta não traria o valor.'], ['A porta UDP 162 está bloqueada', 'A 162 recebe avisos; a consulta usa a 161 e funcionou.']], ['O sysUpTime conta desde o início da parte de gerenciamento, o agente.', 'Se o serviço SNMP reinicia, a contagem recomeça.', 'Para saber o tempo da máquina, consulte o hrSystemUptime.']]
   ],
   geradores: [
     nv => { const m = pick(nv === 1 ? [OPS[0], OPS[2], OPS[3], OPS[4]] : OPS), o = TI.embaralhar(OPS.filter(x => x !== m)), inv = Math.random() < .5;
@@ -946,31 +971,31 @@ const snmp = {
         if (e.f === 'inf') return { p: [['s', 's', 'Percebe que a porta 3 caiu.'], ['s', 'g', 'Inform: "a porta 3 caiu" (UDP 162)', 'erro'], ['s', 's', 'A confirmação não veio. Vai repetir.'], ['s', 'g', 'Inform: "a porta 3 caiu"', 'ok'], ['g', 's', 'Response: "recebido"', 'ok']], fim: ['O aviso chegou na segunda tentativa.', 'A confirmação custa uma mensagem a mais, mas evita o aviso perdido.'] };
         if (e.f === 'luz') return { off: ['s'], p: [['g', 's', 'Get: "Está tudo bem?" (UDP 161)', 'erro'], ['g', 's', 'Get: "Está tudo bem?" (nova tentativa)', 'erro'], ['g', 'g', 'Marca o switch como fora do ar e alerta a equipe.']], fim: ['O silêncio também é um sinal.', 'Sem energia, o switch não envia Trap nem Inform. Só a consulta periódica percebe.'] };
         if (e.f === 'set') return { p: [['g', 's', 'Set: "desligue a porta 7" (UDP 161)', 'ok'], ['s', 's', 'Confere a permissão e desliga a porta.'], ['s', 'g', 'Response: "feito"', 'ok']], fim: ['O SNMP também altera.', 'É útil e perigoso: com a comunidade de fábrica, qualquer um na rede poderia fazer o mesmo. Prefira o SNMPv3.'] };
-        return { p: get('r', 'Há quanto tempo está ligado?', '41 dias.').concat(get('s', 'Quanto tráfego passou na porta 1?', '12 GB.'), get('i', 'Quanto toner resta?', '18%.')), fim: ['Tudo verde no painel.', 'O gerente repete a ronda a cada poucos minutos. O toner em 18% já permite comprar antes de acabar.'] };
+        return { p: get('r', 'Há quanto tempo o agente está no ar?', '41 dias.').concat(get('s', 'Quanto tráfego passou na porta 1?', '12 GB.'), get('i', 'Quanto toner resta?', '18%.')), fim: ['Tudo verde no painel.', 'O gerente repete a ronda a cada poucos minutos. O toner em 18% já permite comprar antes de acabar.'] };
       } });
   }
 };
 
 // ================= FONTES (nomes no rodapé; endereços no README) =================
 const FONTES = {
-  transporte: ['RFC 9293, TCP', 'RFC 768, UDP', 'RFC 9114, HTTP/3', 'IANA, registro de portas'],
-  portasrede: ['IANA, registro de portas'],
+  transporte: ['RFC 9293, TCP', 'RFC 768, UDP', 'RFC 9114, HTTP/3', 'RFC 6335, faixas de portas', 'IANA, registro de portas'],
+  portasrede: ['IANA, registro de portas', 'RFC 959, FTP', 'RFC 8314, e-mail com TLS'],
   web: ['RFC 9110, HTTP', 'MDN, métodos e códigos de status HTTP'],
   proxy: ['RFC 9110, HTTP (proxy, túnel e código 407)', 'Squid, porta padrão', 'Suporte da Microsoft, proxy no Windows'],
-  dns: ['RFC 1035, DNS', 'RFC 7766, DNS sobre TCP', 'IANA, registro de portas'],
+  dns: ['RFC 1035, DNS', 'RFC 7766, DNS sobre TCP', 'RFC 5936, transferência de zona', 'IANA, registro de portas'],
   dnsconsulta: ['RFC 9499, termos do DNS', 'RFC 7766, DNS sobre TCP', 'Root Server Operators, servidores raiz'],
   dhcp: ['RFC 2131, DHCP', 'RFC 3927, endereços link-local', 'IANA, registro de portas'],
-  email: ['RFC 5321, SMTP', 'RFC 1939, POP3', 'RFC 9051, IMAP', 'IANA, registro de portas'],
+  email: ['RFC 5321, SMTP', 'RFC 1939, POP3', 'RFC 9051, IMAP', 'RFC 8314, e-mail com TLS', 'IANA, registro de portas'],
   ipv4: ['RFC 791, IPv4', 'RFC 1112, classes D e E', 'RFC 4632, CIDR'],
-  especiais: ['RFC 1918, endereços privados', 'RFC 6890, blocos de uso especial', 'RFC 3927, endereços link-local', 'RFC 6598, faixa do CGNAT', 'RFC 1122, loopback e broadcast'],
-  mascara: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR'],
-  subredes: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR'],
-  vlsm: ['RFC 1878, tabela de sub-redes', 'RFC 4632, CIDR'],
+  especiais: ['RFC 1918, endereços privados', 'RFC 6890, blocos de uso especial', 'RFC 3927, endereços link-local', 'RFC 6598, faixa do CGNAT', 'RFC 5737, endereços de documentação', 'RFC 1122, loopback e broadcast'],
+  mascara: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR', 'RFC 3021, prefixo /31'],
+  subredes: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR', 'RFC 3021, prefixo /31'],
+  vlsm: ['RFC 1878, tabela de sub-redes', 'RFC 4632, CIDR', 'RFC 3021, prefixo /31'],
   arpicmp: ['RFC 826, ARP', 'RFC 792, ICMP', 'RFC 791, IPv4 (TTL)', 'Microsoft, ping e tracert', 'Cisco, traceroute'],
-  mtu: ['RFC 791, IPv4 (fragmentação)', 'RFC 8900, problemas da fragmentação', 'RFC 1191, MTU do caminho', 'RFC 894, IP sobre Ethernet'],
-  nat: ['RFC 3022, NAT e NAPT', 'RFC 1918, endereços privados'],
-  comandosrede: ['Microsoft, ipconfig, nslookup, netstat e ping', 'RFC 9293, estados da conexão TCP'],
-  snmp: ['RFC 3410, visão geral do SNMP', 'RFC 7860, SHA-2 no SNMPv3', 'RFC 2863, itens das interfaces', 'IANA, registro de portas', 'CISA, proteção do SNMP']
+  mtu: ['RFC 791, IPv4 (fragmentação)', 'RFC 8900, problemas da fragmentação', 'RFC 1191, MTU do caminho', 'RFC 2923, falhas na descoberta do MTU', 'RFC 8200, IPv6', 'RFC 894, IP sobre Ethernet'],
+  nat: ['RFC 3022, NAT e NAPT', 'RFC 2663, termos do NAT', 'RFC 1918, endereços privados'],
+  comandosrede: ['Microsoft, ipconfig, nslookup, netstat e ping', 'RFC 9293, estados da conexão TCP', 'Manual do iproute2, ip e ss', 'Manual do BIND (ISC), dig'],
+  snmp: ['RFC 3410, visão geral do SNMP', 'RFC 3416 e RFC 3417, mensagens e portas', 'RFC 3418 e RFC 2790, tempo de funcionamento', 'RFC 7860, SHA-2 no SNMPv3', 'RFC 3826, AES no SNMPv3', 'RFC 2863, itens das interfaces', 'IANA, registro de portas', 'CISA, proteção do SNMP']
 };
 const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };
 TI.modulo({ n: 5, nome: 'Protocolos, IPv4 e sub-redes', topicos: [transporte, portasrede, web, proxy, dns, dnsconsulta, dhcp, email, ipv4, especiais, mascara, subredes, vlsm, arpicmp, mtu, nat, comandosrede, snmp].map(comFontes) });

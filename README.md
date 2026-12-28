@@ -33,7 +33,7 @@ O progresso fica salvo no próprio navegador (chaves `ti-...` do localStorage), 
 Questões novas entram sempre no fim do `banco`: a posição é o código que guarda os erros.
 
 ## Regra de conteúdo
-As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Os endereços ficam neste arquivo. Conhecimento básico pode ficar sem fonte. Dado que precisa de comprovação e não tem fonte sai da aula, e o que estiver errado é corrigido. No código, é o campo `fontes` do assunto (exemplo: `js/modulo3.js`). As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
+As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Os endereços ficam neste arquivo. Conhecimento básico pode ficar sem fonte. Dado que precisa de comprovação e não tem fonte sai da aula, e o que estiver errado é corrigido. No código, é o campo `fontes` do assunto (exemplo: `js/modulo3.js`). A primeira conferência das aulas já publicadas terminou em 28/12/2026.
 
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
@@ -241,7 +241,7 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Cisco, módulos SFP (conector LC; 1000BASE-SX até 275 m em 62,5 µm e 550 m em 50 µm; monomodo 9/10 µm): https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/hardware/installation/guide/3560hig/higcables.pdf
 - Panduit, T568A e T568B definidos na ANSI/TIA-568-C.2, sem diferença de funcionamento: https://www.panduit.com/content/dam/panduit/en/products/media/2/32/732/5732/55275732.pdf
 
-### Módulo 5: Protocolos, IPv4 e sub-redes (fontes ligadas às aulas em 28/12/2026)
+### Módulo 5: Protocolos, IPv4 e sub-redes (conferido em 28/12/2026)
 - Squid, porta 3128 (conferida em 27/12/2026): https://www.squid-cache.org/Doc/config/http_port
 - Suporte da Microsoft, proxy no Windows (conferida em 27/12/2026): https://support.microsoft.com/en-us/windows/03096c53-0554-4ffe-b6ab-8b1deee8dae1
 - RFC 791, IPv4: https://www.rfc-editor.org/rfc/rfc791.html
@@ -280,3 +280,21 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - RFC 7860 (SHA-2 no SNMPv3): https://www.rfc-editor.org/rfc/rfc7860.html
 - RFC 2863 (IF-MIB: o que é só leitura e o que aceita alteração): https://www.rfc-editor.org/rfc/rfc2863.txt
 - Microsoft, ipconfig, nslookup e netstat: https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig , .../nslookup e .../netstat
+- RFC 3021, prefixo /31 em ligações ponto a ponto: https://www.rfc-editor.org/rfc/rfc3021.txt
+- RFC 6335, faixas de portas: https://www.rfc-editor.org/rfc/rfc6335.txt
+- RFC 959, FTP (porta de dados vizinha à de controle): https://www.rfc-editor.org/rfc/rfc959.txt
+- RFC 8314, e-mail com TLS (465 e 587): https://www.rfc-editor.org/rfc/rfc8314.txt
+- RFC 5936, transferência de zona do DNS por TCP: https://www.rfc-editor.org/rfc/rfc5936.txt
+- RFC 5737, endereços de documentação: https://www.rfc-editor.org/rfc/rfc5737.txt
+- RFC 2663, NAT estático e dinâmico: https://www.rfc-editor.org/rfc/rfc2663.txt
+- RFC 8200, IPv6 (só a origem fragmenta; mínimo de 1.280 bytes): https://www.rfc-editor.org/rfc/rfc8200.txt
+- RFC 2923, conexão que trava quando o ICMP é bloqueado: https://www.rfc-editor.org/rfc/rfc2923.txt
+- RFC 894, IP sobre Ethernet (1.500 bytes): https://www.rfc-editor.org/rfc/rfc894.txt
+- RFC 2308, cache de respostas negativas do DNS: https://www.rfc-editor.org/rfc/rfc2308.txt
+- RFC 3416, mensagens do SNMP: https://www.rfc-editor.org/rfc/rfc3416.txt
+- RFC 3417, portas 161 e 162: https://www.rfc-editor.org/rfc/rfc3417.txt
+- RFC 3418, sysUpTime (1.3.6.1.2.1.1.3): https://www.rfc-editor.org/rfc/rfc3418.txt
+- RFC 2790, hrSystemUptime: https://www.rfc-editor.org/rfc/rfc2790.txt
+- RFC 3826, AES no SNMPv3: https://www.rfc-editor.org/rfc/rfc3826.txt
+- Manual do iproute2, ip address e ss: https://man7.org/linux/man-pages/man8/ip-address.8.html e https://man7.org/linux/man-pages/man8/ss.8.html
+- Manual do BIND (ISC), dig: https://man.archlinux.org/man/dig.1.txt
