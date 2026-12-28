@@ -33,7 +33,15 @@
    - ITU-T G.114, atraso em um sentido (150 e 400 ms; fibra a 5 µs/km; satélite a 36.000 km, 260 ms): https://www.itu.int/rec/T-REC-G.114-200305-I
    - RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
    - Microsoft, RTT, goodput e overhead: https://learn.microsoft.com/windows/win32/winsock/network-terminology-2
-   - Cisco, guia de cabos Catalyst (quando usar cabo direto ou cruzado): https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html */
+   - Cisco, guia de cabos Catalyst (quando usar cabo direto ou cruzado): https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html
+   Pontos soltos, conferidos em 28/12/2026:
+   - IANA, códigos do campo Tipo (0800 IPv4, 0806 ARP, 86DD IPv6): https://www.iana.org/assignments/ieee-802-numbers
+   - RFC 4291, unicast, anycast e multicast no IPv6, que não tem broadcast: https://www.rfc-editor.org/rfc/rfc4291
+   - RFC 7094 e RFC 4786, anycast no IPv4 e no IPv6 e uso no DNS: https://www.rfc-editor.org/rfc/rfc7094.txt e https://www.rfc-editor.org/info/rfc4786/
+   - RFC 8386, o broadcast limitado não atravessa o roteador e o dirigido, por padrão, também não: https://www.rfc-editor.org/rfc/rfc8386.txt
+   - The Fiber Optic Association (FOA), conectores LC, SC e ST: https://www.thefoa.org/tech/connID.htm e https://www.thefoa.org/tech/ref/termination/names.html
+   - Cisco, módulos SFP (conector LC; 1000BASE-SX até 275 m em 62,5 µm e 550 m em 50 µm; monomodo 9/10 µm): https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/hardware/installation/guide/3560hig/higcables.pdf
+   - Panduit, T568A e T568B definidos na ANSI/TIA-568-C.2, sem diferença de funcionamento: https://www.panduit.com/content/dam/panduit/en/products/media/2/32/732/5732/55275732.pdf */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab, embaralhar } = TI;
@@ -143,6 +151,7 @@ const cabos = {
     <h3>As cores: T568A e T568B</h3>
     ${tab(['Pino', 'T568A', 'T568B'], T568.A.map((k, i) => [i + 1, `${fio(k)} ${COR[k][0]}`, `${fio(T568.B[i])} ${COR[T568.B[i]][0]}`]))}
     <p class="regra">Do A para o B, só os pares <b>verde e laranja trocam de lugar</b>. Azul e marrom ficam onde estão.</p>
+    <p>Os dois padrões funcionam igual. O importante é escolher um e usar o mesmo na instalação inteira.</p>
     <h3>Direto ou cruzado</h3>
     <ul><li><b>Cabo direto:</b> as duas pontas no mesmo padrão (B com B, ou A com A). Liga equipamentos <b>diferentes</b>: computador no switch, roteador no switch.</li><li><b>Cabo cruzado (crossover):</b> uma ponta em A e a outra em B. Os pinos 1 e 2 de um lado chegam no 3 e no 6 do outro. Liga equipamentos <b>iguais</b>: computador com computador, switch com switch, e também roteador com computador.</li></ul>
     <p>Hoje, a maioria das placas e switches tem <b>Auto-MDIX</b>: a porta percebe o tipo de cabo e se ajusta. Em equipamentos antigos, sem esse recurso, a regra acima continua valendo.</p>
@@ -189,11 +198,11 @@ const fibra = {
     <ul><li><b>Imune à interferência eletromagnética:</b> luz não sofre com motores, raios ou fios de energia ao lado.</li><li><b>Distâncias muito maiores</b> e velocidades altíssimas.</li><li><b>Mais segura:</b> é difícil "grampear" sem ser percebido, e ela não conduz eletricidade.</li></ul>
     <p>As desvantagens são o custo do equipamento e a instalação, que exige ferramentas e cuidado: a fibra não aceita dobras fechadas.</p>
     <h3>Multimodo e monomodo</h3>
-    ${tab(['', 'Multimodo', 'Monomodo'], [['Núcleo', 'Mais grosso: 50 µm (ou 62,5 µm), com casca de 125 µm', 'Muito mais fino'], ['A luz', 'Vários caminhos (modos) ao mesmo tempo', 'Um caminho só'], ['Comprimento de onda', '850 nm e 1.300 nm', '1.310 nm e 1.550 nm'], ['Distância', 'Curta: dentro de prédios e data centers', 'Longa: operadoras, cidades, cabos submarinos'], ['Exemplo', '1 Gb/s até 550 m', 'Enlaces de dezenas de quilômetros']])}
+    ${tab(['', 'Multimodo', 'Monomodo'], [['Núcleo', 'Mais grosso: 50 µm (ou 62,5 µm, nas instalações antigas), com casca de 125 µm', 'Muito mais fino: 9 a 10 µm'], ['A luz', 'Vários caminhos (modos) ao mesmo tempo', 'Um caminho só'], ['Comprimento de onda', '850 nm e 1.300 nm', '1.310 nm e 1.550 nm'], ['Distância', 'Curta: dentro de prédios e data centers', 'Longa: operadoras, cidades, cabos submarinos'], ['Exemplo', '1000BASE-SX: até 550 m com núcleo de 50 µm; até 275 m com 62,5 µm', 'Enlaces de dezenas de quilômetros']])}
     <p class="regra"><b>Multi</b>modo: <b>muitos</b> caminhos, <b>menor</b> distância. <b>Mono</b>modo: <b>um</b> caminho, <b>maior</b> distância.</p>
     <p>Na multimodo, os vários caminhos chegam em tempos diferentes e "espalham" o sinal (dispersão modal). Por isso ela alcança menos. A monomodo elimina esse problema.</p>
     <h3>Conectores e padrões</h3>
-    <p>Conectores comuns: <b>LC</b> (pequeno, muito usado em módulos SFP), <b>SC</b> (quadrado, de encaixe) e <b>ST</b> (redondo, de baioneta). Na Ethernet, o <b>F</b> ou as letras <b>S</b> e <b>L</b> no nome indicam fibra: 1000BASE-<b>S</b>X usa onda curta em multimodo; 1000BASE-<b>L</b>X usa onda longa.</p>`,
+    <p>Conectores comuns: <b>LC</b> (pequeno, muito usado em módulos SFP), <b>SC</b> (quadrado, de encaixe) e <b>ST</b> (redondo, de baioneta: encaixa e gira). O pino que segura a fibra tem 1,25 mm no LC, metade dos 2,5 mm do SC e do ST. Na Ethernet, o <b>F</b> ou as letras <b>S</b> e <b>L</b> no nome indicam fibra: 1000BASE-<b>S</b>X usa onda curta em multimodo; 1000BASE-<b>L</b>X usa onda longa.</p>`,
   banco: [
     [1, 'Na fibra óptica, os dados são transmitidos por meio de:', 'Luz', [['Corrente elétrica', 'Essa é a forma do par trançado e do coaxial.'], ['Ondas de rádio', 'É o meio das redes sem fio.'], ['Campo magnético', 'Não é o princípio da fibra.']], ['Um laser ou LED acende e apaga, e a luz leva os bits pelo vidro.']],
     ce(1, 'A fibra óptica sofre interferência de motores elétricos instalados perto do cabo.', false, ['A fibra transporta luz, não eletricidade.', 'Por isso é imune à interferência eletromagnética.'], 'Fibra: imune a interferência eletromagnética.'),
@@ -204,14 +213,15 @@ const fibra = {
     [2, 'Qual é uma desvantagem da fibra em relação ao par trançado?', 'Instalação e equipamentos mais caros', [['Sofre muita interferência eletromagnética', 'É justamente imune a ela.'], ['Alcança distâncias menores', 'Alcança distâncias muito maiores.'], ['É mais fácil de grampear', 'É mais difícil de grampear.']], ['Os transceptores e as ferramentas de emenda custam mais.', 'A instalação exige cuidado com dobras.']],
     [3, 'Os comprimentos de onda de 1.310 nm e 1.550 nm são típicos de qual fibra?', 'Monomodo', [['Multimodo', 'Usa principalmente 850 nm e 1.300 nm.'], ['Plástica de baixo custo', 'Usa luz visível, de comprimento de onda bem menor.'], ['Qualquer fibra, sem diferença', 'Cada tipo é otimizado para certas janelas.']], ['A recomendação ITU-T G.652 trata da fibra monomodo nas regiões de 1.310 e 1.550 nm.', 'A 1.550 nm, com amplificadores ópticos, chegam os enlaces de longa distância e os submarinos.']],
     [3, 'No nome 1000BASE-SX, o que indica o "S"?', 'Onda curta (short), em fibra multimodo', [['Cabo blindado (shielded)', 'Em par trançado, blindagem não aparece assim no nome do padrão.'], ['Velocidade de 1 Gb/s', 'A velocidade é o 1000 do começo.'], ['Transmissão serial síncrona', 'Não é o significado da letra.']], ['1000: 1.000 Mb/s. BASE: banda base.', 'SX: short wavelength (850 nm), em multimodo. LX: long wavelength.']],
-    [3, 'Qual conector óptico é pequeno e muito usado em módulos SFP?', 'LC', [['RJ-45', 'É de par trançado, não de fibra.'], ['BNC', 'É de cabo coaxial.'], ['ST', 'É redondo, com encaixe de baioneta, e maior.']], ['LC vem de Lucent Connector.', 'É pequeno, o que permite mais portas em pouco espaço.']]
+    [3, 'Qual conector óptico é pequeno e muito usado em módulos SFP?', 'LC', [['RJ-45', 'É de par trançado, não de fibra.'], ['BNC', 'É de cabo coaxial.'], ['ST', 'É redondo, com encaixe de baioneta, e maior.']], ['O pino do LC tem 1,25 mm, metade do pino do SC e do ST.', 'Por ser pequeno, permite mais portas em pouco espaço.']],
+    [3, 'Com o mesmo módulo 1000BASE-SX, qual fibra multimodo alcança a maior distância?', 'A de núcleo de 50 µm', [['A de núcleo de 62,5 µm', 'Com ela, o 1000BASE-SX vai até 275 m; com a de 50 µm, chega a 550 m.'], ['As duas alcançam a mesma distância', 'O alcance muda com o tipo de fibra.'], ['Nenhuma: o SX só funciona em monomodo', 'O SX usa onda curta, em fibra multimodo.']], ['Núcleo de 62,5 µm: até 275 m.', 'Núcleo de 50 µm: até 550 m.', 'Por isso, antes de trocar um equipamento, confira qual fibra já está instalada.']]
   ],
   extra(el) { TI.classificar(el, 'Qual meio escolher?', ['Fibra monomodo', 'Fibra multimodo', 'Par trançado', 'Sem fio'], [
     ['Ligar a sede a uma unidade a 25 km', 0, 'Longa distância: monomodo.'], ['Ligar dois racks no mesmo data center, a 150 m', 1, 'Passa dos 100 m do cobre, mas é curta: multimodo.'], ['Ligar um computador ao switch da sala', 2, 'Até 100 m, com custo baixo: par trançado.'], ['Notebooks que circulam pela sala de reunião', 3, 'Mobilidade pede rede sem fio.'], ['Cabo submarino entre continentes', 0, 'Milhares de quilômetros: monomodo.']]); }
 };
 
 // ================= ETHERNET =================
-const QUADRO = [['Preâmbulo', 7, 'Bits alternados que sincronizam o receptor com o relógio de quem envia.'], ['SFD', 1, 'Delimitador de início do quadro: avisa que os dados começam agora.'], ['MAC de destino', 6, 'Para quem vai o quadro. Vem primeiro para o switch decidir rápido.'], ['MAC de origem', 6, 'Quem enviou. O switch aprende onde cada máquina está olhando este campo.'], ['Tipo', 2, 'Que protocolo está dentro. 0800 em hexadecimal é IPv4.'], ['Dados', '46 a 1.500', 'O pacote da camada de rede. Se for menor que 46 bytes, recebe enchimento.'], ['FCS', 4, 'Verificação (CRC). Se a conta não bater, o quadro é descartado.']];
+const QUADRO = [['Preâmbulo', 7, 'Bits alternados que sincronizam o receptor com o relógio de quem envia.'], ['SFD', 1, 'Delimitador de início do quadro: avisa que os dados começam agora.'], ['MAC de destino', 6, 'Para quem vai o quadro. É por este campo que o switch escolhe a porta de saída.'], ['MAC de origem', 6, 'Quem enviou. O switch aprende onde cada máquina está olhando este campo.'], ['Tipo', 2, 'Que protocolo está dentro. 0800 em hexadecimal é IPv4.'], ['Dados', '46 a 1.500', 'O pacote da camada de rede. Se for menor que 46 bytes, recebe enchimento.'], ['FCS', 4, 'Verificação (CRC). Se a conta não bater, o quadro é descartado.']];
 const ethernet = {
   id: 'ethernet', nome: 'Ethernet e endereço MAC',
   texto: `<p><b>Ethernet</b> é a família de padrões das redes locais cabeadas, definida pelo <b>IEEE 802.3</b>. A norma de 2022 vai de 1 Mb/s a 400 Gb/s. Emendas aprovadas depois chegaram a 800 Gb/s (802.3df, de 2024) e a 1,6 Tb/s (802.3dj, aprovada em 9 de dezembro de 2026). Essas velocidades são para data centers; em casa e no escritório, o comum é 1 Gb/s.</p>
@@ -425,8 +435,9 @@ const transmissao = {
     ${tab(['Modo', 'Como funciona', 'Exemplo'], [['Simplex', 'Só em um sentido, sempre', 'Rádio FM, TV aberta'], ['Half-duplex', 'Nos dois sentidos, mas <b>um de cada vez</b>', 'Walkie-talkie; Ethernet com hub'], ['Full-duplex', 'Nos dois sentidos <b>ao mesmo tempo</b>', 'Ligação telefônica; porta de switch']])}
     <p class="regra">Walkie-talkie é o exemplo clássico de <b>half-duplex</b>: fala um, diz "câmbio", fala o outro.</p>
     <h3>Quanto aos destinatários</h3>
-    ${tab(['Tipo', 'Para quem vai', 'Exemplo'], [['Unicast', 'Um único destino', 'Abrir uma página: seu computador e o servidor'], ['Multicast', 'Um grupo que pediu para receber', 'Transmissão de vídeo para quem entrou no grupo'], ['Broadcast', 'Todos da rede local', 'Pedido do ARP: "quem tem este IP?"'], ['Anycast', 'O mais próximo de um grupo', 'Servidores de DNS espalhados pelo mundo (comum no IPv6)']])}
-    <p>O broadcast fica preso na rede local: o roteador não o repassa. O multicast só chega a quem se inscreveu no grupo, o que economiza banda.</p>
+    ${tab(['Tipo', 'Para quem vai', 'Exemplo'], [['Unicast', 'Um único destino', 'Abrir uma página: seu computador e o servidor'], ['Multicast', 'Um grupo que pediu para receber', 'Transmissão de vídeo para quem entrou no grupo'], ['Broadcast', 'Todos da rede local', 'Pedido do ARP: "quem tem este IP?"'], ['Anycast', 'Um só de um grupo: o mais próximo pelas rotas da rede', 'Servidores de DNS espalhados pelo mundo, com o mesmo endereço']])}
+    <p>O broadcast fica preso na rede local: o roteador não o repassa. O multicast só chega a quem se inscreveu no grupo, o que economiza banda. No anycast, "mais próximo" é o de melhor rota, que nem sempre é o mais perto no mapa.</p>
+    <p class="regra">O <b>IPv6 não tem broadcast</b>: quem faz esse papel é o multicast. O anycast existe no IPv4 e no IPv6.</p>
     <h3>Serial e paralela</h3>
     <p>Na <b>serial</b>, os bits vão um atrás do outro, por um caminho. Na <b>paralela</b>, vários bits vão juntos, por vários fios. As redes usam transmissão serial.</p>`,
   banco: [
@@ -437,8 +448,9 @@ const transmissao = {
     [2, 'Qual tipo de envio chega só aos dispositivos que se inscreveram em um grupo?', 'Multicast', [['Broadcast', 'Chega a todos da rede, inscritos ou não.'], ['Unicast', 'Chega a um único destino.'], ['Simplex', 'É classificação por sentido.']], ['Multicast: um para muitos, mas só os interessados.', 'Economiza banda em transmissões de vídeo, por exemplo.']],
     ce(2, 'Uma porta de switch ligada a um computador pode trabalhar em full-duplex.', true, ['A porta tem caminhos separados para enviar e receber.', 'Sem meio compartilhado, os dois sentidos funcionam juntos.']),
     ce(2, 'Os computadores ligados a um hub trabalham em full-duplex.', false, ['O hub divide o meio entre todos.', 'Por isso, a comunicação é half-duplex, com CSMA/CD.']),
-    [3, 'Qual tipo de endereçamento entrega a mensagem ao membro mais próximo de um grupo de servidores?', 'Anycast', [['Multicast', 'Entrega a todos os membros do grupo.'], ['Broadcast', 'Entrega a todos da rede local.'], ['Unicast', 'Entrega a um destino único e fixo.']], ['Vários servidores usam o mesmo endereço.', 'A rede leva a mensagem ao que estiver mais perto.']],
-    [3, 'Ao abrir um site, a comunicação entre seu computador e o servidor é, em geral, do tipo:', 'Unicast', [['Broadcast', 'Não vai para todos da rede.'], ['Multicast', 'Não há grupo inscrito.'], ['Anycast', 'Pode ocorrer em alguns serviços, mas a conversa com o servidor é um para um.']], ['Uma origem e um destino.', 'É unicast, o tipo mais comum de tráfego.']]
+    [3, 'Qual tipo de endereçamento entrega a mensagem ao membro mais próximo de um grupo de servidores?', 'Anycast', [['Multicast', 'Entrega a todos os membros do grupo.'], ['Broadcast', 'Entrega a todos da rede local.'], ['Unicast', 'Entrega a um destino único e fixo.']], ['Vários servidores usam o mesmo endereço.', 'A rede leva a mensagem ao que estiver mais perto, de acordo com as rotas.']],
+    [3, 'Ao abrir um site, a comunicação entre seu computador e o servidor é, em geral, do tipo:', 'Unicast', [['Broadcast', 'Não vai para todos da rede.'], ['Multicast', 'Não há grupo inscrito.'], ['Anycast', 'Pode ocorrer em alguns serviços, mas a conversa com o servidor é um para um.']], ['Uma origem e um destino.', 'É unicast, o tipo mais comum de tráfego.']],
+    [3, 'O IPv6 não tem endereço de broadcast. Que tipo de envio faz esse papel?', 'Multicast', [['Unicast', 'Vai para um único destino.'], ['Anycast', 'Entrega a um só membro do grupo, o mais próximo.'], ['Simplex', 'É classificação por sentido, não por destinatário.']], ['No IPv4, o broadcast fala com todos da rede local.', 'No IPv6, usa-se um grupo de multicast, como o de todos os nós da rede local.'], 'IPv6: sem broadcast, com multicast.']
   ],
   extra(el) { TI.classificar(el, 'Qual é o modo?', ['Simplex', 'Half-duplex', 'Full-duplex'], [
     ['Teclado com fio enviando teclas ao computador', 0, 'O teclado só envia.'], ['Rádio de taxista, em que é preciso apertar para falar', 1, 'Os dois falam, um de cada vez.'], ['Chamada de vídeo', 2, 'Os dois lados enviam e recebem juntos.'], ['TV aberta', 0, 'A emissora só envia.'], ['Computadores ligados a um hub', 1, 'Meio compartilhado: um de cada vez.'], ['Computador ligado a uma porta de switch', 2, 'Caminhos separados para enviar e receber.']]); }
@@ -569,7 +581,7 @@ const estruturado = {
     <ul><li><b>Patch panel:</b> painel em que terminam os cabos que vêm da parede. É <b>passivo</b>: não tem energia e não decide nada, só organiza.</li><li><b>Patch cord:</b> o cordão curto e flexível. Liga o patch panel ao switch e a tomada ao computador.</li><li><b>Tomada de telecomunicações:</b> o ponto na parede ou no piso. A norma internacional pede <b>no mínimo duas</b> por área de trabalho.</li><li><b>Rack:</b> o armário em que tudo isso é parafusado.</li></ul>
     <p>Não confunda: o <b>switch</b> é ativo e encaminha os quadros. O <b>patch panel</b> só liga um cabo a outro.</p>
     <h3>As normas</h3>
-    ${tab(['Norma', 'De onde é'], [['ABNT NBR 14565', 'Brasil, edifícios comerciais'], ['ABNT NBR 16264', 'Brasil, residências'], ['ANSI/TIA-568', 'Estados Unidos; dela vêm o T568A e o T568B'], ['ISO/IEC 11801', 'Internacional; a parte 2 trata dos escritórios']])}
+    ${tab(['Norma', 'De onde é'], [['ABNT NBR 14565', 'Brasil, edifícios comerciais'], ['ABNT NBR 16264', 'Brasil, residências'], ['ANSI/TIA-568', 'Estados Unidos; define o T568A e o T568B'], ['ISO/IEC 11801', 'Internacional; a parte 2 trata dos escritórios']])}
     <p>As normas mudam com o tempo: em um projeto de verdade, consulte a edição em vigor.</p>
     <p>A norma internacional chama de <b>distribuidor</b> cada ponto em que os cabos se encontram: de <b>campus</b> (CD), de <b>edifício</b> (BD) e de <b>piso</b> (FD). Do distribuidor de piso, o cabo segue até a <b>tomada</b> (TO).</p>
     <h3>Em resumo</h3>
@@ -732,15 +744,15 @@ const FONTES = {
   tiposrede: ['IEEE 802, grupos de trabalho (802.3, 802.11 e 802.15)', 'Cisco Networking Academy, Conceitos Básicos de Redes'],
   intranet: ['NIST, definições de intranet e extranet'],
   topologias: ['Cisco, Token Ring', 'Cisco, FDDI', 'Cisco Networking Academy, Conceitos Básicos de Redes'],
-  cabos: ['Cisco, guias de cabos e pinagem', 'Cisco, cores dos padrões T568A e T568B', 'Cisco, limites de Cat 5e, 6 e 6A', 'IEEE 802.3an, 10GBASE-T'],
-  fibra: ['ITU-T G.651.1, fibra multimodo', 'ITU-T G Suplemento 42, guia das fibras', 'Cisco, FDDI (fibra multimodo e monomodo)'],
-  estruturado: ['ISO/IEC 11801-2:2017, prévia pública', 'Nexans, guia de projeto de cabeamento (2022)', 'Belden, guia de projeto de cabeamento de cobre', 'The Fiber Optic Association, projeto de cabeamento predial', 'CAIXA, caderno técnico do SINAPI'],
-  ethernet: ['IEEE 802.3, Ethernet', 'IEEE 802.3dj-2026, 1,6 Tb/s', 'IEEE, registro de fabricantes (OUI)', 'RFC 894, IP sobre Ethernet', 'Cisco, Ethernet'],
+  cabos: ['Cisco, guias de cabos e pinagem', 'Cisco, cores dos padrões T568A e T568B', 'Cisco, limites de Cat 5e, 6 e 6A', 'IEEE 802.3an, 10GBASE-T', 'Panduit, T568A e T568B na ANSI/TIA-568'],
+  fibra: ['ITU-T G.651.1, fibra multimodo', 'ITU-T G Suplemento 42, guia das fibras', 'Cisco, FDDI (fibra multimodo e monomodo)', 'Cisco, distâncias dos módulos SFP', 'The Fiber Optic Association, conectores ópticos'],
+  estruturado: ['ISO/IEC 11801-2:2017, prévia pública', 'Nexans, guia de projeto de cabeamento (2022)', 'Belden, guia de projeto de cabeamento de cobre', 'The Fiber Optic Association, projeto de cabeamento predial', 'Panduit, T568A e T568B na ANSI/TIA-568', 'CAIXA, caderno técnico do SINAPI'],
+  ethernet: ['IEEE 802.3, Ethernet', 'IEEE 802.3dj-2026, 1,6 Tb/s', 'IEEE, registro de fabricantes (OUI)', 'RFC 894, IP sobre Ethernet', 'IANA, códigos do campo Tipo', 'Cisco, Ethernet'],
   osi: ['ITU-T X.200, modelo de referência OSI', 'IEEE 802, subcamadas do enlace'],
   tcpip: ['RFC 1122, camadas da arquitetura da internet'],
   equipamentos: ['Cisco, comutação em LAN', 'Anatel, Ato 7869/2022 (ONU e ONT)'],
-  dominios: ['Cisco, Ethernet (domínio de colisão)', 'Cisco, comutação em LAN'],
-  transmissao: ['Cisco, Ethernet (half e full-duplex)'],
+  dominios: ['Cisco, Ethernet (domínio de colisão)', 'Cisco, comutação em LAN', 'RFC 8386, alcance do broadcast'],
+  transmissao: ['Cisco, Ethernet (half e full-duplex)', 'RFC 4291, unicast, multicast e anycast no IPv6', 'RFC 7094, anycast', 'RFC 8386, alcance do broadcast'],
   desempenho: ['ITU-T G.114, atraso', 'RFC 3393, variação do atraso', 'Microsoft, termos de desempenho de rede', 'Belden, guia de projeto de cabeamento de cobre']
 };
 const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };

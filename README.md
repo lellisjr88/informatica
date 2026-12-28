@@ -233,6 +233,13 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
 - Microsoft, termos de desempenho de rede (RTT, goodput): https://learn.microsoft.com/windows/win32/winsock/network-terminology-2
 - Cisco, guia de cabos Catalyst: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html
+- IANA, códigos do campo Tipo (0800 IPv4, 0806 ARP, 86DD IPv6): https://www.iana.org/assignments/ieee-802-numbers
+- RFC 4291, unicast, anycast e multicast no IPv6, que não tem broadcast: https://www.rfc-editor.org/rfc/rfc4291
+- RFC 7094 e RFC 4786, anycast no IPv4 e no IPv6 e uso no DNS: https://www.rfc-editor.org/rfc/rfc7094.txt e https://www.rfc-editor.org/info/rfc4786/
+- RFC 8386, o broadcast limitado não atravessa o roteador e o dirigido, por padrão, também não: https://www.rfc-editor.org/rfc/rfc8386.txt
+- The Fiber Optic Association (FOA), conectores LC, SC e ST: https://www.thefoa.org/tech/connID.htm e https://www.thefoa.org/tech/ref/termination/names.html
+- Cisco, módulos SFP (conector LC; 1000BASE-SX até 275 m em 62,5 µm e 550 m em 50 µm; monomodo 9/10 µm): https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/hardware/installation/guide/3560hig/higcables.pdf
+- Panduit, T568A e T568B definidos na ANSI/TIA-568-C.2, sem diferença de funcionamento: https://www.panduit.com/content/dam/panduit/en/products/media/2/32/732/5732/55275732.pdf
 
 ### Módulo 5: Protocolos, IPv4 e sub-redes (fontes ligadas às aulas em 28/12/2026)
 - Squid, porta 3128 (conferida em 27/12/2026): https://www.squid-cache.org/Doc/config/http_port
