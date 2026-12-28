@@ -20,8 +20,15 @@
    - ITU-T G Suppl. 42 (uso das fibras monomodo G.652 em 1.310 e 1.550 nm, longa distância): https://www.itu.int/rec/T-REC-G.Sup42-201810-I
    - Cisco, guia de cabos do IE3010 (pinos 1, 2, 3 e 6; cabo cruzado troca 1↔3 e 2↔6; Auto-MDIX): https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3010/hardware/installation/guide/IE3010_hig/higcable.pdf
    - Cisco, manual do URWB FM3500 Endo (cores dos pinos T568A e T568B): https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm3500-endo-usermanual.pdf
-   - ABNT NBR 14565:2025, cabeamento estruturado para edifícios comerciais (edição de 11/2025; ficha com escopo e histórico): https://buscanormas.com.br/norma/nbr-14565-cabeamento-estruturado-pra-edificios-comerciais
-   - TIA/EIA-568-B.1 (texto integral de uma edição antiga; dela vêm os 90 m, os 10 m, a estrela e as duas tomadas): https://www.csd.uoc.gr/~hy435/material/TIA-EIA-568-B.1.pdf
+   Acrescentadas em 28/12/2026 (as do cabeamento substituem a TIA/EIA-568-B.1, edição antiga):
+   - Nexans, guia de projeto LANmark-7A (07/2022), com os limites da ISO/IEC 11801-2:2017: 90 m, 10 m de cordões, 5 m por cordão e canal de 100 m: https://telecom-data.nexans.com/dam/jcr:b1b59a23-72b0-48b9-b677-bf1096842616/Design%20Guidelines%20LM7A%20GG45%20V1_2%20En.pdf
+   - ISO/IEC 11801-2:2017, prévia pública (distribuidores, cabo horizontal contínuo e, no item 5.6.5, no mínimo duas tomadas por área de trabalho): https://standards.iteh.ai/catalog/standards/iso/f19672f3-863a-4153-b167-f4a0bbc7a584/iso-iec-11801-2-2017
+   - Belden, guia de projeto de cabeamento de cobre (2014): estrela hierárquica, canal e enlace permanente, 250 MHz na Cat 6: https://catalog.belden.com/prodimgs/AllAssets-approved/std.lang.all/46/62/174662.pdf
+   - The Fiber Optic Association (FOA), projeto de cabeamento predial: entrada, salas, backbone, horizontal e área de trabalho: https://www.foa.org/tech/ref/premises/design.html
+   - CAIXA, caderno técnico do SINAPI (o que tratam as NBR 14565 e 16264): https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM.pdf
+   - Cisco, Ethernet (CSMA/CD, domínio de colisão, half e full-duplex, limites de 10BASE5, 10BASE2 e 10BASE-T): https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1904.html
+   - Cisco, FDDI (anel duplo, fibra multimodo e monomodo, imunidade a interferência): https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1905.html
+   - Cisco, comutação em LAN (hub, switch, tabela de MACs, inundação, VLAN e 100 m no cobre): https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/12006-chapter22.html
    - NIST e RFC 4949, definições de intranet, extranet e VPN: https://csrc.nist.gov/glossary/term/intranet e https://csrc.nist.gov/glossary/term/extranet
    - ITU-T G.114, atraso em um sentido (150 e 400 ms; fibra a 5 µs/km; satélite a 36.000 km, 260 ms): https://www.itu.int/rec/T-REC-G.114-200305-I
    - RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
@@ -537,12 +544,13 @@ function desenhaPredio(f, alvo) {
     ${[0, 1, 2].map(a => PX.map((x, k) => { const e = est[a][k], y = Y[a] + 44; return `<rect x="${x}" y="${y}" width="34" height="22" rx="4" fill="${FUN[e]}" stroke="${COR3[e]}" stroke-width="2"/><text x="${x + 17}" y="${y + 16}" font-size="15" font-weight="800" text-anchor="middle" fill="${COR3[e]}">${['✗', '!', '✓'][e]}</text><path d="M${x + 8} ${y + 27} H${x + 26}" stroke="${COR3[e]}" stroke-width="3"/>`; }).join('')).join('')}</svg>`;
 }
 const nM = n => fmt(n) + ' m';
-// h: cabo fixo; r: cordão do rack; m: cordão da mesa (até 5 m)
+// h: cabo fixo; r: cordão do rack; m: cordão da mesa. Limites da ISO/IEC 11801-2: 90 m, cordões de até 5 m e 10 m somados
 function lance(h, r, m) {
   const c = r + m, t = h + c, p = [];
   if (h > 90) p.push(`O cabo horizontal tem ${nM(h)}: passou dos 90 m.`);
   if (c > 10) p.push(`Os cordões somam ${nM(r)} + ${nM(m)} = ${nM(c)}: passaram dos 10 m.`);
-  if (m > 5) p.push(`O cordão da mesa tem ${nM(m)}: a regra geral é de até 5 m.`);
+  if (r > 5) p.push(`O cordão do armário tem ${nM(r)}: o limite é 5 m.`);
+  if (m > 5) p.push(`O cordão da mesa tem ${nM(m)}: o limite é 5 m.`);
   return { t, c, p };
 }
 const estruturado = {
@@ -555,14 +563,15 @@ const estruturado = {
     <p class="regra"><b>Backbone</b> liga <b>salas</b> entre si. <b>Horizontal</b> liga a sala do andar às <b>tomadas</b>. Os nomes vêm da função: um backbone pode até correr deitado, entre dois prédios.</p>
     <h3>A regra dos 90 + 10</h3>
     <p>O par trançado vai até 100 metros. No cabeamento estruturado, esses 100 são divididos assim:</p>
-    ${tab(['Trecho', 'Limite'], [['Cabo horizontal, fixo na parede', '<b>90 m</b>'], ['Cordões das duas pontas, somados (armário + mesa)', '<b>10 m</b>'], ['Total, do switch ao computador: o <b>canal</b>', '<b>100 m</b>']])}
-    <p>A parte fixa, sem os cordões, chama-se <b>enlace permanente</b>. E cada tomada tem o <b>próprio cabo</b> até a sala do andar: a topologia é em <b>estrela</b>. Não se emenda cabo horizontal de cobre para "puxar mais um ponto".</p>
+    ${tab(['Trecho', 'Limite'], [['Cabo horizontal, fixo na parede', '<b>90 m</b>'], ['Cordões das duas pontas, somados (armário + mesa)', '<b>10 m</b>, com até 5 m em cada ponta'], ['Total, do switch ao computador: o <b>canal</b>', '<b>100 m</b>']])}
+    <p>A parte fixa, sem os cordões, chama-se <b>enlace permanente</b>. E cada tomada tem o <b>próprio cabo</b> até a sala do andar: a topologia é em <b>estrela</b>. O cabo horizontal é contínuo: não se emenda para "puxar mais um ponto". A exceção é o <b>ponto de consolidação</b>, uma conexão prevista no projeto, no máximo uma por cabo.</p>
     <h3>As peças</h3>
-    <ul><li><b>Patch panel:</b> painel em que terminam os cabos que vêm da parede. É <b>passivo</b>: não tem energia e não decide nada, só organiza.</li><li><b>Patch cord:</b> o cordão curto e flexível. Liga o patch panel ao switch e a tomada ao computador.</li><li><b>Tomada de telecomunicações:</b> o ponto na parede ou no piso. O padrão pede <b>no mínimo duas</b> por área de trabalho.</li><li><b>Rack:</b> o armário em que tudo isso é parafusado.</li></ul>
+    <ul><li><b>Patch panel:</b> painel em que terminam os cabos que vêm da parede. É <b>passivo</b>: não tem energia e não decide nada, só organiza.</li><li><b>Patch cord:</b> o cordão curto e flexível. Liga o patch panel ao switch e a tomada ao computador.</li><li><b>Tomada de telecomunicações:</b> o ponto na parede ou no piso. A norma internacional pede <b>no mínimo duas</b> por área de trabalho.</li><li><b>Rack:</b> o armário em que tudo isso é parafusado.</li></ul>
     <p>Não confunda: o <b>switch</b> é ativo e encaminha os quadros. O <b>patch panel</b> só liga um cabo a outro.</p>
     <h3>As normas</h3>
-    ${tab(['Norma', 'De onde é'], [['ABNT NBR 14565 (edição atual: 2025)', 'Brasil, edifícios comerciais'], ['ABNT NBR 16264', 'Brasil, residências'], ['ANSI/TIA-568', 'Estados Unidos; é a mais citada, e dela vêm o T568A e o T568B'], ['ISO/IEC 11801', 'Internacional']])}
-    <p>A norma brasileira chama de <b>distribuidor</b> cada ponto em que os cabos se encontram: de <b>campus</b> (CD), de <b>edifício</b> (BD) e de <b>piso</b> (FD). Do distribuidor de piso, o cabo segue até a <b>tomada</b> (TO).</p>
+    ${tab(['Norma', 'De onde é'], [['ABNT NBR 14565', 'Brasil, edifícios comerciais'], ['ABNT NBR 16264', 'Brasil, residências'], ['ANSI/TIA-568', 'Estados Unidos; dela vêm o T568A e o T568B'], ['ISO/IEC 11801', 'Internacional; a parte 2 trata dos escritórios']])}
+    <p>As normas mudam com o tempo: em um projeto de verdade, consulte a edição em vigor.</p>
+    <p>A norma internacional chama de <b>distribuidor</b> cada ponto em que os cabos se encontram: de <b>campus</b> (CD), de <b>edifício</b> (BD) e de <b>piso</b> (FD). Do distribuidor de piso, o cabo segue até a <b>tomada</b> (TO).</p>
     <h3>Em resumo</h3>
     <p>Rua → entrada → sala de equipamentos → backbone → sala do andar → horizontal → mesa. No horizontal, 90 m fixos mais 10 m de cordões. Cada tomada com o seu cabo, em estrela.</p>`,
   banco: [
@@ -576,7 +585,7 @@ const estruturado = {
     [2, 'Qual norma brasileira trata do cabeamento estruturado para edifícios comerciais?', 'ABNT NBR 14565', [['ANSI/TIA-568', 'É a norma dos Estados Unidos.'], ['ISO/IEC 11801', 'É a norma internacional.'], ['IEEE 802.11', 'É o padrão das redes Wi-Fi.']], ['Norma brasileira: ABNT NBR.', 'A 14565 é a dos edifícios comerciais; a 16264, a das residências.']],
     [3, 'Todos os computadores do 2º andar conversam entre si, mas nenhum alcança os servidores nem a internet. Os outros andares estão normais. Onde está o defeito mais provável?', 'No backbone que liga o 2º andar à sala de equipamentos', [['No cabo horizontal de um dos computadores', 'Isso derrubaria um computador só.'], ['Na linha da operadora', 'Isso deixaria todos os andares sem internet, mas com os servidores.'], ['No switch do 2º andar, que está sem energia', 'Sem o switch, eles nem conversariam entre si.']], ['Eles conversam entre si: o switch do andar funciona.', 'O andar inteiro não sai: o problema está na ligação do andar com o resto.', 'Essa ligação é o backbone.']],
     [3, 'O que é o enlace permanente?', 'A parte fixa: do patch panel até a tomada, sem os cordões das pontas', [['Todo o caminho do switch ao computador, com os cordões', 'Esse é o canal.'], ['A ligação da operadora com o edifício', 'Essa chega pela entrada do edifício.'], ['A ligação sem fio entre dois prédios', 'O nome se refere ao cabeamento.']], ['Permanente é o que fica instalado e não se mexe.', 'Com os cordões das duas pontas, passa a se chamar canal.']],
-    [3, 'Na norma brasileira, o que é o distribuidor de piso (FD)?', 'O ponto do andar de onde saem os cabos para as tomadas', [['O ponto que liga os vários prédios de um campus', 'Esse é o distribuidor de campus (CD).'], ['O ponto central de um edifício', 'Esse é o distribuidor de edifício (BD).'], ['A tomada em que o usuário liga o computador', 'Essa é a tomada de telecomunicações (TO).']], ['CD: campus. BD: edifício. FD: piso (andar).', 'Do FD sai o cabeamento horizontal até as tomadas (TO).']]
+    [3, 'Na norma internacional ISO/IEC 11801, o que é o distribuidor de piso (FD)?', 'O ponto do andar de onde saem os cabos para as tomadas', [['O ponto que liga os vários prédios de um campus', 'Esse é o distribuidor de campus (CD).'], ['O ponto central de um edifício', 'Esse é o distribuidor de edifício (BD).'], ['A tomada em que o usuário liga o computador', 'Essa é a tomada de telecomunicações (TO).']], ['CD: campus. BD: edifício. FD: piso (andar).', 'Do FD sai o cabeamento horizontal até as tomadas (TO).']]
   ],
   geradores: [
     nv => {
@@ -611,7 +620,7 @@ const estruturado = {
     el.querySelector('.ok').onclick = () => { f = 'nada'; des(); };
     const mede = () => {
       const [h, r, m] = ['h', 'r', 'm'].map(k => { const v = +el.querySelector('.i' + k).value; el.querySelector('.v' + k).textContent = nM(v); return v; }), x = lance(h, r, m);
-      el.querySelector('.res').innerHTML = `<b>${x.p.length ? 'Não passa' : 'Passa'}</b><p>${h} (fixo) + ${r} (armário) + ${m} (mesa) = <b>${nM(x.t)}</b> de canal.</p>${x.p.length ? x.p.map(p => `<p>✗ ${p}</p>`).join('') + (h > 90 ? '<p>Saída: aproximar a sala de telecomunicações, criar outra no andar ou usar fibra.</p>' : '') : '<p>✓ Cabo fixo até 90 m e cordões até 10 m.</p>'}`;
+      el.querySelector('.res').innerHTML = `<b>${x.p.length ? 'Não passa' : 'Passa'}</b><p>${h} (fixo) + ${r} (armário) + ${m} (mesa) = <b>${nM(x.t)}</b> de canal.</p>${x.p.length ? x.p.map(p => `<p>✗ ${p}</p>`).join('') + (h > 90 ? '<p>Saída: aproximar a sala de telecomunicações, criar outra no andar ou usar fibra.</p>' : '') : '<p>✓ Cabo fixo até 90 m e cordões até 10 m, com até 5 m cada.</p>'}`;
     };
     el.querySelector('.form').addEventListener('input', mede);
     des(); mede();
@@ -718,5 +727,22 @@ const desempenho = {
   }
 };
 
-TI.modulo({ n: 4, nome: 'Redes: fundamentos', topicos: [tiposrede, intranet, topologias, cabos, fibra, estruturado, ethernet, osi, tcpip, equipamentos, dominios, transmissao, desempenho] });
+// ================= FONTES (nomes no rodapé; endereços no README) =================
+const FONTES = {
+  tiposrede: ['IEEE 802, grupos de trabalho (802.3, 802.11 e 802.15)', 'Cisco Networking Academy, Conceitos Básicos de Redes'],
+  intranet: ['NIST, definições de intranet e extranet'],
+  topologias: ['Cisco, Token Ring', 'Cisco, FDDI', 'Cisco Networking Academy, Conceitos Básicos de Redes'],
+  cabos: ['Cisco, guias de cabos e pinagem', 'Cisco, cores dos padrões T568A e T568B', 'Cisco, limites de Cat 5e, 6 e 6A', 'IEEE 802.3an, 10GBASE-T'],
+  fibra: ['ITU-T G.651.1, fibra multimodo', 'ITU-T G Suplemento 42, guia das fibras', 'Cisco, FDDI (fibra multimodo e monomodo)'],
+  estruturado: ['ISO/IEC 11801-2:2017, prévia pública', 'Nexans, guia de projeto de cabeamento (2022)', 'Belden, guia de projeto de cabeamento de cobre', 'The Fiber Optic Association, projeto de cabeamento predial', 'CAIXA, caderno técnico do SINAPI'],
+  ethernet: ['IEEE 802.3, Ethernet', 'IEEE 802.3dj-2026, 1,6 Tb/s', 'IEEE, registro de fabricantes (OUI)', 'RFC 894, IP sobre Ethernet', 'Cisco, Ethernet'],
+  osi: ['ITU-T X.200, modelo de referência OSI', 'IEEE 802, subcamadas do enlace'],
+  tcpip: ['RFC 1122, camadas da arquitetura da internet'],
+  equipamentos: ['Cisco, comutação em LAN', 'Anatel, Ato 7869/2022 (ONU e ONT)'],
+  dominios: ['Cisco, Ethernet (domínio de colisão)', 'Cisco, comutação em LAN'],
+  transmissao: ['Cisco, Ethernet (half e full-duplex)'],
+  desempenho: ['ITU-T G.114, atraso', 'RFC 3393, variação do atraso', 'Microsoft, termos de desempenho de rede', 'Belden, guia de projeto de cabeamento de cobre']
+};
+const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };
+TI.modulo({ n: 4, nome: 'Redes: fundamentos', topicos: [tiposrede, intranet, topologias, cabos, fibra, estruturado, ethernet, osi, tcpip, equipamentos, dominios, transmissao, desempenho].map(comFontes) });
 }

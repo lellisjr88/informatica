@@ -39,6 +39,9 @@
    - RFC 7860 (SHA-2 no SNMPv3): https://www.rfc-editor.org/rfc/rfc7860.html
    - RFC 2863 (IF-MIB: o que é só leitura e o que aceita alteração): https://www.rfc-editor.org/rfc/rfc2863.txt
    - Microsoft, ipconfig, nslookup e netstat: https://learn.microsoft.com/windows-server/administration/windows-commands/ipconfig , .../nslookup e .../netstat
+   Acrescentadas em 28/12/2026:
+   - CISA, SNMPv3 e comunidades de fábrica: https://us-cert.cisa.gov/ncas/alerts/TA17-156A e https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a
+   - Microsoft, ping: https://learn.microsoft.com/windows-server/administration/windows-commands/ping
    Os textos e as questões foram escritos para este app. */
 'use strict';
 {
@@ -948,5 +951,27 @@ const snmp = {
   }
 };
 
-TI.modulo({ n: 5, nome: 'Protocolos, IPv4 e sub-redes', topicos: [transporte, portasrede, web, proxy, dns, dnsconsulta, dhcp, email, ipv4, especiais, mascara, subredes, vlsm, arpicmp, mtu, nat, comandosrede, snmp] });
+// ================= FONTES (nomes no rodapé; endereços no README) =================
+const FONTES = {
+  transporte: ['RFC 9293, TCP', 'RFC 768, UDP', 'RFC 9114, HTTP/3', 'IANA, registro de portas'],
+  portasrede: ['IANA, registro de portas'],
+  web: ['RFC 9110, HTTP', 'MDN, métodos e códigos de status HTTP'],
+  proxy: ['RFC 9110, HTTP (proxy, túnel e código 407)', 'Squid, porta padrão', 'Suporte da Microsoft, proxy no Windows'],
+  dns: ['RFC 1035, DNS', 'RFC 7766, DNS sobre TCP', 'IANA, registro de portas'],
+  dnsconsulta: ['RFC 9499, termos do DNS', 'RFC 7766, DNS sobre TCP', 'Root Server Operators, servidores raiz'],
+  dhcp: ['RFC 2131, DHCP', 'RFC 3927, endereços link-local', 'IANA, registro de portas'],
+  email: ['RFC 5321, SMTP', 'RFC 1939, POP3', 'RFC 9051, IMAP', 'IANA, registro de portas'],
+  ipv4: ['RFC 791, IPv4', 'RFC 1112, classes D e E', 'RFC 4632, CIDR'],
+  especiais: ['RFC 1918, endereços privados', 'RFC 6890, blocos de uso especial', 'RFC 3927, endereços link-local', 'RFC 6598, faixa do CGNAT', 'RFC 1122, loopback e broadcast'],
+  mascara: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR'],
+  subredes: ['RFC 950, sub-redes e máscara', 'RFC 4632, CIDR'],
+  vlsm: ['RFC 1878, tabela de sub-redes', 'RFC 4632, CIDR'],
+  arpicmp: ['RFC 826, ARP', 'RFC 792, ICMP', 'RFC 791, IPv4 (TTL)', 'Microsoft, ping e tracert', 'Cisco, traceroute'],
+  mtu: ['RFC 791, IPv4 (fragmentação)', 'RFC 8900, problemas da fragmentação', 'RFC 1191, MTU do caminho', 'RFC 894, IP sobre Ethernet'],
+  nat: ['RFC 3022, NAT e NAPT', 'RFC 1918, endereços privados'],
+  comandosrede: ['Microsoft, ipconfig, nslookup, netstat e ping', 'RFC 9293, estados da conexão TCP'],
+  snmp: ['RFC 3410, visão geral do SNMP', 'RFC 7860, SHA-2 no SNMPv3', 'RFC 2863, itens das interfaces', 'IANA, registro de portas', 'CISA, proteção do SNMP']
+};
+const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };
+TI.modulo({ n: 5, nome: 'Protocolos, IPv4 e sub-redes', topicos: [transporte, portasrede, web, proxy, dns, dnsconsulta, dhcp, email, ipv4, especiais, mascara, subredes, vlsm, arpicmp, mtu, nat, comandosrede, snmp].map(comFontes) });
 }
