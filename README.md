@@ -38,13 +38,43 @@ As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão p
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
 
-### Módulo 2: Hardware (parte conferida em 27/12/2026)
+### Módulo 2: Hardware (conferido em 27 e 28/12/2026)
+- Intel, Hyper-Threading: https://www.intel.com/content/www/us/en/gaming/resources/hyper-threading.html
+- Arm, conjunto de instruções A64: https://support.arm.com/documentation/ddi0487/md/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-1-About-the-A64-instruction-set
+- Microsoft Learn, limites de memória do Windows: https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases
+- Lawrence Livermore National Laboratory, computação paralela (Flynn, Amdahl, unidade de controle e ULA): https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial
+- AMD, diferenças entre CPU e GPU: https://rocm.docs.amd.com/projects/HIP/en/docs-6.4.1/understand/programming_model.html
+- Kingston, DDR5 (encaixe e correção de erros no chip): https://www.kingston.com/unitedkingdom/en/blog/pc-performance/ddr5-overview
+- Intel, história da EPROM: https://www.intel.com/content/www/us/en/history/virtual-vault/articles/eprom.html
+- Computer History Museum, ROM, PROM, EPROM, EEPROM e flash: https://www.computerhistory.org/storageengine/reusable-semiconductor-rom-introduced/
+- SATA-IO, SATA 6Gb/s (600 MB/s): https://sata-io.org/sites/default/files/documents/SATA-Revision-3.0-FAQ-FINAL.pdf
+- SATA-IO, SSDs M.2: https://sata-io.org/sites/default/files/documents/M2_Webcast_Slides.pdf
+- Microsoft Learn, defrag (otimização por tipo de disco): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/defrag
+- Microsoft Learn, fsutil behavior (TRIM): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-behavior
+- Microsoft, desempenho de armazenamento (aviso sobre desfragmentar SSD): https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-performance-issues-storage-spaces-direct
 - SNIA, níveis de RAID: https://www.snia.org/sites/default/files/Europe/Webcasts/Everything-You-Wanted-To-Know-About-Storage-Basic-Europe-Final.pdf
+- Intel, volumes RAID (mínimo de discos em 0, 1, 5 e 10): https://www.intel.com/content/www/us/en/support/articles/000005867/technologies.html
+- Dell, níveis de RAID (mínimo de discos, incluindo o 6): https://www.dell.com/support/kbdoc/en-us/000128635/dell-servers-what-are-the-raid-levels-and-their-specifications
+- IBM, NAS: https://www.ibm.com/think/topics/network-attached-storage
+- IBM, SAN: https://www.ibm.com/think/topics/storage-area-network
+- Cisco, opções de armazenamento (DAS, NAS, SAN, LUN): https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-manager/CLI-User-Guides/Storage-Mgmt/6-0/b_cli_ucsm_storage_management_guide_6_0/m-overview.html
+- Cisco, zoneamento Fibre Channel: https://www.cisco.com/c/en/us/td/docs/hyperconverged_systems/HyperFlex_HX_DataPlatformSoftware/Network_External_Storage_Management_Guide/b-hx-systems-network-and-external-storage-mgmt-guide-hyperv/m-external-storage-mgmt-hyperv.pdf
+- Microsoft Learn, E/S programada: https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/pio-techniques
+- Microsoft Learn, DMA: https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/dma-programming-techniques
+- USB-IF, nomes e velocidades: https://www.usb.org/sites/default/files/usb_data_performance_language_usage_guidelines_jan_2024_0.pdf
+- USB-IF, Tipo C e USB 2.0 Tipo C: https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf
 - USB-IF, USB 80Gbps: https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL.pdf
+- Microsoft Learn, transferências USB (isócrona, em massa e de interrupção): https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/transfer-data-to-isochronous-endpoints e https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-bulk-and-interrupt-transfer
+- Intel, monitores (LCD e OLED): https://www.intel.com/content/www/us/en/gaming/resources/everything-you-need-to-know-about-gaming-monitors.html
+- LG, resoluções: https://www.lg.com/uk/lg-experience/lg-lab/4k-ultra-hd-tv-buying-guide/
 - Microsoft Learn, partições em UEFI e GPT: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions
 - Microsoft Learn, MBR e GPT: https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-disk-partition-scheme
+- Microsoft, requisitos do Windows 11: https://www.microsoft.com/en-us/windows/windows-11-specifications
+- Dell, bateria da CMOS: https://www.dell.com/support/kbdoc/en-us/000135183/how-to-replace-a-cmos-coin-cell-battery-on-your-dell-desktop-computer
 - CompTIA, método de diagnóstico: https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/
 - Suporte da Microsoft, códigos de parada: https://support.microsoft.com/help/14238
+- Microsoft Learn, chkdsk e sfc: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk e https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc
+- Dell, proteção contra eletricidade estática: https://www.dell.com/support/kbdoc/en-us/000137973/safety-precautions-when-working-with-electrical-equipment
 
 ### Módulo 3: Energia e Windows (pontos principais conferidos em 27/12/2026)
 - Inmetro, cartilha de plugues, tomadas e adaptadores: https://www.gov.br/inmetro/pt-br/assuntos/uninmetro/capacitacao-e-desenvolvimento/supermercados-na-medida-certa/cartilhas/pugues-tomadas-e-adaptadores
