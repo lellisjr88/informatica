@@ -140,7 +140,7 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Microsoft Learn, comandos do Windows (dir, cd, copy, xcopy, robocopy, rd, del, taskkill, shutdown, chkdsk, format, icacls, net user e outros): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
 - Microsoft Learn, PowerShell 5.1 (políticas de execução, operadores, apelidos): https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1
 
-### Módulo 4: Redes: fundamentos
+### Módulo 4: Redes: fundamentos (fontes ligadas às aulas em 28/12/2026)
 - Cisco Networking Academy, curso gratuito Networking Basics (Conceitos Básicos de Redes): https://www.netacad.com/courses/networking-basics
 - ITU-T X.200, modelo de referência OSI: https://www.itu.int/rec/T-REC-X.200-199407-I
 - RFC 1122, camadas da arquitetura da internet: https://www.rfc-editor.org/rfc/rfc1122
@@ -158,18 +158,23 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - ITU-T G Suppl. 42 (guia das fibras, incluindo a monomodo G.652): https://www.itu.int/rec/T-REC-G.Sup42-201810-I
 - Cisco, guia de cabos do switch IE3010: https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3010/hardware/installation/guide/IE3010_hig/higcable.pdf
 - Cisco, manual do URWB FM3500 Endo (cores T568A e T568B): https://www.cisco.com/c/dam/en/us/td/docs/wireless/ultra-reliable-wireless-backhaul/outdoor-devices/cisco-urwb-fm3500-endo-usermanual.pdf
-- ABNT NBR 14565, edição de 11/2025 (ficha com escopo e histórico; o texto da norma é pago e não foi lido): https://buscanormas.com.br/norma/nbr-14565-cabeamento-estruturado-pra-edificios-comerciais
-- TIA/EIA-568-B.1 (edição antiga, com texto integral): 90 m, 10 m de cordões, estrela e duas tomadas: https://www.csd.uoc.gr/~hy435/material/TIA-EIA-568-B.1.pdf
+- Nexans, guia de projeto LANmark-7A (07/2022), com os limites da ISO/IEC 11801-2:2017: 90 m, 10 m de cordões, 5 m por cordão e canal de 100 m: https://telecom-data.nexans.com/dam/jcr:b1b59a23-72b0-48b9-b677-bf1096842616/Design%20Guidelines%20LM7A%20GG45%20V1_2%20En.pdf
+- ISO/IEC 11801-2:2017, prévia pública (distribuidores, cabo horizontal contínuo e, no item 5.6.5, no mínimo duas tomadas por área de trabalho): https://standards.iteh.ai/catalog/standards/iso/f19672f3-863a-4153-b167-f4a0bbc7a584/iso-iec-11801-2-2017
+- Belden, guia de projeto de cabeamento de cobre (2014): estrela hierárquica, canal e enlace permanente, 250 MHz na Cat 6: https://catalog.belden.com/prodimgs/AllAssets-approved/std.lang.all/46/62/174662.pdf
+- The Fiber Optic Association (FOA), projeto de cabeamento predial: entrada, salas, backbone, horizontal e área de trabalho: https://www.foa.org/tech/ref/premises/design.html
+- CAIXA, caderno técnico do SINAPI (o que tratam as NBR 14565 e 16264): https://www.caixa.gov.br/Downloads/sinapi-cadernos-tecnicos/SINAPI-CT-REDES-DE-LOGICA-TELEFONIA-E-IMAGEM.pdf
+- Cisco, Ethernet (CSMA/CD, domínio de colisão, half e full-duplex, limites de 10BASE5, 10BASE2 e 10BASE-T): https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1904.html
+- Cisco, FDDI (anel duplo, fibra multimodo e monomodo, imunidade a interferência): https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1905.html
+- Cisco, comutação em LAN (hub, switch, tabela de MACs, inundação, VLAN e 100 m no cobre): https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/12006-chapter22.html
 - NIST, definições de intranet e extranet (RFC 4949): https://csrc.nist.gov/glossary/term/intranet e https://csrc.nist.gov/glossary/term/extranet
 - ITU-T G.114, atraso em um sentido: https://www.itu.int/rec/T-REC-G.114-200305-I
 - RFC 3393, variação do atraso (jitter): https://www.rfc-editor.org/rfc/rfc3393
 - Microsoft, termos de desempenho de rede (RTT, goodput): https://learn.microsoft.com/windows/win32/winsock/network-terminology-2
 - Cisco, guia de cabos Catalyst: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html
 
-### Módulo 5: Protocolos, IPv4 e sub-redes
+### Módulo 5: Protocolos, IPv4 e sub-redes (fontes ligadas às aulas em 28/12/2026)
 - Squid, porta 3128 (conferida em 27/12/2026): https://www.squid-cache.org/Doc/config/http_port
 - Suporte da Microsoft, proxy no Windows (conferida em 27/12/2026): https://support.microsoft.com/en-us/windows/03096c53-0554-4ffe-b6ab-8b1deee8dae1
-Conferidas em 24/12/2026. Os textos e as questões foram escritos para o app.
 - RFC 791, IPv4: https://www.rfc-editor.org/rfc/rfc791.html
 - RFC 1918, endereços privados: https://www.rfc-editor.org/rfc/rfc1918.html
 - RFC 950, sub-redes e máscara: https://www.rfc-editor.org/rfc/rfc950.html
@@ -184,6 +189,9 @@ Conferidas em 24/12/2026. Os textos e as questões foram escritos para o app.
 - RFC 9114, HTTP/3: https://www.rfc-editor.org/rfc/rfc9114.html
 - RFC 6598, faixa do CGNAT: https://www.rfc-editor.org/rfc/rfc6598.txt
 - Microsoft, tracert: https://learn.microsoft.com/windows-server/administration/windows-commands/tracert
+- Microsoft, ping: https://learn.microsoft.com/windows-server/administration/windows-commands/ping
+- Cisco, traceroute: https://www.cisco.com/c/en/us/support/docs/ip/ip-routed-protocols/22826-traceroute.html
+- CISA, proteção do SNMP (SNMPv3 e comunidades de fábrica): https://us-cert.cisa.gov/ncas/alerts/TA17-156A e https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a
 - RFC 1035, DNS: https://www.rfc-editor.org/rfc/rfc1035.html
 - RFC 9110, HTTP: https://www.rfc-editor.org/rfc/rfc9110.html
 - MDN em português, métodos e status HTTP: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Methods e https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status
