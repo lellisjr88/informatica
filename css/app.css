@@ -170,3 +170,6 @@ details[open]{padding-bottom:14px}
 .semgap .chips>*{margin:0 8px 8px 0}.semgap .acts>*{margin:0 10px 10px 0}
 .semgap .fluxo>*{margin:0 8px 8px 0}.semgap .placar>*{margin:0 20px 8px 0}.semgap .alts>*{margin-bottom:8px}
 .semgap .form>*{margin:0 12px 12px 0}.semgap .discos>*,.semgap .term form>*{margin:0 8px 8px 0}
+
+/* rodapé com as fontes da aula */
+.fontes{border-top:1px solid var(--line);margin:20px 0 0;padding-top:12px;color:var(--soft);font-size:14px}

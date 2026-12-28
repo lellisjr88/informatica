@@ -33,7 +33,7 @@ O progresso fica salvo no próprio navegador (chaves `ti-...` do localStorage), 
 Questões novas entram sempre no fim do `banco`: a posição é o código que guarda os erros.
 
 ## Regra de conteúdo
-Só entra em uma aula o que tem **fonte oficial**: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Sem fonte oficial, não entra. A fonte e a data da conferência ficam anotadas neste arquivo. As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
+As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Os endereços ficam neste arquivo. Conhecimento básico pode ficar sem fonte. Dado que precisa de comprovação e não tem fonte sai da aula, e o que estiver errado é corrigido. No código, é o campo `fontes` do assunto (exemplo: `js/modulo3.js`). As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
 
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
@@ -46,11 +46,34 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - CompTIA, método de diagnóstico: https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/
 - Suporte da Microsoft, códigos de parada: https://support.microsoft.com/help/14238
 
-### Módulo 3: Energia e Windows (parte conferida em 26 e 27/12/2026)
+### Módulo 3: Energia e Windows (pontos principais conferidos em 27/12/2026)
+- Inmetro, cartilha de plugues, tomadas e adaptadores: https://www.gov.br/inmetro/pt-br/assuntos/uninmetro/capacitacao-e-desenvolvimento/supermercados-na-medida-certa/cartilhas/pugues-tomadas-e-adaptadores
+- Siemens, catálogo de dispositivos DR: https://assets.new.siemens.com/siemens/assets/api/uuid:48701b57-34c5-4389-96f4-f86ba6a95dec/catalogo-dr.pdf
+- Schneider Electric Brasil, DR e DPS: https://blog.se.com/br/eletrica/2022/06/03/5-dispositivos-essenciais-para-seguranca-eletrica/
+- Schneider Electric, White Paper 18 (problemas de energia, com termos do IEEE 1159): https://download.se.com/doc/SPD_VAVR-5WKLPK_EN/VAVR-5WKLPK_R1_EN.pdf
+- Schneider Electric, White Paper 1 (tipos de nobreak e IEC 62040-3): https://download.se.com/doc/SPD_SADE-5TNM3Y_EN/WP1_V10_EN.pdf
+- Intel, guia de projeto de fontes ATX 3 (documento 336521): https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf
 - CLEAResult, selo 80 PLUS: https://clearesult.com/80plus/program-details
-- Microsoft Learn, comparação de sistemas de arquivos: https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison
-- Microsoft Learn, drivers de impressora: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/end-of-servicing-plan-for-third-party-printer-drivers-on-windows
+- Microsoft, requisitos do Windows 11: https://www.microsoft.com/en-us/windows/windows-11-specifications
 - Microsoft, atualizações estendidas do Windows 10 (até 12/10/2027), conferida em 26/12/2026: https://www.microsoft.com/en-us/windows/extended-security-updates
+- Suporte da Microsoft, atalhos de teclado: https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+- Suporte da Microsoft, opções de recuperação: https://support.microsoft.com/en-us/help/17101
+- Microsoft Learn, estados de energia (suspender e hibernar): https://learn.microsoft.com/en-us/windows/win32/power/system-power-states
+- Microsoft Learn, nomes de arquivos e caminhos: https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
+- Microsoft Learn, comparação de sistemas de arquivos: https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison
+- Microsoft Learn, NTFS e ReFS: https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview e https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview
+- Microsoft Learn, EFS: https://learn.microsoft.com/en-us/windows/win32/fileio/file-encryption
+- Microsoft Learn, ordem das permissões (ACE): https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl
+- Microsoft, permissões ao copiar e mover: https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files
+- Microsoft Learn, UAC: https://learn.microsoft.com/en-us/windows-server/security/user-account-control/how-user-account-control-works
+- Microsoft Learn, contas e grupos padrão: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-default-user-accounts e https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups
+- Microsoft Learn, BitLocker: https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/
+- Microsoft, Registro do Windows: https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users
+- Microsoft Learn, drivers de impressora: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/end-of-servicing-plan-for-third-party-printer-drivers-on-windows
+- Microsoft, spooler: https://learn.microsoft.com/en-us/troubleshoot/windows-server/printing/print-spooler-service-not-running
+- Microsoft, DISM e SFC: https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors
+- Microsoft Learn, comandos do Windows (dir, cd, copy, xcopy, robocopy, rd, del, taskkill, shutdown, chkdsk, format, icacls, net user e outros): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+- Microsoft Learn, PowerShell 5.1 (políticas de execução, operadores, apelidos): https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1
 
 ### Módulo 4: Redes: fundamentos
 - Cisco Networking Academy, curso gratuito Networking Basics (Conceitos Básicos de Redes): https://www.netacad.com/courses/networking-basics

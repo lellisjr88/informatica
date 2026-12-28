@@ -2,12 +2,23 @@
    Cada questão do banco: [nível 1-3, pergunta, resposta certa, [[errada, por que está errada]...], [passos], para memorizar]
    Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros.
 
-   Fontes conferidas em 27/12/2026 (assunto: fonte)
-   - fonte (níveis do selo 80 Plus): CLEAResult, 80 PLUS Program details
-   - ntfs (tamanho de arquivo, permissões, journaling, compactação, cotas): Microsoft Learn, File System Functionality Comparison
-   - impressoras (drivers de fabricante e IPP): Microsoft Learn, End of servicing plan for third-party printer drivers
-   - instalacao (ESU do Windows 10): Microsoft, conferida em 26/12/2026
-   Os demais pontos ainda não foram conferidos em fonte oficial. */
+   Fontes conferidas em 27/12/2026 (assunto: o que foi conferido, fonte)
+   - eletrica: plugues e tomadas de 10 A e 20 A (Inmetro); DR, disjuntor e fusível (Siemens, catálogo DR); DPS (Schneider Electric Brasil)
+   - perturbacoes: definições, durações, causas, varistor e harmônicas (Schneider Electric, White Paper 18, com termos do IEEE 1159)
+   - fonte: selo 80 Plus (CLEAResult); cores dos fios, conectores da placa-mãe, CPU e vídeo, 75 W do slot, +5 V em espera (Intel 336521)
+   - nobreak: três tipos, transferência, AVR, eficiência, custo, bypass, VFD, VI e VFI (Schneider Electric, White Paper 1, versão 10)
+   - instalacao: requisitos do Windows 11, Hyper-V no Pro, volta em 10 dias (Microsoft); ESU, conferida em 26/12/2026 (Microsoft)
+   - atalhos: todos os da tabela, encaixar, áreas virtuais, projetar (Suporte da Microsoft); suspender e hibernar (Microsoft Learn)
+   - arquivos: caracteres proibidos, nomes reservados, maiúsculas, UNC (Microsoft Learn, Naming Files); curinga ? (comando dir)
+   - ntfs: comparação dos sistemas, ACL, registro de mudanças, cotas, compactação, 4 KB, ReFS, EFS x compactação, formatação rápida (Microsoft Learn)
+   - usuarios: UAC, conta Convidado, Operadores de Cópia, net user (Microsoft Learn)
+   - permissoes: soma, ordem Negar/Permitir, explícito x herdado, copiar e mover, siglas do icacls (Microsoft Learn)
+   - protecao: BitLocker, edições, criptografia do dispositivo, EFS, Credential Guard (Microsoft Learn)
+   - impressoras: drivers de fabricante e IPP; reiniciar o spooler (Microsoft Learn)
+   - ferramentas: chaves do Registro, exportar antes de mexer, processo, serviços (Microsoft Learn)
+   - cmd e powershell: comandos, opções, operadores e políticas de execução (Microsoft Learn)
+   - recuperacao: opções do Windows e efeito nos arquivos (Suporte da Microsoft); DISM, SFC, chkdsk, Modo de Segurança, 48 dígitos (Microsoft Learn)
+   Os endereços estão no README. */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab } = TI;
@@ -24,7 +35,7 @@ const eletrica = {
     <p>A tomada entrega corrente <b>alternada (CA)</b>. Os circuitos do computador e as baterias usam corrente <b>contínua (CC)</b>. Quem faz a conversão no PC é a fonte.</p>
     <h3>Quem protege o quê</h3>
     <ul><li><b>Disjuntor:</b> desarma quando a corrente passa do limite. Protege a fiação e pode ser rearmado.</li><li><b>Fusível:</b> faz o mesmo papel, mas queima e precisa ser trocado.</li><li><b>DR:</b> desliga quando a corrente "foge" do circuito. Protege pessoas contra choque.</li><li><b>DPS:</b> desvia surtos, como os causados por raios.</li><li><b>Aterramento:</b> dá um caminho seguro para a corrente de fuga. É o pino do meio da tomada.</li></ul>
-    <p>No padrão brasileiro, a tomada de <b>10 A</b> tem furos mais finos que a de <b>20 A</b>. Por isso o plugue de 20 A não entra na tomada de 10 A.</p>`,
+    <p>No padrão brasileiro, a tomada de <b>10 A</b> tem furos mais finos que a de <b>20 A</b>. Por isso o plugue de 20 A não entra na tomada de 10 A. A de 20 A aceita os dois plugues.</p>`,
   banco: [
     [1, 'Qual é a unidade de medida da tensão elétrica?', 'Volt', [['Ampère', 'Mede a corrente.'], ['Watt', 'Mede a potência.'], ['Hertz', 'Mede a frequência.']], ['Tensão é a "pressão" que empurra a corrente.', 'Ela é medida em volts: 127 V ou 220 V na tomada.']],
     [1, 'Que tipo de corrente sai da tomada de casa?', 'Alternada (CA)', [['Contínua (CC)', 'É a das baterias e dos circuitos internos do PC.'], ['Estática', 'É a carga parada, que causa pequenos choques.'], ['Digital', 'Não é um tipo de corrente elétrica.']], ['A rede elétrica muda de sentido 60 vezes por segundo no Brasil: 60 Hz.', 'Por isso se chama alternada.'], 'Tomada: alternada. Bateria: contínua.'],
@@ -52,18 +63,19 @@ const eletrica = {
 };
 
 // ================= PROBLEMAS DA REDE ELÉTRICA =================
-const PERT = [['Blackout', 'a energia acaba por completo'], ['Sag (afundamento)', 'a tensão cai por um instante'], ['Brownout (subtensão)', 'a tensão fica baixa por muito tempo'], ['Swell (elevação)', 'a tensão sobe por um curto período'], ['Surto (spike)', 'a tensão dispara por microssegundos'], ['Ruído (EMI/RFI)', 'interferências pequenas se misturam à onda']];
+const PERT = [['Blackout', 'a energia acaba por completo'], ['Sag (afundamento)', 'a tensão cai por pouco tempo, no máximo 1 minuto'], ['Subtensão (brownout)', 'a tensão fica baixa por muito tempo'], ['Swell (elevação)', 'a tensão sobe por pouco tempo, no máximo 1 minuto'], ['Surto (spike)', 'a tensão dispara em um pico curtíssimo'], ['Ruído (EMI/RFI)', 'interferências pequenas se misturam à onda']];
 const perturbacoes = {
   id: 'perturbacoes', nome: 'Problemas da rede elétrica',
   texto: `<p>No Brasil, a tomada deveria entregar 127 V ou 220 V, a 60 Hz, sempre iguais. Na prática, a energia varia. Para dar nome ao problema, faça duas perguntas: a tensão <b>subiu ou caiu</b>? Foi <b>rápido ou demorado</b>?</p>
-    ${tab(['Problema', 'O que ocorre', 'Efeito no computador'], [['Blackout', 'A energia acaba', 'Desliga na hora; perde o que não foi salvo'], ['Sag (afundamento)', 'Tensão cai por instantes', 'Reinicia ou trava'], ['Brownout (subtensão)', 'Tensão baixa por muito tempo', 'Instabilidade e esforço da fonte'], ['Swell (elevação)', 'Tensão sobe por pouco tempo', 'Aquece e desgasta'], ['Surto (spike)', 'Tensão dispara por microssegundos', 'Queima fonte, placa-mãe e modem'], ['Ruído (EMI/RFI)', 'Interferência sobre a onda', 'Falhas aleatórias'], ['Harmônicas', 'A onda perde o formato', 'Aquece cabos e transformadores']])}
+    ${tab(['Problema', 'O que ocorre', 'Efeito no computador'], [['Blackout', 'A energia acaba', 'Desliga na hora; perde o que não foi salvo'], ['Sag (afundamento)', 'Tensão cai por até 1 minuto', 'Reinicia ou trava'], ['Subtensão (brownout)', 'Tensão baixa por muito tempo', 'Instabilidade e esforço da fonte'], ['Swell (elevação)', 'Tensão sobe por até 1 minuto', 'Aquece e desgasta'], ['Surto (spike)', 'Tensão dispara em um pico curtíssimo', 'Queima fonte, placa-mãe e modem'], ['Ruído (EMI/RFI)', 'Interferência sobre a onda', 'Falhas aleatórias'], ['Harmônicas', 'A onda perde o formato', 'Aquece transformadores e o fio neutro']])}
     <p class="regra"><b>Raio</b> causa surto. <b>Motor grande ligando</b> causa afundamento. <b>Rede sobrecarregada</b> causa subtensão.</p>
+    <p><b>Brownout</b> é o nome antigo da subtensão. O termo técnico atual é <b>subtensão</b>, mas os dois ainda aparecem.</p>
     <h3>Proteção em camadas</h3>
     <ul class="fluxo"><li>DPS<small>no quadro, segura o surto maior</small></li><li>Filtro ou nobreak<small>perto do aparelho</small></li><li>Backup<small>protege os dados</small></li></ul>
     <p>Nem toda régua de tomadas é filtro de linha: muitas são só extensões. O filtro de verdade tem <b>varistor</b>, que absorve surtos e se desgasta com o tempo.</p>`,
   banco: [
     [1, 'Como se chama a falta total de energia?', 'Blackout', [['Brownout', 'É tensão baixa por muito tempo; a energia não acaba.'], ['Swell', 'É uma elevação da tensão.'], ['Ruído', 'É interferência sobre a onda.']], ['Black lembra tudo apagado: a energia sumiu.', 'Brown é a meia-luz: a tensão está baixa, mas existe.'], 'Black: apagou. Brown: enfraqueceu.'],
-    [1, 'Qual fenômeno é o mais comum na queima de equipamentos durante tempestades com raios?', 'Surto de tensão', [['Subtensão', 'É tensão baixa, e raio causa o contrário.'], ['Variação de frequência', 'É mais ligada a geradores.'], ['Afundamento', 'É uma queda rápida, não uma elevação.']], ['O raio injeta muita energia em pouquíssimo tempo.', 'A tensão dispara por microssegundos e queima os componentes.']],
+    [1, 'Qual fenômeno é o mais comum na queima de equipamentos durante tempestades com raios?', 'Surto de tensão', [['Subtensão', 'É tensão baixa, e raio causa o contrário.'], ['Variação de frequência', 'É mais ligada a geradores.'], ['Afundamento', 'É uma queda rápida, não uma elevação.']], ['O raio injeta muita energia em pouquíssimo tempo.', 'A tensão dispara em um pico curtíssimo e queima os componentes.']],
     ce(2, 'Brownout é uma elevação muito rápida de tensão causada por raios.', false, ['Brownout é tensão baixa por um período longo.', 'A elevação rápida causada por raios é o surto.']),
     [2, 'A luz pisca e o PC reinicia sempre que o elevador do prédio parte. Qual é o problema mais provável?', 'Afundamento de tensão (sag)', [['Surto causado por raio', 'Não há tempestade, e o sintoma acompanha o motor.'], ['Distorção harmônica', 'Ela é contínua, não ligada à partida do motor.'], ['Blackout prolongado', 'A energia não acabou; só oscilou.']], ['Um motor grande puxa muita corrente ao partir.', 'A tensão da rede cai por instantes, e a fonte do PC não sustenta.']],
     [2, 'Qual componente do filtro de linha absorve os surtos?', 'Varistor', [['Inversor', 'Faz parte do nobreak e converte CC em CA.'], ['Bateria', 'O filtro de linha não tem bateria.'], ['Transformador', 'É usado em estabilizadores para ajustar a tensão.']], ['O varistor muda de comportamento quando a tensão passa do limite e desvia o excesso.', 'Cada surto o desgasta. Depois de um surto forte, troque o filtro.']],
@@ -78,7 +90,7 @@ const perturbacoes = {
   ],
   extra(el) {
     // desenha 6 ciclos da onda; cada problema altera a amplitude (ou soma algo) em função de t (0 a 1)
-    const P = [['Normal', () => 1, 'A onda ideal: sempre com a mesma altura e o mesmo ritmo.'], ['Blackout', t => t < .4 ? 1 : 0, 'A onda some: não há energia.'], ['Sag', t => t > .35 && t < .6 ? .45 : 1, 'A altura cai por instantes e volta ao normal.'], ['Brownout', () => .6, 'A altura fica baixa o tempo todo.'], ['Swell', t => t > .35 && t < .6 ? 1.45 : 1, 'A altura sobe por um curto período.'], ['Surto', () => 1, 'Um pico altíssimo e finíssimo aparece sobre a onda.'], ['Ruído', () => 1, 'Pequenas oscilações rápidas se misturam à onda.']];
+    const P = [['Normal', () => 1, 'A onda ideal: sempre com a mesma altura e o mesmo ritmo.'], ['Blackout', t => t < .4 ? 1 : 0, 'A onda some: não há energia.'], ['Sag', t => t > .35 && t < .6 ? .45 : 1, 'A altura cai por instantes e volta ao normal.'], ['Subtensão', () => .6, 'A altura fica baixa o tempo todo.'], ['Swell', t => t > .35 && t < .6 ? 1.45 : 1, 'A altura sobe por um curto período.'], ['Surto', () => 1, 'Um pico altíssimo e finíssimo aparece sobre a onda.'], ['Ruído', () => 1, 'Pequenas oscilações rápidas se misturam à onda.']];
     let k = 0;
     const des = f => { const pts = []; for (let i = 0; i <= 600; i++) { const t = i / 600; let y = Math.sin(t * 12 * Math.PI) * P[k][1](t); if (k === 5 && Math.abs(t - .54) < .006) y = 2.1; if (k === 6) y += Math.sin(t * 470) * .13 + Math.sin(t * 910) * .08; pts.push(`${i},${(75 - y * 32).toFixed(1)}`); }
       el.innerHTML = `<h2>Veja o problema na onda</h2><p class="dica">Toque em cada nome e compare com a onda normal.</p><div class="chips">${P.map((x, i) => `<button type="button" aria-pressed="${i === k}">${x[0]}</button>`).join('')}</div><svg class="onda" viewBox="0 0 600 150" role="img" aria-label="Onda da rede: ${P[k][0]}"><path d="M0 43H600M0 107H600" class="lim"/><path d="M0 75H600" class="eixo"/><polyline points="${pts.join(' ')}"/></svg><div class="saida" aria-live="polite"><b>${P[k][0]}</b><p>${P[k][2]} As linhas tracejadas marcam a altura normal.</p></div>`;
@@ -122,15 +134,15 @@ const protecao = {
     ${tab(['Recurso', 'Protege contra'], [['Microsoft Defender Antivírus', 'Vírus e outros programas maliciosos'], ['Firewall', 'Conexões de rede não autorizadas'], ['SmartScreen', 'Sites falsos e downloads suspeitos'], ['BitLocker', 'Leitura dos dados se o PC ou o disco for roubado'], ['UAC', 'Mudanças no sistema sem confirmação'], ['Credential Guard', 'Roubo de credenciais, que ficam isoladas por virtualização']])}
     <p class="regra">Se você instala outro antivírus, o Defender normalmente <b>se desativa</b> para os dois não brigarem. Nunca use dois antivírus ativos.</p>
     <h3>BitLocker ou EFS?</h3>
-    ${tab(['', 'BitLocker', 'EFS'], [['Protege', 'A unidade inteira', 'Arquivos e pastas escolhidos'], ['Ligado a', 'TPM, senha ou chave', 'Conta do usuário'], ['Ideal contra', 'Roubo do notebook', 'Outro usuário do mesmo PC']])}
-    <p>Os dois são das edições Pro e superiores. A Home pode ter a <b>Criptografia do dispositivo</b>, mais simples.</p>
+    ${tab(['', 'BitLocker', 'EFS'], [['Protege', 'A unidade inteira', 'Arquivos e pastas escolhidos'], ['Ligado a', 'TPM, senha ou chave', 'Conta do usuário'], ['Ideal contra', 'Roubo do notebook', 'Leitura dos arquivos escolhidos']])}
+    <p>Os dois são das edições Pro e superiores. A <b>Criptografia do dispositivo</b>, mais simples e automática, existe em todas as edições, inclusive a Home, se o aparelho for compatível.</p>
     <h3>Windows Update</h3>
     <ul><li><b>Atualizações de qualidade:</b> mensais, com correções de segurança.</li><li><b>Atualizações de recursos:</b> trazem a nova versão do Windows, em geral uma vez por ano.</li></ul>
     <p>Dá para <b>pausar</b> por um tempo e definir o <b>horário ativo</b>, em que o PC não reinicia sozinho.</p>`,
   banco: [
     [1, 'Qual recurso do Windows controla as conexões que entram e saem pela rede?', 'Firewall', [['Defender Antivírus', 'Procura programas maliciosos.'], ['BitLocker', 'Criptografa a unidade.'], ['UAC', 'Pede confirmação para mudar o sistema.']], ['Pense em um porteiro: ele olha quem quer entrar e sair.', 'O firewall aplica regras por programa, porta e tipo de rede.']],
     [1, 'O que o BitLocker faz?', 'Criptografa a unidade inteira', [['Remove vírus dos arquivos', 'Isso é papel do antivírus.'], ['Bloqueia sites perigosos', 'Isso é papel do SmartScreen.'], ['Faz cópias de segurança', 'Criptografia não é backup.']], ['Criptografar é embaralhar os dados com uma chave.', 'Quem retira o disco e liga em outro PC não consegue ler nada.']],
-    [2, 'Um notebook com dados da empresa foi furtado, desligado. Qual recurso impede a leitura do disco?', 'BitLocker', [['Firewall', 'Protege a rede, não o disco retirado.'], ['UAC', 'Só atua com o Windows em execução.'], ['Senha de login do Windows, sozinha', 'O ladrão pode ligar o disco em outro computador.']], ['O risco é ler o disco fora do Windows original.', 'Só a criptografia da unidade resolve, porque os dados estão embaralhados no próprio disco.']],
+    [2, 'Um notebook com dados da empresa foi furtado, desligado. Qual recurso impede a leitura do disco?', 'BitLocker', [['Firewall', 'Protege a rede, não o disco retirado.'], ['UAC', 'Só atua com o Windows em execução.'], ['Senha de login do Windows, sozinha', 'O ladrão pode ligar o disco em outro computador.']], ['O risco é ler o disco fora do Windows original.', 'Só a criptografia da unidade protege tudo, porque os dados estão embaralhados no próprio disco.']],
     [2, 'Qual é a diferença entre EFS e BitLocker?', 'O EFS protege arquivos; o BitLocker protege a unidade', [['O EFS protege a unidade; o BitLocker protege arquivos', 'Está invertido.'], ['O EFS é um antivírus; o BitLocker é um firewall', 'Os dois são recursos de criptografia.'], ['O EFS usa a nuvem; o BitLocker usa o pendrive', 'Nenhum depende da nuvem para criptografar.']], ['EFS vem de Encrypting File System e atua em arquivos e pastas, ligado à conta do usuário.', 'BitLocker atua no volume inteiro.'], 'EFS: arquivo. BitLocker: bloco inteiro.'],
     ce(2, 'Manter dois antivírus ativos ao mesmo tempo dobra a proteção.', false, ['Os dois vigiam os mesmos arquivos e podem atrapalhar um ao outro.', 'O resultado costuma ser lentidão e falsos alarmes. Por isso o Defender normalmente se desativa quando outro assume.']),
     [2, 'Você baixa um programa pouco conhecido e o Windows mostra "O Windows protegeu o computador". Qual recurso agiu?', 'SmartScreen', [['Restauração do Sistema', 'Volta o sistema a um ponto anterior.'], ['Windows Update', 'Baixa atualizações.'], ['Credential Guard', 'Protege credenciais na memória.']], ['O SmartScreen avalia a reputação de sites e arquivos.', 'Programa sem reputação gera o aviso. Só continue se confiar na origem.']],
@@ -177,8 +189,8 @@ const fonte = {
 
 // ================= NOBREAK =================
 const TIPOS = {
-  off: ['Offline (standby)', 'a rede, passando direto', 'Alguns milissegundos', 'Não corrige: a variação chega ao PC, ou o nobreak passa para a bateria.'],
-  int: ['Line-interactive', 'a rede, ajustada pelo regulador (AVR)', 'Poucos milissegundos', 'O AVR corrige sem gastar a bateria.'],
+  off: ['Offline (standby)', 'a rede, passando direto', 'Até cerca de 10 milissegundos', 'Não corrige: a variação chega ao PC, ou o nobreak passa para a bateria.'],
+  int: ['Line-interactive', 'a rede, ajustada pelo regulador (AVR)', 'Até cerca de 10 milissegundos', 'O AVR corrige sem gastar a bateria.'],
   on: ['Online (dupla conversão)', 'o inversor, o tempo todo', 'Zero', 'A saída é refeita pelo inversor e fica estável.']
 };
 const nobreak = {
@@ -188,22 +200,22 @@ const nobreak = {
     <h3>Por dentro</h3>
     <ul class="fluxo"><li>Retificador<small>CA → CC, carrega</small></li><li>Bateria<small>guarda em CC</small></li><li>Inversor<small>CC → CA, entrega</small></li></ul>
     <h3>Os três tipos</h3>
-    ${tab(['', 'Offline', 'Line-interactive', 'Online'], [['No dia a dia, usa', 'Rede', 'Rede com AVR', 'Inversor'], ['Transferência', 'Maior', 'Menor', 'Zero'], ['Corrige tensão sem bateria', 'Não', 'Sim', 'Sim'], ['Custo', 'Baixo', 'Médio', 'Alto'], ['Uso típico', 'PC doméstico', 'Escritório', 'Servidores']])}
+    ${tab(['', 'Offline', 'Line-interactive', 'Online'], [['No dia a dia, usa', 'Rede', 'Rede com AVR', 'Inversor'], ['Transferência', 'Até cerca de 10 ms', 'Até cerca de 10 ms', 'Zero'], ['Corrige tensão sem bateria', 'Não', 'Sim', 'Sim'], ['Custo', 'Baixo', 'Médio', 'Alto'], ['Uso típico', 'PC individual', 'Poucos servidores e rede', 'Centros de dados']])}
     <p><b>Forma de onda</b> é outro assunto: a <b>senoidal</b> imita a rede e é a indicada para fontes com PFC ativo e servidores. A semissenoidal atende a maioria dos aparelhos simples.</p>
     <h3>VA e W</h3>
     <p class="regra"><b>W = VA × fator de potência.</b> Um nobreak de 1.200 VA com fator 0,6 entrega 720 W.</p>
     <p>Autonomia é o tempo que a bateria segura. Quanto mais carga, menor a autonomia. Não ligue <b>impressora a laser</b>: ela puxa picos altos ao aquecer.</p>
     <h3>Para ir além</h3>
-    <ul><li><b>Bypass:</b> caminho que liga a carga direto na rede, usado em manutenção ou falha do inversor.</li><li><b>Norma IEC 62040-3:</b> <b>VFD</b> é o offline (saída depende da tensão e da frequência da rede), <b>VI</b> é o interativo (corrige a tensão) e <b>VFI</b> é o online (independe das duas).</li><li>Não ligue o nobreak na saída de um <b>estabilizador</b>: em geral, os fabricantes desaconselham. Use uma tomada aterrada.</li></ul>`,
+    <ul><li><b>Bypass:</b> caminho que liga a carga direto na rede, usado em manutenção ou falha do inversor.</li><li><b>Norma IEC 62040-3:</b> <b>VFD</b> é o offline (saída depende da tensão e da frequência da rede), <b>VI</b> é o interativo (corrige a tensão) e <b>VFI</b> é o online (independe das duas).</li><li>Ligue o nobreak direto em uma <b>tomada aterrada</b>.</li></ul>`,
   banco: [
     [1, 'Qual equipamento mantém o computador ligado quando falta luz?', 'Nobreak', [['Estabilizador', 'Corrige a tensão, mas não tem bateria.'], ['Filtro de linha', 'Só ajuda contra surtos e ruídos.'], ['Disjuntor', 'Desliga o circuito quando há corrente demais.']], ['Sem energia na rede, alguém precisa ter energia guardada.', 'Só o nobreak tem bateria.']],
     [1, 'Qual parte do nobreak transforma a corrente contínua da bateria em alternada?', 'Inversor', [['Retificador', 'Faz o contrário: de CA para CC.'], ['Varistor', 'Absorve surtos.'], ['Bypass', 'Liga a carga direto na rede.']], ['A bateria só guarda corrente contínua.', 'Os aparelhos esperam a alternada, como na tomada.', 'O inversor faz essa conversão.'], 'Retificador na entrada (CA → CC). Inversor na saída (CC → CA).'],
-    [2, 'Qual tipo de nobreak tem tempo de transferência zero?', 'Online de dupla conversão', [['Offline', 'Precisa chavear para a bateria: leva alguns milissegundos.'], ['Line-interactive', 'Também chaveia, embora mais rápido.'], ['Todos os tipos', 'Só um deles alimenta pelo inversor o tempo todo.']], ['No online, a carga já recebe energia do inversor o tempo todo.', 'Quando a rede cai, não há o que trocar: a bateria apenas continua alimentando o inversor.']],
+    [2, 'Qual tipo de nobreak tem tempo de transferência zero?', 'Online de dupla conversão', [['Offline', 'Precisa chavear para a bateria: leva até cerca de 10 milissegundos.'], ['Line-interactive', 'Também precisa chavear: leva até cerca de 10 milissegundos.'], ['Todos os tipos', 'Só um deles alimenta pelo inversor o tempo todo.']], ['No online, a carga já recebe energia do inversor o tempo todo.', 'Quando a rede cai, não há o que trocar: a bateria apenas continua alimentando o inversor.']],
     ce(2, 'O nobreak line-interactive precisa usar a bateria toda vez que a tensão da rede cai um pouco.', false, ['Ele tem um regulador (AVR) que corrige variações sem usar a bateria.', 'A bateria só entra quando a queda é grande ou a energia acaba.']),
     [2, 'Qual aparelho não deve ser ligado em um nobreak comum de escritório?', 'Impressora a laser', [['Roteador', 'Consome pouco e é ótimo candidato ao nobreak.'], ['Monitor', 'Consumo baixo e estável.'], ['Switch', 'Consumo baixo; mantém a rede no ar.']], ['A impressora a laser aquece uma peça chamada fusor.', 'Esse aquecimento puxa picos altos de corrente e pode sobrecarregar o nobreak.']],
     ce(3, 'O nobreak online é o mais eficiente dos três, porque a energia passa por duas conversões.', false, ['Cada conversão perde um pouco de energia em forma de calor.', 'Com duas conversões o tempo todo, o online tende a ser o menos eficiente.', 'A vantagem dele é a proteção, não a economia.']),
     [3, 'Uma sala com servidores não pode ter interrupção, e a rede elétrica é instável. Qual é a melhor escolha?', 'Nobreak online senoidal', [['Nobreak offline semissenoidal', 'Tem tempo de transferência e não corrige a tensão.'], ['Estabilizador de alta potência', 'Não segura a falta de energia.'], ['Nobreak line-interactive semissenoidal', 'Tem transferência, e a onda não é a ideal para servidores.']], ['"Sem interrupção" pede transferência zero: online.', '"Rede instável" pede isolamento da rede: online de novo.', 'Servidores costumam ter PFC ativo, que combina com onda senoidal.']],
-    [3, 'O nobreak apita e desliga segundos depois de a luz cair, com a carga de sempre. Qual é a causa mais provável?', 'Bateria no fim da vida', [['Excesso de memória RAM no computador', 'A RAM quase não muda o consumo.'], ['Tomada de 20 A em vez de 10 A', 'O padrão da tomada não reduz a autonomia.'], ['Falta de driver do monitor', 'Driver não interfere na bateria.']], ['A carga é a mesma, mas a autonomia despencou.', 'As baterias seladas de chumbo-ácido duram, em geral, de 3 a 5 anos; o calor encurta esse prazo.', 'Troque a bateria e descarte a antiga em ponto de coleta.']],
+    [3, 'O nobreak apita e desliga segundos depois de a luz cair, com a carga de sempre. Qual é a causa mais provável?', 'Bateria no fim da vida', [['Excesso de memória RAM no computador', 'A RAM quase não muda o consumo.'], ['Tomada de 20 A em vez de 10 A', 'O padrão da tomada não reduz a autonomia.'], ['Falta de driver do monitor', 'Driver não interfere na bateria.']], ['A carga é a mesma, mas a autonomia despencou.', 'Toda bateria perde capacidade com o tempo e o uso.', 'Troque a bateria e descarte a antiga em ponto de coleta.']],
     [3, 'Na classificação IEC 62040-3, o que significa um nobreak VFI?', 'A saída não depende da tensão nem da frequência da rede', [['A saída acompanha a tensão e a frequência da rede', 'Essa é a classe VFD, típica do offline.'], ['Só a tensão é corrigida; a frequência é a da rede', 'Essa é a classe VI, típica do interativo.'], ['O nobreak não usa bateria em nenhuma situação', 'A sigla não trata disso, e todo nobreak tem bateria.']], ['V é voltage (tensão), F é frequency (frequência) e I é independent.', 'Só o online refaz a energia por completo: ele é VFI.'], 'VFD: depende. VI: corrige a tensão. VFI: independe.'],
     [2, 'Para que serve o bypass de um nobreak online?', 'Alimentar a carga direto pela rede em manutenção ou falha', [['Carregar a bateria mais rápido que o normal', 'Quem carrega é o retificador ou carregador.'], ['Aumentar a autonomia quando a energia acaba', 'O bypass usa a rede; sem rede, ele não ajuda.'], ['Transformar a corrente contínua em alternada', 'Esse é o papel do inversor.']], ['Bypass quer dizer desvio.', 'Se o inversor falhar ou precisar de manutenção, a carga continua ligada, mas sem a proteção da bateria.']]
   ],
@@ -213,7 +225,7 @@ const nobreak = {
         passos: ['W = VA × fator de potência.', `${fmt(va)} × ${fmt(fp)} = <mark>${fmt(w)} W</mark>`], mac: 'O número em W é sempre menor ou igual ao número em VA.' }; },
     nv => { const fp = pick([.5, .6, .7, .8]), va = rnd(4, 15) * 100, w = Math.round(va * fp);
       return { nv: 3, q: `Os aparelhos somam ${fmt(w)} W. Com fator de potência ${fmt(fp)} e sem margem, qual é o mínimo em VA?`, certa: `${fmt(va)} VA`, erradas: [[`${fmt(w)} VA`, 'Esse é o valor em watts.'], [`${fmt(Math.round(w * fp))} VA`, 'Multiplicou. Para achar VA, divida.'], [`${fmt(va + 100)} VA`, 'Atende, mas não é o mínimo.'], [`${fmt(va + 200)} VA`, 'Atende, mas não é o mínimo.']],
-        passos: ['Se W = VA × fator, então VA = W ÷ fator.', `${fmt(w)} ÷ ${fmt(fp)} = <mark>${fmt(va)} VA</mark>`, 'Na prática, some de 20% a 30% de folga.'] }; }
+        passos: ['Se W = VA × fator, então VA = W ÷ fator.', `${fmt(w)} ÷ ${fmt(fp)} = <mark>${fmt(va)} VA</mark>`, 'Na prática, escolha um modelo com folga.'] }; }
   ],
   extra(el) {
     let t = 'off', r = 0; const R = ['Rede normal', 'Tensão baixa', 'Sem energia'];
@@ -304,7 +316,7 @@ const arquivos = {
     <h3>Copiar, mover e arrastar</h3>
     ${tab(['Ação ao arrastar', 'Resultado'], [['Para a mesma unidade', 'Move'], ['Para outra unidade', 'Copia'], ['Segurando Ctrl', 'Sempre copia'], ['Segurando Shift', 'Sempre move'], ['Segurando Alt', 'Cria um atalho']])}
     <h3>Pesquisa com curingas</h3>
-    <ul><li><code>*</code> vale por qualquer quantidade de caracteres: <code>*.pdf</code> acha todos os PDFs.</li><li><code>?</code> vale por um caractere: <code>foto?.png</code> acha foto1.png, mas não foto10.png.</li></ul>
+    <ul><li><code>*</code> vale por qualquer quantidade de caracteres: <code>*.pdf</code> acha todos os PDFs.</li><li><code>?</code> vale por um caractere: <code>foto?.png</code> acha foto1.png, mas não foto10.png. No fim do nome, o comando <code>dir</code> também aceita nenhum: <code>foto?.png</code> acha foto.png.</li></ul>
     <h3>Lixeira</h3>
     <p>Recebe o que você apaga do disco interno. Arquivos apagados de <b>pendrive</b>, em geral, ou de <b>pasta de rede</b> não passam por ela.</p>
     <h3>Pastas do sistema</h3>
@@ -316,7 +328,7 @@ const arquivos = {
     [1, 'Qual destes nomes o Windows não aceita?', cod('nota 1/2.txt'), [[cod('nota_final.txt'), 'O sublinhado é permitido.'], [cod('nota-final.txt'), 'O hífen é permitido.'], [cod('nota (1).txt'), 'Espaço e parênteses são permitidos.']], ['São proibidos: \\ / : * ? " &lt; &gt; |', 'A barra separa pastas em caminhos, então não pode fazer parte de um nome.']],
     [2, 'Você arrasta um arquivo de uma pasta para outra, as duas na unidade C:, sem apertar nenhuma tecla. O que acontece?', 'O arquivo é movido', [['O arquivo é copiado', 'Isso ocorre entre unidades diferentes ou com Ctrl.'], ['Um atalho é criado', 'Para isso, segure Alt.'], ['O arquivo é compactado', 'Arrastar não compacta.']], ['Origem e destino estão na mesma unidade.', 'Nesse caso, o padrão é mover.'], 'Mesma unidade move. Outra unidade copia.'],
     [2, 'Renomear <code>foto.png</code> para <code>foto.jpg</code> faz o quê?', 'Muda só o nome; o conteúdo continua PNG', [['Converte a imagem para JPG', 'Converter exige um programa que regrave a imagem.'], ['Apaga o conteúdo do arquivo', 'O conteúdo não é alterado.'], ['Reduz o tamanho da imagem', 'Nenhum dado foi modificado.']], ['A extensão é uma etiqueta.', 'Trocar a etiqueta não muda o que está dentro.', 'Alguns programas até abrem, porque leem o conteúdo; outros mostram erro.']],
-    [2, 'Qual pesquisa encontra <code>prova1.docx</code> e <code>prova2.docx</code>, mas não <code>prova10.docx</code>?', cod('prova?.docx'), [[cod('prova*.docx'), 'O asterisco aceita qualquer quantidade, então traz também a prova10.'], [cod('*.docx'), 'Traz todos os documentos do Word.'], [cod('prova.docx'), 'Só acha o nome exato, sem número.']], ['A interrogação vale por exatamente um caractere.', 'Em "prova10" há dois caracteres depois de "prova", então fica de fora.'], '* é muitos. ? é um só.'],
+    [2, 'Qual pesquisa encontra <code>prova1.docx</code> e <code>prova2.docx</code>, mas não <code>prova10.docx</code>?', cod('prova?.docx'), [[cod('prova*.docx'), 'O asterisco aceita qualquer quantidade, então traz também a prova10.'], [cod('*.docx'), 'Traz todos os documentos do Word.'], [cod('prova.docx'), 'Só acha o nome exato, sem número.']], ['Cada interrogação vale por um só caractere.', 'Em "prova10" há dois caracteres depois de "prova", então fica de fora.'], '* é muitos. ? é um só.'],
     ce(2, 'Um arquivo apagado de uma pasta de rede vai para a Lixeira do seu computador.', false, ['A Lixeira guarda itens dos discos locais.', 'Na rede, a exclusão é direta. A saída é o backup ou as versões anteriores no servidor.']),
     ce(3, 'Na mesma pasta do Windows, podem existir os arquivos Relatorio.txt e relatorio.txt.', false, ['Por padrão, o Windows guarda as maiúsculas, mas não diferencia na comparação.', 'Para ele, os dois nomes são iguais. No Linux, seriam dois arquivos.']),
     [3, 'Um arquivo se chama <code>boleto.pdf.exe</code>. O que ele é de verdade?', 'Um programa, possivelmente malicioso', [['Um PDF com nome repetido', 'Vale a última extensão, que é .exe.'], ['Um PDF compactado pelo Windows', 'Compactado seria .zip, por exemplo.'], ['Um PDF protegido por senha', 'A senha não muda a extensão.']], ['O que conta é a última extensão: .exe, um programa.', 'Se o Windows oculta extensões conhecidas, aparece só "boleto.pdf". Golpistas usam isso.', 'No Explorador, ative a exibição das extensões de nomes de arquivos.']],
@@ -425,7 +437,7 @@ const permissoes = {
     <p class="regra">Pela rede, vale a <b>mais restritiva</b> das duas. Sentado no próprio PC, vale <b>só a NTFS</b>.</p>
     <p>O endereço de rede é <code>\\\\servidor\\pasta</code> (caminho UNC). Um <code>$</code> no fim do nome <b>oculta</b> o compartilhamento da lista, mas não o protege.</p>
     <h3>Copiar e mover no NTFS</h3>
-    <p>A <b>cópia</b> é um arquivo novo: herda as permissões do destino. Ao <b>mover dentro do mesmo volume</b>, as permissões explícitas vão junto com o arquivo.</p>
+    <p>A <b>cópia</b> é um arquivo novo: herda as permissões do destino. Ao <b>mover dentro do mesmo volume</b>, as permissões explícitas vão junto com o arquivo. Ao mover para <b>outro volume</b>, ele herda as do destino, como na cópia.</p>
     <h3>Por dentro</h3>
     <p>Cada arquivo tem um <b>proprietário</b> e uma lista de acesso, a <b>ACL</b>. Cada linha da lista é uma <b>ACE</b>: quem, Permitir ou Negar, e qual permissão.</p>
     <p>Negar uma permissão retira <b>só aquela</b>. Quem tem Modificar e recebe Negar Gravação ainda consegue ler.</p>
@@ -623,8 +635,9 @@ const powershell = {
 const recuperacao = {
   id: 'recuperacao', nome: 'Manutenção e recuperação',
   texto: `<p>Quando o Windows dá problema, siga do <b>menos invasivo</b> para o <b>mais radical</b>. Reinstalar é o último recurso.</p>
-    ${tab(['Recurso', 'O que faz', 'Seus arquivos'], [['Modo de Segurança', 'Inicia só com o essencial, para achar o culpado', 'Não mexe'], ['Restauração do Sistema', 'Volta drivers, programas e Registro a um ponto anterior', 'Não mexe'], ['Reparo de Inicialização', 'Corrige o que impede o Windows de iniciar', 'Não mexe'], ['Restaurar o PC', 'Reinstala o Windows', 'Você escolhe: manter ou remover'], ['Instalação limpa', 'Formata e começa do zero', 'Apaga']])}
+    ${tab(['Recurso', 'O que faz', 'Seus arquivos'], [['Modo de Segurança', 'Inicia só com o essencial, para achar o culpado', 'Não mexe'], ['Restauração do Sistema', 'Volta drivers, programas e Registro a um ponto anterior', 'Não mexe'], ['Reparo de Inicialização', 'Corrige o que impede o Windows de iniciar', 'Não mexe'], ['Reinstalar pelo Windows Update', 'Reinstala a versão atual e mantém programas e ajustes (Windows 11 22H2 ou mais novo)', 'Não mexe'], ['Point-in-time restore', 'Volta o PC inteiro a um ponto automático de até 3 dias (Windows 11 24H2 ou mais novo)', '<b>Voltam junto</b>: o que mudou depois se perde'], ['Restaurar o PC', 'Reinstala o Windows e remove programas e ajustes', 'Você escolhe: manter ou remover'], ['Cloud rebuild', 'Baixa e reinstala o Windows e os drivers (Windows 11)', 'Apaga'], ['Instalação limpa', 'Formata e começa do zero', 'Apaga']])}
     <p class="regra"><b>Restauração do Sistema não é backup.</b> Ela não traz de volta um documento apagado.</p>
+    <p>Não confunda com o <b>Point-in-time restore</b>, mais novo: ele volta também os arquivos pessoais. Copie antes o que você criou depois do ponto escolhido. O que está no OneDrive não é afetado.</p>
     <h3>Arquivos do sistema corrompidos</h3>
     <p>A Microsoft orienta rodar os dois, nesta ordem, como administrador:</p>
     <ol><li><code>DISM /Online /Cleanup-Image /RestoreHealth</code> conserta a imagem, isto é, o estoque de peças.</li><li><code>sfc /scannow</code> usa esse estoque para trocar os arquivos danificados.</li></ol>
@@ -643,10 +656,32 @@ const recuperacao = {
     ce(2, 'Na opção Restaurar o PC, é possível reinstalar o Windows mantendo os arquivos pessoais.', true, ['Há duas escolhas: manter meus arquivos ou remover tudo.', 'Mesmo mantendo os arquivos, os programas instalados são removidos. Faça backup antes.']),
     [3, 'Depois de trocar a placa-mãe, o PC pede uma chave de 48 dígitos. O que é?', 'A chave de recuperação do BitLocker', [['A chave de ativação do Windows', 'Ela tem 25 caracteres e não bloqueia os dados.'], ['A senha da conta Microsoft', 'A senha não tem esse formato.'], ['O código do Secure Boot', 'O Secure Boot não pede código ao usuário.']], ['O BitLocker confia no TPM da placa-mãe antiga.', 'Com a troca, ele não reconhece o computador e pede a chave.', 'Ela pode estar na conta Microsoft, impressa ou com a TI da empresa. Antes de trocar a placa, suspenda o BitLocker.']],
     [3, 'O chkdsk avisa que não pode bloquear a unidade C: e oferece agendar. Por quê?', 'Porque o Windows está usando essa unidade', [['Porque a unidade está sem espaço', 'Falta de espaço não gera essa mensagem.'], ['Porque o disco é um SSD', 'O chkdsk também funciona em SSD.'], ['Porque falta um antivírus', 'Não há relação.']], ['Para corrigir, ele precisa de acesso exclusivo.', 'C: é onde o Windows está rodando.', 'Responda S e reinicie: a verificação acontece antes de o sistema carregar.']],
-    [2, 'Qual recurso guarda versões dos documentos pessoais em um HD externo?', 'Histórico de Arquivos', [['Restauração do Sistema', 'Só trata de sistema, drivers, programas e Registro.'], ['Limpeza de Disco', 'Apaga arquivos temporários.'], ['Modo de Segurança', 'É uma forma de iniciar o Windows.']], ['O objetivo é proteger documentos, e não o sistema.', 'O recurso copia as versões para outra unidade, e você escolhe qual restaurar.']]
+    [2, 'Qual recurso guarda versões dos documentos pessoais em um HD externo?', 'Histórico de Arquivos', [['Restauração do Sistema', 'Só trata de sistema, drivers, programas e Registro.'], ['Limpeza de Disco', 'Apaga arquivos temporários.'], ['Modo de Segurança', 'É uma forma de iniciar o Windows.']], ['O objetivo é proteger documentos, e não o sistema.', 'O recurso copia as versões para outra unidade, e você escolhe qual restaurar.']],
+    [3, 'Ana usou o Point-in-time restore do Windows 11 para voltar a um ponto de ontem. O que acontece com o documento que ela criou hoje, só no PC?', 'Ele se perde, pois os arquivos pessoais também voltam', [['Nada, pois só o sistema é alterado', 'Isso vale para a Restauração do Sistema, que é outro recurso.'], ['Ele vai para a Lixeira', 'O recurso não usa a Lixeira.'], ['Ele é enviado ao OneDrive', 'O recurso não copia arquivos para a nuvem.']], ['Esse recurso volta o PC inteiro: programas, ajustes e arquivos pessoais.', 'Tudo o que mudou depois do ponto se perde, menos o que está na nuvem.', 'Antes de usar, copie os arquivos novos para outro lugar.'], 'Restauração do Sistema: só o sistema. Point-in-time restore: o PC inteiro.'],
+    [2, 'O Windows 11 está com falhas, e você quer reinstalar a versão atual sem perder arquivos, programas nem ajustes. Qual opção usar?', 'Reinstalar pelo Windows Update', [['Restaurar o PC, mantendo os arquivos', 'Mantém os arquivos, mas remove programas e ajustes.'], ['Cloud rebuild', 'Remove arquivos, programas e ajustes.'], ['Instalação limpa', 'Formata e apaga tudo.']], ['A opção fica em Configurações, Sistema, Recuperação, no Windows 11 22H2 ou mais novo.', 'Ela troca os arquivos do Windows e preserva o resto.', 'Mesmo assim, faça backup antes.']]
   ],
   extra(el) { TI.ordenar(el, 'Do menos ao mais radical', ['Reiniciar o computador', 'Desfazer a última mudança (driver ou programa)', 'Usar um ponto de restauração', 'Restaurar o PC mantendo os arquivos', 'Formatar e fazer instalação limpa']); }
 };
 
-TI.modulo({ n: 3, nome: 'Energia e Windows', topicos: [eletrica, perturbacoes, fonte, nobreak, instalacao, interfaceWin, arquivos, sistemas, usuarios, permissoes, protecao, impressoras, ferramentas, cmd, powershell, recuperacao] });
+// Rodapé de cada assunto: nomes das fontes oficiais (os endereços estão no README)
+const FONTES = {
+  eletrica: ["Inmetro, plugues e tomadas", "Siemens, dispositivos DR", "Schneider Electric, DR e DPS"],
+  perturbacoes: ["Schneider Electric, os sete problemas de energia"],
+  fonte: ["Intel, guia de fontes ATX", "CLEAResult, selo 80 PLUS"],
+  nobreak: ["Schneider Electric, tipos de nobreak"],
+  instalacao: ["Microsoft, requisitos do Windows 11", "Microsoft, atualizações estendidas do Windows 10", "Microsoft, opções de recuperação"],
+  atalhos: ["Microsoft, atalhos de teclado", "Microsoft, suspender e hibernar"],
+  arquivos: ["Microsoft, nomes de arquivos e caminhos", "Microsoft, comando dir"],
+  ntfs: ["Microsoft, comparação de sistemas de arquivos", "Microsoft, NTFS", "Microsoft, ReFS", "Microsoft, EFS"],
+  usuarios: ["Microsoft, UAC", "Microsoft, contas padrão", "Microsoft, grupos", "Microsoft, net user"],
+  permissoes: ["Microsoft, ordem das permissões", "Microsoft, copiar e mover", "Microsoft, icacls"],
+  protecao: ["Microsoft, BitLocker", "Microsoft, EFS", "Microsoft, Credential Guard"],
+  impressoras: ["Microsoft, drivers de impressora", "Microsoft, spooler"],
+  ferramentas: ["Microsoft, Registro do Windows", "Microsoft, processos", "Microsoft, serviços"],
+  cmd: ["Microsoft, comandos do Windows"],
+  powershell: ["Microsoft, políticas de execução", "Microsoft, operadores de comparação", "Microsoft, apelidos"],
+  recuperacao: ["Microsoft, opções de recuperação", "Microsoft, DISM e SFC", "Microsoft, chkdsk"]
+};
+const comFontes = t => { t.fontes = FONTES[t.id]; return t; };
+TI.modulo({ n: 3, nome: 'Energia e Windows', topicos: [eletrica, perturbacoes, fonte, nobreak, instalacao, interfaceWin, arquivos, sistemas, usuarios, permissoes, protecao, impressoras, ferramentas, cmd, powershell, recuperacao].map(comFontes) });
 }
