@@ -29,7 +29,7 @@ const TRILHA = [
 const MODOS = [['aprender', 'Aprender'], ['praticar', 'Praticar'], ['simulado', 'Simulado'], ['erros', 'Meus erros']];
 
 function inicio() {
-  $('topo').innerHTML = '<a class="voltar" href="/">← ELNY Educação</a><h1>ELNY Informática</h1><p>Aprenda informática e TI do zero ao avançado, passo a passo e de graça. Para curiosos, estudantes, quem trabalha na área e quem faz provas.</p>';
+  $('topo').innerHTML = '<a class="voltar" href="/"><span aria-hidden="true">←</span>Voltar às matérias</a><h1>ELNY Informática</h1><p>Aprenda informática e TI do zero ao avançado, passo a passo e de graça. Para curiosos, estudantes, quem trabalha na área e quem faz provas.</p>';
   const pr = Object.values(TI.guarda.get('progresso', {})), a = pr.reduce((s, x) => s + x.a, 0), n = pr.reduce((s, x) => s + x.a + x.e + x.ns, 0), er = TI.listaErros().length;
   $('tela').innerHTML = `${n ? `<section class="card painel" aria-label="Seu progresso"><div class="num"><b>${n}</b>questões feitas</div><div class="num"><b>${Math.round(a / n * 100)}%</b>de acerto</div><div class="num"><b>${er}</b>${er ? '<a href="#m1-erros">para revisar</a>' : 'para revisar'}</div></section>` : ''}
     ${TRILHA.map(([f, ms]) => `<h2 class="faixa">${f}</h2><ol class="trilha">${ms.map(([k, nome, d]) => {
@@ -48,7 +48,7 @@ function rodape(t) {
 function tela(m, modo, id) {
   const T = m.topicos, k = Math.max(0, T.findIndex(t => t.id === id)), top = T[k];
   const ir = (mo, t) => { location.hash = `m${m.n}-${mo}` + (mo === 'aprender' || mo === 'praticar' ? '-' + t : ''); };
-  $('topo').innerHTML = `<a class="voltar" href="#inicio">← Trilha</a><h1>${m.nome}</h1><div class="tabs" role="tablist" aria-label="Modo de estudo">${MODOS.map(([v, t]) => `<button role="tab" data-m="${v}" aria-selected="${v === modo}">${t}${v === 'erros' ? '<span id="qe"></span>' : ''}</button>`).join('')}</div>`;
+  $('topo').innerHTML = `<a class="voltar" href="#inicio"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>${m.nome}</h1><div class="tabs" role="tablist" aria-label="Modo de estudo">${MODOS.map(([v, t]) => `<button role="tab" data-m="${v}" aria-selected="${v === modo}">${t}${v === 'erros' ? '<span id="qe"></span>' : ''}</button>`).join('')}</div>`;
   $('topo').querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.m, top.id); };
   const comTopicos = modo === 'aprender' || modo === 'praticar';
   $('tela').innerHTML = `${comTopicos ? '<section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"></div></section>' : ''}${modo === 'aprender' ? '<section class="card texto" id="texto"></section><section class="card" id="extra"></section>' : ''}<section class="card" id="area"></section>`;
