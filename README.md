@@ -110,6 +110,29 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Suporte da Microsoft, códigos de parada: https://support.microsoft.com/help/14238
 - Microsoft Learn, chkdsk e sfc: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk e https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc
 - Dell, proteção contra eletricidade estática: https://www.dell.com/support/kbdoc/en-us/000137973/safety-precautions-when-working-with-electrical-equipment
+- Intel, como escolher a placa-mãe (soquete, chipset, slots PCI Express, PCI e AGP): https://www.intel.com/content/www/us/en/gaming/resources/how-to-choose-a-motherboard.html
+- Intel, LGA1851 e LGA1700 não são compatíveis: https://www.intel.com/content/www/us/en/support/articles/000099723/processors.html
+- Intel, soquete, chipset e atualização da BIOS: https://www.intel.com/content/www/us/en/support/articles/000096847/processors.html
+- AMD, soquete AM5 (LGA): https://www.amd.com/en/products/processors/chipsets/am5/epyc.html
+- Intel, vídeo integrado e dedicado: https://www.intel.com/content/www/us/en/support/articles/000057824/graphics.html
+- Intel, processadores com e sem vídeo integrado (manuais): https://www.intel.com/content/www/us/en/support/articles/000006842/processors.html
+- Microsoft Learn, PCI Express, PCI e AGP: https://learn.microsoft.com/en-us/windows-hardware/drivers/pci/pci-express-faq-for-graphics
+- SATA-IO, SATA no lugar do ATA paralelo (IDE): https://sata-io.org/sites/default/files/documents/External_SATA_WP_11-09.pdf
+- NPTEL (institutos de tecnologia da Índia), barramentos: https://archive.nptel.ac.in/content/storage2/courses/108107029/module1/lecture3.pdf
+- SNIA, dicionário (disco de paridade no RAID 3 e 4): https://snia.org/education/online-dictionary/term/parity-drive
+- Seagate, S.M.A.R.T.: https://www.seagate.com/support/kb/my-system-reported-a-smart-error-on-the-drive-184619en/ e https://www.seagate.com/www-content/product-content/desktop-hdd-fam/en-us/docs/100743772a.pdf
+- USB-IF, cor azul do USB 3.0 (recomendada): https://compliance.usb.org/index.asp?Format=Standard&UpdateFile=USB3
+- Dell, cabos de vídeo (VGA, HDMI, DisplayPort): https://www.dell.com/support/kbdoc/en-us/000143545/video-cables-and-their-capabilities
+- Dell, conector VGA de 15 pinos: https://www.dell.com/support/contents/en-us/videos/videoplayer/tutorial-on-flat-panel-display-video-cable-types/6079796013001
+- Microsoft Learn, Secure Boot: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot
+- Suporte da Microsoft, TPM: https://support.microsoft.com/en-us/windows/security/device-security/what-s-a-trusted-platform-module-tpm e https://support.microsoft.com/en-us/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc
+- HP, DPI e qualidade de impressão: https://www.hp.com/us-en/tech-takes/printers/glossary/print-quality.html
+- Epson, DPI e CMYK (glossário): https://files.support.epson.com/pdf/cx65__/cx65__rf.pdf
+- Xerox, páginas por minuto: http://www.office.xerox.com/userdoc/P560/04chapt5.htm
+- Adobe, OCR: https://www.adobe.com/acrobat/guides/what-is-ocr.html
+- Zebra, impressão térmica: https://www.zebra.com/us/en/resource-library/faq/what-is-a-thermal-printer.html
+- Lenovo, não abrir a fonte: https://download.lenovo.com/pccbbs/pubs/t490/html_en/en/Power_supply_statement.html
+- Corsair, perigo de abrir a fonte: https://www.corsair.com/br/en/explorer/diy-builder/power-supply-units/can-i-open-up-my-power-supply/
 
 ### Módulo 3: Energia e Windows (pontos principais conferidos em 27/12/2026)
 - Inmetro, cartilha de plugues, tomadas e adaptadores: https://www.gov.br/inmetro/pt-br/assuntos/uninmetro/capacitacao-e-desenvolvimento/supermercados-na-medida-certa/cartilhas/pugues-tomadas-e-adaptadores
