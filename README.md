@@ -32,10 +32,24 @@ O progresso fica salvo no próprio navegador (chaves `ti-...` do localStorage), 
 
 Questões novas entram sempre no fim do `banco`: a posição é o código que guarda os erros.
 
+## Regra de conteúdo
+Só entra em uma aula o que tem **fonte oficial**: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Sem fonte oficial, não entra. A fonte e a data da conferência ficam anotadas neste arquivo. As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
+
 ## Fontes
 Os textos e as questões foram escritos para este app. Os fatos foram conferidos nestas fontes oficiais e gratuitas:
 
-### Módulo 3: Energia e Windows
+### Módulo 2: Hardware (parte conferida em 27/12/2026)
+- SNIA, níveis de RAID: https://www.snia.org/sites/default/files/Europe/Webcasts/Everything-You-Wanted-To-Know-About-Storage-Basic-Europe-Final.pdf
+- USB-IF, USB 80Gbps: https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL.pdf
+- Microsoft Learn, partições em UEFI e GPT: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions
+- Microsoft Learn, MBR e GPT: https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-disk-partition-scheme
+- CompTIA, método de diagnóstico: https://www.comptia.org/en/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/
+- Suporte da Microsoft, códigos de parada: https://support.microsoft.com/help/14238
+
+### Módulo 3: Energia e Windows (parte conferida em 26 e 27/12/2026)
+- CLEAResult, selo 80 PLUS: https://clearesult.com/80plus/program-details
+- Microsoft Learn, comparação de sistemas de arquivos: https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison
+- Microsoft Learn, drivers de impressora: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/end-of-servicing-plan-for-third-party-printer-drivers-on-windows
 - Microsoft, atualizações estendidas do Windows 10 (até 12/10/2027), conferida em 26/12/2026: https://www.microsoft.com/en-us/windows/extended-security-updates
 
 ### Módulo 4: Redes: fundamentos
@@ -65,6 +79,8 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Cisco, guia de cabos Catalyst: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/21268-132.html
 
 ### Módulo 5: Protocolos, IPv4 e sub-redes
+- Squid, porta 3128 (conferida em 27/12/2026): https://www.squid-cache.org/Doc/config/http_port
+- Suporte da Microsoft, proxy no Windows (conferida em 27/12/2026): https://support.microsoft.com/en-us/windows/03096c53-0554-4ffe-b6ab-8b1deee8dae1
 Conferidas em 24/12/2026. Os textos e as questões foram escritos para o app.
 - RFC 791, IPv4: https://www.rfc-editor.org/rfc/rfc791.html
 - RFC 1918, endereços privados: https://www.rfc-editor.org/rfc/rfc1918.html

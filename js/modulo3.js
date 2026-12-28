@@ -1,6 +1,13 @@
 /* Módulo 3 — Energia e Windows
    Cada questão do banco: [nível 1-3, pergunta, resposta certa, [[errada, por que está errada]...], [passos], para memorizar]
-   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros. */
+   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros.
+
+   Fontes conferidas em 27/12/2026 (assunto: fonte)
+   - fonte (níveis do selo 80 Plus): CLEAResult, 80 PLUS Program details
+   - ntfs (tamanho de arquivo, permissões, journaling, compactação, cotas): Microsoft Learn, File System Functionality Comparison
+   - impressoras (drivers de fabricante e IPP): Microsoft Learn, End of servicing plan for third-party printer drivers
+   - instalacao (ESU do Windows 10): Microsoft, conferida em 26/12/2026
+   Os demais pontos ainda não foram conferidos em fonte oficial. */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab } = TI;
@@ -87,6 +94,7 @@ const impressoras = {
     <ul class="fluxo"><li>Programa<small>pede para imprimir</small></li><li>Windows<small>recebe o pedido</small></li><li>Driver<small>traduz</small></li><li>Impressora<small>executa</small></li></ul>
     <h3>Plug and Play</h3>
     <p>O Windows reconhece o aparelho e procura um driver sozinho. Muitas vezes usa um <b>genérico</b>, que funciona com menos recursos. Para ter todos, instale o do <b>fabricante</b>.</p>
+    <p><b>Nas impressoras, isso está mudando.</b> Desde julho de 2026, o Windows dá preferência ao driver próprio dele, chamado <b>IPP</b>. O do fabricante continua podendo ser instalado pelo pacote que ele oferece.</p>
     <h3>Driver com problema</h3>
     <p>No Gerenciador de Dispositivos, abra as propriedades do aparelho e a guia Driver:</p>
     <ul><li><b>Atualizar:</b> procura um driver mais novo ou usa uma pasta que você indicar.</li><li><b>Reverter:</b> volta ao driver anterior. É a saída quando o defeito começou após uma atualização.</li><li><b>Desinstalar:</b> remove, e o Windows instala de novo ao reiniciar.</li></ul>
@@ -142,7 +150,7 @@ const fonte = {
     <h3>Conectores</h3>
     <ul><li><b>24 pinos:</b> placa-mãe.</li><li><b>4+4 pinos (EPS):</b> processador.</li><li><b>6+2 pinos (PCIe)</b> ou <b>12V-2x6</b>: placa de vídeo.</li><li><b>SATA de 15 pinos:</b> HD e SSD de 2,5".</li><li><b>Molex de 4 pinos:</b> aparelhos antigos e alguns acessórios.</li></ul>
     <h3>Como escolher</h3>
-    <ul><li><b>Potência real:</b> some o consumo das peças e deixe folga. Fuja da "potência de pico" anunciada.</li><li><b>Eficiência:</b> quanto da energia da tomada chega às peças. O resto vira calor. O selo <b>80 Plus</b> vai do básico ao Titanium.</li><li><b>PFC ativo:</b> corrige o fator de potência e aproveita melhor a rede.</li></ul>
+    <ul><li><b>Potência real:</b> some o consumo das peças e deixe folga. Fuja da "potência de pico" anunciada.</li><li><b>Eficiência:</b> quanto da energia da tomada chega às peças. O resto vira calor. O selo <b>80 Plus</b> tem sete níveis: Standard, Bronze, Silver, Gold, Platinum, Titanium e Ruby. O Ruby, o mais alto, é voltado a data centers.</li><li><b>PFC ativo:</b> corrige o fator de potência e aproveita melhor a rede.</li></ul>
     <p class="regra">Uma fonte de 600 W <b>não puxa 600 W o tempo todo</b>. Ela fornece o que as peças pedem; 600 W é o limite.</p>
     <p><b>Segurança:</b> nunca abra a fonte. Os capacitores guardam carga perigosa mesmo fora da tomada.</p>`,
   banco: [
@@ -335,7 +343,7 @@ const arquivos = {
 const sistemas = {
   id: 'ntfs', nome: 'NTFS, FAT32 e exFAT',
   texto: `<p>O <b>sistema de arquivos</b> é o jeito de organizar os dados no disco: onde cada arquivo começa, o tamanho, o nome e quem pode abrir. Ele é escolhido ao <b>formatar</b>.</p>
-    ${tab(['', 'FAT32', 'exFAT', 'NTFS'], [['Maior arquivo', '4 GB', 'Enorme', 'Enorme'], ['Permissões por usuário', 'Não', 'Não no uso comum', 'Sim'], ['Journaling (registro de mudanças)', 'Não', 'Não', 'Sim'], ['Funciona em outros aparelhos', 'Quase todos', 'A maioria dos atuais', 'Limitado fora do Windows'], ['Melhor para', 'Aparelhos antigos', 'Pendrive e cartão', 'Disco do Windows']])}
+    ${tab(['', 'FAT32', 'exFAT', 'NTFS'], [['Maior arquivo', '4 GB', 'Enorme', 'Enorme'], ['Permissões por usuário', 'Não', 'Não', 'Sim'], ['Journaling (registro de mudanças)', 'Não', 'Não', 'Sim'], ['Funciona em outros aparelhos', 'Quase todos', 'A maioria dos atuais', 'Limitado fora do Windows'], ['Melhor para', 'Aparelhos antigos', 'Pendrive e cartão', 'Disco do Windows']])}
     <p class="regra">Pendrive com espaço livre recusou um arquivo de 5 GB? Ele está em <b>FAT32</b>.</p>
     <h3>O que o NTFS oferece</h3>
     <ul><li><b>Permissões (ACL):</b> quem lê, altera ou controla cada arquivo.</li><li><b>Journaling:</b> anota as mudanças e se recupera melhor de quedas de energia.</li><li><b>Compactação, cotas de disco e EFS</b> (criptografia por arquivo).</li><li><b>Clusters</b> de 4 KB por padrão, na maioria dos discos.</li></ul>

@@ -1,6 +1,13 @@
 /* Módulo 2 — Hardware
    Cada questão do banco: [nível 1-3, pergunta, resposta certa, [[errada, por que está errada]...], [passos], para memorizar]
-   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros. */
+   Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros.
+
+   Fontes conferidas em 27/12/2026 (assunto: fonte)
+   - raid (níveis 0, 1, 5, 6 e 10): SNIA, Everything You Wanted To Know About Storage
+   - portas (nomes e velocidades do USB4): USB-IF, anúncio do USB 80Gbps
+   - bios (MBR e GPT, partições e 2 TB): Microsoft Learn, UEFI/GPT-based hard drive partitions e Change disk partition scheme
+   - diagnostico (seis passos): CompTIA, Troubleshooting methodology; (tela preta no 24H2): Suporte da Microsoft
+   Os demais pontos ainda não foram conferidos em fonte oficial. */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab } = TI;
@@ -227,7 +234,8 @@ const diagnostico = {
     <ol><li><b>Identificar</b> o problema: conversar com o usuário e ver o que mudou.</li><li><b>Levantar uma teoria</b> da causa provável.</li><li><b>Testar</b> a teoria. Não confirmou? Nova teoria, ou encaminhar o caso.</li><li><b>Planejar e aplicar</b> a solução.</li><li><b>Verificar</b> se tudo funciona e prevenir.</li><li><b>Documentar</b> o que foi feito.</li></ol>
     <p class="regra">Mude <b>uma coisa por vez</b>. Se mudar três e funcionar, você não sabe qual era o defeito.</p>
     <h3>Sintoma e suspeita</h3>
-    ${tab(['Sintoma', 'Comece por'], [['Não dá sinal nenhum', 'Tomada, cabo, chave da fonte e a fonte'], ['Liga, bipa e não mostra imagem', 'RAM: reencaixar e testar um módulo por vez'], ['Desliga sozinho em uso pesado', 'Temperatura: cooler, poeira e pasta térmica'], ['Estalos e lentidão ao abrir arquivos', 'HD falhando: faça backup antes de tudo'], ['Hora errada', 'Bateria da placa-mãe'], ['Tela azul depois de instalar algo', 'Driver ou programa recente: modo de segurança']])}
+    ${tab(['Sintoma', 'Comece por'], [['Não dá sinal nenhum', 'Tomada, cabo, chave da fonte e a fonte'], ['Liga, bipa e não mostra imagem', 'RAM: reencaixar e testar um módulo por vez'], ['Desliga sozinho em uso pesado', 'Temperatura: cooler, poeira e pasta térmica'], ['Estalos e lentidão ao abrir arquivos', 'HD falhando: faça backup antes de tudo'], ['Hora errada', 'Bateria da placa-mãe'], ['Tela de erro do Windows depois de instalar algo', 'Driver ou programa recente: modo de segurança']])}
+    <p>A famosa <b>tela azul</b> mudou de cor: no Windows 11, da versão 24H2 em diante, ela é <b>preta</b>. O que ajuda na busca é o <b>código de parada</b>, que continua escrito nela.</p>
     <h3>Ferramentas do Windows</h3>
     <ul><li><code>chkdsk</code> verifica o disco e o sistema de arquivos.</li><li><code>sfc /scannow</code> verifica e repara arquivos do Windows.</li><li><b>Diagnóstico de Memória</b> (<code>mdsched</code>) testa a RAM.</li></ul>
     <p>Antes de abrir o gabinete, tire da tomada e descarregue a <b>eletricidade estática</b> (pulseira antiestática). Não abra a fonte: ela guarda tensão perigosa mesmo desligada.</p>`,
