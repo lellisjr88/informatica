@@ -2,12 +2,10 @@
    Cada questão do banco: [nível 1-3, pergunta, resposta certa, [[errada, por que está errada]...], [passos], para memorizar]
    Acrescente questões novas sempre NO FIM do banco: a posição é o código usado para guardar os erros.
 
-   Fontes conferidas em 27/12/2026 (assunto: fonte)
-   - raid (níveis 0, 1, 5, 6 e 10): SNIA, Everything You Wanted To Know About Storage
-   - portas (nomes e velocidades do USB4): USB-IF, anúncio do USB 80Gbps
-   - bios (MBR e GPT, partições e 2 TB): Microsoft Learn, UEFI/GPT-based hard drive partitions e Change disk partition scheme
-   - diagnostico (seis passos): CompTIA, Troubleshooting methodology; (tela preta no 24H2): Suporte da Microsoft
-   Os demais pontos ainda não foram conferidos em fonte oficial. */
+   Fontes conferidas em 27 e 28/12/2026. Os nomes estão em FONTES, no fim deste arquivo; os endereços, no README.
+   Pontos ainda sem conferência em fonte oficial: soquetes, larguras do PCI Express, AGP, PCI e IDE (placa);
+   cor azul do USB 3.0, HDMI, DisplayPort e VGA (portas); S.M.A.R.T. (armazenamento); Secure Boot e TPM em detalhe (bios);
+   aviso de não abrir a fonte (diagnostico), mantido por segurança. */
 'use strict';
 {
 const { rnd, pick, fmt, ce, tab } = TI;
@@ -21,8 +19,8 @@ const cpu = {
     <ul><li><b>Clock:</b> ciclos por segundo. 3 GHz são 3 bilhões de ciclos por segundo.</li><li><b>Núcleos:</b> cada um executa instruções por conta própria.</li><li><b>Threads:</b> com Hyper-Threading (Intel) ou SMT (AMD), um núcleo aparece como dois processadores lógicos. Não dobra o desempenho.</li><li><b>Cache:</b> memória rápida que evita ir à RAM. A L1 é a menor e mais rápida; a L3 é a maior e mais lenta das três.</li></ul>
     <p class="regra">Clock maior não garante processador melhor. Contam também a arquitetura, os núcleos e a cache.</p>
     <h3>Arquiteturas</h3>
-    ${tab(['', 'CISC', 'RISC'], [['Instruções', 'Muitas e complexas', 'Poucas e simples'], ['Tamanho', 'Variável', 'Fixo'], ['Exemplo', 'x86 e x64 (Intel e AMD)', 'ARM (celulares, Macs atuais)']])}
-    <p><b>32 e 64 bits:</b> um sistema de 32 bits endereça até 4 GB (2<sup>32</sup>). O processador x64 roda sistemas de 32 e de 64 bits; o contrário não vale. O Windows 11 só existe em 64 bits.</p>`,
+    ${tab(['', 'CISC', 'RISC'], [['Instruções', 'Muitas e complexas', 'Poucas e simples'], ['Tamanho', 'Variável', 'Em geral, fixo (no ARM de 64 bits, sempre 32 bits)'], ['Exemplo', 'x86 e x64 (Intel e AMD)', 'ARM (celulares, Macs atuais)']])}
+    <p><b>32 e 64 bits:</b> com 32 bits de endereço se alcançam 4 GB (2<sup>32</sup>), e esse é o limite de RAM do Windows 10 de 32 bits. O processador x64 roda sistemas de 32 e de 64 bits; o contrário não vale. O Windows 11 só existe em 64 bits.</p>`,
   banco: [
     [1, 'Qual parte do processador faz as contas e as comparações?', 'ULA', [['Unidade de controle', 'Ela coordena e manda fazer, mas não calcula.'], ['Registrador PC', 'Guarda o endereço da próxima instrução.'], ['Cache L1', 'Só armazena dados usados com frequência.']], ['ULA é a unidade lógica e aritmética.', 'Aritmética: contas. Lógica: comparações.'], 'A UC manda, a ULA calcula.'],
     [1, 'O clock do processador é medido em qual unidade?', 'GHz', [['GB', 'Mede capacidade de armazenamento.'], ['Mbps', 'Mede velocidade de transmissão.'], ['Watts', 'Mede potência, como o TDP.']], ['Clock é frequência: quantos ciclos por segundo.', 'Frequência se mede em hertz. Hoje, em gigahertz (bilhões por segundo).']],
@@ -58,7 +56,7 @@ const memoria = {
     <p>Guarda os programas e arquivos em uso. Quando falta RAM, o sistema usa um pedaço do disco como <b>memória virtual</b>, bem mais lento.</p>
     ${tab(['', 'DRAM', 'SRAM'], [['Onde está', 'Módulos de RAM', 'Cache do processador'], ['Refresh (recarga)', 'Precisa', 'Não precisa'], ['Velocidade', 'Menor', 'Maior'], ['Custo', 'Mais barata', 'Mais cara']])}
     <h3>Módulos</h3>
-    <ul><li><b>DIMM</b> para desktop e <b>SO-DIMM</b> (menor) para notebook.</li><li>DDR3, DDR4 e DDR5 <b>não são compatíveis entre si</b>: o corte do encaixe fica em posição diferente.</li><li><b>Dual channel:</b> dois módulos trabalham em paralelo e aumentam a largura de banda.</li><li><b>ECC:</b> detecta e corrige erros. Comum em servidores.</li></ul>
+    <ul><li><b>DIMM</b> para desktop e <b>SO-DIMM</b> (menor) para notebook.</li><li>DDR3, DDR4 e DDR5 <b>não são compatíveis entre si</b>: o corte do encaixe fica em posição diferente.</li><li><b>Dual channel:</b> dois módulos trabalham em paralelo e aumentam a largura de banda.</li><li><b>ECC:</b> detecta e corrige erros. Comum em servidores. O DDR5 comum já corrige erros <i>dentro do chip</i>, mas isso não cobre o caminho até o processador e não substitui um módulo ECC.</li></ul>
     <h3>Família ROM</h3>
     ${tab(['Tipo', 'Como grava'], [['ROM', 'Gravada na fábrica'], ['PROM', 'Gravada uma única vez'], ['EPROM', 'Apagada com luz ultravioleta'], ['EEPROM', 'Apagada com eletricidade'], ['Flash', 'Evolução da EEPROM; apaga em blocos. Está no SSD, no pendrive e no chip da BIOS/UEFI']])}`,
   banco: [
@@ -87,15 +85,15 @@ const armazenamento = {
     <p>O HD é dividido em <b>trilhas</b> (círculos), <b>setores</b> (pedaços da trilha) e <b>cilindros</b> (a mesma trilha em todos os pratos). A rotação é medida em <b>RPM</b>, medida que não existe em SSD.</p>
     <h3>Três nomes que confundem</h3>
     <ul><li><b>M.2</b> é o <b>formato</b> da plaquinha. Um SSD M.2 pode ser SATA ou NVMe.</li><li><b>PCIe</b> é o <b>caminho</b> por onde os dados passam.</li><li><b>NVMe</b> é o <b>protocolo</b>, a língua criada para SSDs em PCIe.</li></ul>
-    <p class="regra">Pela interface <b>SATA III</b> passam até 6 Gb/s, cerca de 550 a 600 MB/s. Um SSD <b>NVMe</b> passa de milhares de MB/s.</p>
+    <p class="regra">Pela interface <b>SATA III</b> passam até 6 Gb/s, no máximo 600 MB/s (na prática, um pouco menos). Um SSD <b>NVMe</b> chega a milhares de MB/s.</p>
     <h3>Manutenção</h3>
-    <ul><li><b>Desfragmentar</b> ajuda o HD, porque junta os pedaços dos arquivos. No SSD não traz ganho e gasta ciclos de gravação.</li><li><b>TRIM</b> avisa o SSD quais blocos estão livres e mantém o desempenho.</li><li><b>S.M.A.R.T.</b> monitora a saúde do disco e avisa sobre falhas.</li></ul>`,
+    <ul><li><b>Desfragmentar</b> ajuda o HD, porque junta os pedaços dos arquivos. No SSD, não desfragmente por conta própria: a Microsoft avisa que isso pode reduzir a vida útil e o desempenho.</li><li><b>Otimizar Unidades</b>, do Windows, já cuida disso sozinho e escolhe o tratamento de cada tipo de disco. No SSD, o principal é reenviar o TRIM. Deixe ligado.</li><li><b>TRIM</b> avisa o SSD quais blocos estão livres e mantém o desempenho.</li><li><b>S.M.A.R.T.</b> monitora a saúde do disco e avisa sobre falhas.</li></ul>`,
   banco: [
     [1, 'Qual característica pertence ao HD, e não ao SSD?', 'Pratos que giram', [['Memória flash', 'É a tecnologia do SSD.'], ['Funcionamento silencioso', 'O SSD é silencioso; o HD tem partes que se movem.'], ['Maior resistência a quedas', 'O SSD resiste melhor, por não ter partes móveis.']], ['O HD é eletromecânico: tem pratos magnéticos e uma cabeça de leitura.', 'O SSD é só circuito eletrônico.']],
     ce(1, 'RPM é uma medida que se aplica a SSDs.', false, ['RPM são rotações por minuto dos pratos do HD.', 'SSD não tem nada girando, então não tem RPM.'], 'Viu RPM? É HD.'),
     [2, 'O que significa M.2 em um SSD?', 'O formato físico e o encaixe', [['O protocolo de comunicação', 'O protocolo é NVMe ou AHCI.'], ['A velocidade máxima', 'M.2 pode ser SATA ou NVMe, com velocidades bem diferentes.'], ['A capacidade em gigabytes', 'O formato não define a capacidade.']], ['M.2 descreve o tamanho da placa e o conector.', 'O mesmo formato aceita SSDs SATA e SSDs NVMe. Confira o que a placa-mãe suporta antes de comprar.'], 'M.2 é forma, PCIe é caminho, NVMe é língua.'],
     [2, 'Qual destes costuma ser o mais rápido?', 'SSD NVMe', [['SSD SATA', 'Fica limitado a cerca de 600 MB/s pela interface.'], ['HD de 7.200 RPM', 'É mecânico e o mais lento dos três tipos.'], ['HD de 5.400 RPM', 'É ainda mais lento que o de 7.200.']], ['O HD depende de movimento mecânico: é o mais lento.', 'O SSD SATA é limitado pela interface.', 'O NVMe usa o barramento PCIe, com muito mais largura.']],
-    ce(2, 'Desfragmentar o SSD com frequência melhora o desempenho e aumenta a vida útil dele.', false, ['A desfragmentação junta pedaços de arquivos para a cabeça do HD se mover menos.', 'O SSD não tem cabeça: acessa qualquer ponto com a mesma rapidez.', 'O processo só gera gravações extras, que gastam as células.']),
+    ce(2, 'Desfragmentar o SSD com frequência melhora o desempenho e aumenta a vida útil dele.', false, ['A desfragmentação junta pedaços de arquivos para a cabeça do HD se mover menos.', 'O SSD não tem cabeça: acessa qualquer ponto com a mesma rapidez.', 'As gravações extras gastam as células: a Microsoft avisa que isso pode reduzir a vida útil e o desempenho.', 'Deixe a manutenção com o Otimizar Unidades, do Windows.']),
     [2, 'Qual recurso avisa ao SSD quais blocos não estão mais em uso?', 'TRIM', [['S.M.A.R.T.', 'Monitora a saúde do disco.'], ['RAID', 'Combina vários discos.'], ['Desfragmentação', 'Reorganiza arquivos em HDs.']], ['Quando você apaga um arquivo, o SSD não sabe que aquele espaço ficou livre.', 'O comando TRIM informa isso, e o SSD limpa os blocos com antecedência.']],
     [3, 'No HD, como se chama o conjunto das trilhas de mesma posição em todos os pratos?', 'Cilindro', [['Setor', 'É um pedaço de uma trilha.'], ['Cluster', 'É a unidade de alocação do sistema de arquivos.'], ['Partição', 'É uma divisão lógica do disco.']], ['Trilha é um círculo em um prato.', 'Empilhando a mesma trilha de todos os pratos, forma-se um cilindro.']],
     [3, 'Um arquivo de 1 KB está em um disco com clusters de 4 KB. Quanto espaço ele ocupa no disco?', '4 KB', [['1 KB', 'É o tamanho do arquivo, não o espaço reservado para ele.'], ['3 KB', 'É a parte que sobra dentro do cluster.'], ['5 KB', 'Não se soma o arquivo ao cluster.']], ['Cluster é a menor porção que o sistema de arquivos reserva.', 'Mesmo pequeno, o arquivo ocupa um cluster inteiro: 4 KB. Sobram 3 KB sem uso.']]
@@ -187,8 +185,9 @@ const portas = {
     <h3>USB</h3>
     <p>USB significa <i>Universal Serial Bus</i>: a transmissão é <b>serial</b>, um bit depois do outro. Também é <b>plug and play</b> (o sistema reconhece sozinho) e <b>hot plug</b> (conecta com o PC ligado).</p>
     <div class="conx">${cx('Tipo A', 'Achatado. Vai no computador.', '<rect x="22" y="16" width="76" height="28"/><path d="M30 24h60v7H30z" fill="currentColor"/>')}${cx('Tipo B', 'Quase quadrado. Vai na impressora.', '<path d="M38 54V16l9-10h26l9 10v38z"/><rect x="51" y="24" width="18" height="16" fill="currentColor"/>')}${cx('Tipo C', 'Oval e reversível. Serve dos dois lados.', '<rect x="26" y="17" width="68" height="25" rx="12.5"/><path d="M40 29.5h40" stroke-width="5"/>')}</div>
-    ${tab(['Versão', 'Velocidade máxima'], [['USB 1.1', '12 Mbps'], ['USB 2.0', '480 Mbps'], ['USB 3.0 (hoje "USB 5Gbps")', '5 Gbps'], ['USB 3.2 (até)', '20 Gbps'], ['USB4', '40 Gbps, e 80 Gbps na versão 2.0']])}
+    ${tab(['Versão', 'Velocidade máxima'], [['USB 1.1', '12 Mbps'], ['USB 2.0', '480 Mbps'], ['USB 3.0 (hoje "USB 5Gbps")', '5 Gbps'], ['USB 3.2 (até)', '20 Gbps'], ['USB4 (até)', '40 Gbps, e 80 Gbps na versão 2.0']])}
     <p class="regra">O <b>tipo</b> (A, B, C) é o formato do conector. A <b>versão</b> (2.0, 3.2) é a velocidade. A cor do plástico costuma indicar a versão, não o tipo: azul é comum no USB 3.0.</p>
+    <p><b>Tipo C não quer dizer rápido.</b> Existe cabo e aparelho Tipo C que é só USB 2.0, de 480 Mbps. Procure a velocidade na embalagem: "USB 20Gbps", "USB 40Gbps".</p>
     <h3>Vídeo e impressoras</h3>
     <ul><li><b>VGA:</b> analógico, só imagem. <b>HDMI e DisplayPort:</b> digitais, com imagem e som.</li><li><b>Laser:</b> toner (pó) e calor. <b>Jato de tinta:</b> cartucho líquido. <b>Matricial:</b> agulhas batem em uma fita, e por isso imprime em papel com cópias.</li></ul>`,
   banco: [
@@ -199,7 +198,8 @@ const portas = {
     [2, 'Qual é a velocidade máxima do USB 2.0?', '480 Mbps', [['12 Mbps', 'É a do USB 1.1.'], ['5 Gbps', 'É a do USB 3.0.'], ['40 Gbps', 'É do USB4.']], ['Guarde a sequência: 1.1 = 12 Mbps, 2.0 = 480 Mbps, 3.0 = 5 Gbps.', 'Atenção à unidade: Mbps é bem menor que Gbps.']],
     [2, 'Qual conexão de vídeo é analógica?', 'VGA', [['HDMI', 'É digital e leva também o som.'], ['DisplayPort', 'É digital e leva também o som.'], ['USB-C', 'Quando leva vídeo, é em formato digital.']], ['O VGA é o conector azul de 15 pinos, mais antigo.', 'Ele transmite sinal analógico e não leva áudio.']],
     [2, 'Qual impressora consegue imprimir em formulário de várias vias com carbono?', 'Matricial', [['Laser', 'Usa toner e calor, sem impacto no papel.'], ['Jato de tinta', 'Borrifa gotas, sem impacto no papel.'], ['Térmica', 'Aquece um papel especial, sem impacto.']], ['Para passar para a via de baixo é preciso bater no papel.', 'Das quatro opções, só a matricial é de impacto: as agulhas batem em uma fita.']],
-    [3, 'Qual tipo de transferência USB é usado para áudio e vídeo em tempo real?', 'Isócrona', [['Bulk (em massa)', 'É para grandes volumes sem urgência, como em pendrives e impressoras.'], ['Interrupção', 'É para poucos dados com resposta rápida, como teclado e mouse.'], ['Controle', 'É para configurar o dispositivo quando ele é conectado.']], ['Áudio e vídeo precisam de ritmo constante, mesmo que se perca um dado.', 'A transferência isócrona reserva banda e não reenvia o que se perdeu.']]
+    [3, 'Qual tipo de transferência USB é usado para áudio e vídeo em tempo real?', 'Isócrona', [['Bulk (em massa)', 'É para grandes volumes sem urgência, como em pendrives e impressoras.'], ['Interrupção', 'É para poucos dados com resposta rápida, como teclado e mouse.'], ['Controle', 'É para configurar o dispositivo quando ele é conectado.']], ['Áudio e vídeo precisam de ritmo constante, mesmo que se perca um dado.', 'A transferência isócrona reserva banda e não reenvia o que se perdeu.']],
+    ce(2, 'Todo cabo USB com conector Tipo C transfere dados a pelo menos 5 Gbps.', false, ['Tipo C é o formato do conector, não a velocidade.', 'Há cabos Tipo C que são USB 2.0 e chegam a no máximo 480 Mbps.', 'A velocidade vem escrita na embalagem ou no próprio cabo.'], 'Formato é uma coisa, velocidade é outra.')
   ]
 };
 
@@ -237,7 +237,7 @@ const diagnostico = {
     ${tab(['Sintoma', 'Comece por'], [['Não dá sinal nenhum', 'Tomada, cabo, chave da fonte e a fonte'], ['Liga, bipa e não mostra imagem', 'RAM: reencaixar e testar um módulo por vez'], ['Desliga sozinho em uso pesado', 'Temperatura: cooler, poeira e pasta térmica'], ['Estalos e lentidão ao abrir arquivos', 'HD falhando: faça backup antes de tudo'], ['Hora errada', 'Bateria da placa-mãe'], ['Tela de erro do Windows depois de instalar algo', 'Driver ou programa recente: modo de segurança']])}
     <p>A famosa <b>tela azul</b> mudou de cor: no Windows 11, da versão 24H2 em diante, ela é <b>preta</b>. O que ajuda na busca é o <b>código de parada</b>, que continua escrito nela.</p>
     <h3>Ferramentas do Windows</h3>
-    <ul><li><code>chkdsk</code> verifica o disco e o sistema de arquivos.</li><li><code>sfc /scannow</code> verifica e repara arquivos do Windows.</li><li><b>Diagnóstico de Memória</b> (<code>mdsched</code>) testa a RAM.</li></ul>
+    <ul><li><code>chkdsk</code> verifica o disco e o sistema de arquivos. Sozinho, só mostra a situação; para corrigir, use <code>/f</code>.</li><li><code>sfc /scannow</code> verifica e repara arquivos do Windows.</li><li><b>Diagnóstico de Memória</b> (<code>mdsched</code>) testa a RAM.</li></ul>
     <p>Antes de abrir o gabinete, tire da tomada e descarregue a <b>eletricidade estática</b> (pulseira antiestática). Não abra a fonte: ela guarda tensão perigosa mesmo desligada.</p>`,
   banco: [
     [1, 'O computador não dá nenhum sinal ao apertar o botão. O que verificar primeiro?', 'Tomada, cabo de energia e chave da fonte', [['A versão do Windows', 'O PC nem chegou a ligar; o sistema ainda não importa.'], ['A pasta térmica do processador', 'Superaquecimento desliga o PC depois de ligado.'], ['Os setores do disco', 'Defeito no disco não impede o PC de acender.']], ['Comece pelo mais simples e barato.', 'Sem nenhum sinal, a suspeita é a energia: tomada, cabo, chave da fonte. Depois, a própria fonte.']],
@@ -261,14 +261,14 @@ const paralelo = {
     <p class="regra">Com pipeline ideal: ciclos = <b>etapas + instruções − 1</b>. Sem pipeline: etapas × instruções.</p>
     <p>O pipeline tropeça em conflitos, chamados <b>hazards</b>: uma instrução depende do resultado da outra (dados), um desvio muda o caminho (controle) ou duas querem a mesma peça (estrutural).</p>
     <h3>Ir além</h3>
-    <ul><li><b>Superescalar:</b> mais de um pipeline no mesmo núcleo.</li><li><b>Multicore:</b> vários núcleos no mesmo chip.</li><li><b>GPU:</b> milhares de núcleos simples, ótimos para repetir a mesma conta em muitos dados. Por isso serve para jogos e para inteligência artificial.</li></ul>
+    <ul><li><b>Superescalar:</b> mais de um pipeline no mesmo núcleo.</li><li><b>Multicore:</b> vários núcleos no mesmo chip.</li><li><b>GPU:</b> centenas ou milhares de núcleos simples, ótimos para repetir a mesma conta em muitos dados. Por isso serve para jogos e para inteligência artificial.</li></ul>
     <h3>Classificação de Flynn</h3>
     ${tab(['Sigla', 'Instruções', 'Dados', 'Exemplo'], [['SISD', 'Uma', 'Um', 'Processador antigo de um núcleo'], ['SIMD', 'Uma', 'Vários', 'Instruções vetoriais e a ideia por trás da GPU'], ['MISD', 'Várias', 'Um', 'Raro na prática'], ['MIMD', 'Várias', 'Vários', 'Processador multicore']])}
     <p><b>Lei de Amdahl:</b> a parte do programa que não pode ser dividida limita o ganho. Se 10% é sequencial, o programa nunca fica mais de 10 vezes mais rápido, com quantos núcleos for.</p>`,
   banco: [
     [1, 'O que o pipeline aumenta?', 'A quantidade de instruções concluídas por segundo', [['A velocidade de cada instrução isolada', 'Cada uma continua passando por todas as etapas.'], ['A capacidade da memória RAM', 'Pipeline é uma técnica interna do processador.'], ['O número de núcleos físicos do chip', 'O pipeline existe dentro de cada núcleo.']], ['Pense em uma linha de montagem: cada carro leva o mesmo tempo.', 'Mas saem mais carros por hora, porque vários são montados ao mesmo tempo.']],
     [2, 'Um processador com vários núcleos executando programas diferentes é classificado como', 'MIMD', [['SISD', 'É uma instrução e um dado por vez.'], ['SIMD', 'É a mesma instrução aplicada a vários dados.'], ['MISD', 'São várias instruções sobre o mesmo dado, algo raro.']], ['Vários núcleos: múltiplas instruções (MI).', 'Cada um com seus dados: múltiplos dados (MD).'], 'S = um, M = vários. I = instrução, D = dado.'],
-    [2, 'Por que a GPU é boa para inteligência artificial?', 'Porque repete a mesma conta em muitos dados ao mesmo tempo', [['Porque tem o clock muito maior do que o da CPU', 'O clock da GPU costuma ser menor.'], ['Porque guarda os dados mesmo sem energia', 'A memória da GPU é volátil.'], ['Porque substitui o sistema operacional do computador', 'Ela trabalha a pedido da CPU e do sistema.']], ['Treinar um modelo exige milhões de multiplicações parecidas.', 'A GPU tem milhares de núcleos simples que fazem isso em paralelo.']],
+    [2, 'Por que a GPU é boa para inteligência artificial?', 'Porque repete a mesma conta em muitos dados ao mesmo tempo', [['Porque tem o clock muito maior do que o da CPU', 'O clock da GPU costuma ser menor.'], ['Porque guarda os dados mesmo sem energia', 'A memória da GPU é volátil.'], ['Porque substitui o sistema operacional do computador', 'Ela trabalha a pedido da CPU e do sistema.']], ['Treinar um modelo exige milhões de multiplicações parecidas.', 'A GPU tem centenas ou milhares de núcleos simples que fazem isso em paralelo.']],
     ce(2, 'Dobrar o número de núcleos sempre dobra a velocidade do programa.', false, ['Só ganha a parte que pode ser dividida.', 'O trecho sequencial continua no mesmo ritmo. É a Lei de Amdahl.']),
     [3, 'Uma instrução precisa do resultado da anterior, que ainda não terminou. Que conflito de pipeline é esse?', 'De dados', [['De controle', 'Acontece com desvios, como o "se" de um programa.'], ['Estrutural', 'Acontece quando duas instruções disputam a mesma peça.'], ['De energia', 'Não é um tipo de conflito de pipeline.']], ['O que falta é um valor, ou seja, um dado.', 'O processador espera ou adianta o resultado internamente.']],
     [3, 'Metade de um programa não pode ser paralelizada. Qual é o ganho máximo com infinitos núcleos?', '2 vezes', [['Infinito', 'A parte sequencial nunca desaparece.'], ['50 vezes', 'Confundiu a porcentagem com o ganho.'], ['4 vezes', 'Mesmo zerando a metade paralela, sobra metade do tempo.']], ['Imagine um programa de 10 segundos: 5 sequenciais e 5 paralelos.', 'Com infinitos núcleos, a parte paralela tende a zero e restam 5 segundos.', '10 ÷ 5 = 2 vezes.']]
@@ -314,6 +314,7 @@ const storage = {
     ${tab(['', 'DAS', 'NAS', 'SAN'], [['Ligado a', 'Um PC', 'Rede comum', 'Rede só de discos'], ['Entrega', 'Blocos', 'Arquivos', 'Blocos'], ['Como se usa', 'USB, SATA, SAS', 'SMB, NFS', 'Fibre Channel, iSCSI'], ['Custo', 'Baixo', 'Médio', 'Alto'], ['Exemplo', 'HD externo', 'Pastas do escritório', 'Data center']])}
     <h3>Bloco ou arquivo?</h3>
     <p>No nível de <b>arquivo</b>, o aparelho já organiza as pastas e você pede "relatório.docx". No nível de <b>bloco</b>, o servidor recebe um "disco cru" e cria nele o próprio sistema de arquivos.</p>
+    <p>A tabela mostra o uso típico. Hoje, muitos NAS de empresa também entregam blocos, por iSCSI.</p>
     <p class="regra">Para lembrar a entrega: <b>B-A-B</b>. DAS = Bloco, NAS = Arquivo, SAN = Bloco.</p>
     <h3>Dentro da SAN</h3>
     <ul><li><b>Fibre Channel:</b> rede dedicada, muito rápida. O servidor usa uma placa chamada <b>HBA</b>.</li><li><b>iSCSI:</b> leva os comandos de disco pela rede TCP/IP comum. Sai mais barato.</li><li><b>LUN:</b> a "fatia" de armazenamento entregue a um servidor.</li><li><b>Zoneamento:</b> define quem enxerga quem, como uma VLAN da rede de discos.</li></ul>`,
@@ -370,5 +371,20 @@ const imagem = {
   }
 };
 
-TI.modulo({ n: 2, nome: 'Hardware', topicos: [cpu, paralelo, memoria, armazenamento, raid, storage, placa, es, portas, imagem, bios, diagnostico] });
+// Rodapé de cada assunto: nomes das fontes oficiais (os endereços estão no README)
+const FONTES = {
+  cpu: ['Intel, Hyper-Threading', 'Arm, conjunto de instruções A64', 'Microsoft, limites de memória do Windows'],
+  paralelo: ['Lawrence Livermore National Laboratory, computação paralela', 'AMD, CPU e GPU'],
+  memoria: ['Kingston, memória DDR5', 'Intel, história da EPROM', 'Computer History Museum, memórias ROM'],
+  armazenamento: ['SATA-IO, SATA 6Gb/s e M.2', 'Microsoft, defrag', 'Microsoft, TRIM (fsutil)', 'Microsoft, desempenho de armazenamento'],
+  raid: ['SNIA, níveis de RAID', 'Intel, volumes RAID', 'Dell, níveis de RAID'],
+  storage: ['IBM, NAS e SAN', 'Cisco, armazenamento e zoneamento'],
+  es: ['Microsoft, E/S programada e DMA'],
+  portas: ['USB-IF, velocidades do USB', 'Microsoft, transferências USB'],
+  imagem: ['Intel, monitores LCD e OLED', 'LG, resoluções HD, Full HD e 4K'],
+  bios: ['Microsoft, MBR e GPT', 'Microsoft, requisitos do Windows 11', 'Dell, bateria da CMOS'],
+  diagnostico: ['CompTIA, método de diagnóstico', 'Microsoft, códigos de parada', 'Microsoft, chkdsk e sfc', 'Dell, proteção contra eletricidade estática']
+};
+const comFontes = t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; return t; };
+TI.modulo({ n: 2, nome: 'Hardware', topicos: [cpu, paralelo, memoria, armazenamento, raid, storage, placa, es, portas, imagem, bios, diagnostico].map(comFontes) });
 }
