@@ -134,7 +134,7 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Lenovo, não abrir a fonte: https://download.lenovo.com/pccbbs/pubs/t490/html_en/en/Power_supply_statement.html
 - Corsair, perigo de abrir a fonte: https://www.corsair.com/br/en/explorer/diy-builder/power-supply-units/can-i-open-up-my-power-supply/
 
-### Módulo 3: Energia e Windows (pontos principais conferidos em 27/12/2026)
+### Módulo 3: Energia e Windows (conferido em 27 e 28/12/2026)
 - Inmetro, cartilha de plugues, tomadas e adaptadores: https://www.gov.br/inmetro/pt-br/assuntos/uninmetro/capacitacao-e-desenvolvimento/supermercados-na-medida-certa/cartilhas/pugues-tomadas-e-adaptadores
 - Siemens, catálogo de dispositivos DR: https://assets.new.siemens.com/siemens/assets/api/uuid:48701b57-34c5-4389-96f4-f86ba6a95dec/catalogo-dr.pdf
 - Schneider Electric Brasil, DR e DPS: https://blog.se.com/br/eletrica/2022/06/03/5-dispositivos-essenciais-para-seguranca-eletrica/
@@ -162,6 +162,45 @@ Os textos e as questões foram escritos para este app. Os fatos foram conferidos
 - Microsoft, DISM e SFC: https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors
 - Microsoft Learn, comandos do Windows (dir, cd, copy, xcopy, robocopy, rd, del, taskkill, shutdown, chkdsk, format, icacls, net user e outros): https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
 - Microsoft Learn, PowerShell 5.1 (políticas de execução, operadores, apelidos): https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1
+- Inmetro, Quadro Geral de Unidades de Medida: https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos-em-metrologia/quadro-geral-de-unidades-de-medida-no-brasil.pdf
+- ANEEL, tensões nominais por município: https://aneel.gov.br/tensoes-nominais
+- ANEEL, PRODIST Módulo 8, revisão de 2020 (qualidade da energia): https://www2.aneel.gov.br/cedoc/aren2020888_prodist_modulo_8_v11.pdf
+- CPFL, cartilha com as faixas de tensão da ANEEL: https://www.cpfl.com.br/sites/cpfl/files/2022-05/Cartilha%20-%20Processo%20Medi%C3%A7%C3%A3o%20Amostral%20Permanente%20ANEEL_2%C2%AA%20Edi%C3%A7%C3%A3o.pdf
+- CPFL, norma GED-13 (60 Hz, 220/127 V): https://sites.cpfl.com.br/documentos-tecnicos/GED-13.pdf
+- ABB, fusível e disjuntor: https://loja.br.abb.com/blog/post/fusivel-o-que-e-para-que-serve e https://loja.br.abb.com/blog/post/disjuntores-principais-tipos-usos
+- Seagate, conector SATA de energia (15 pinos) e de dados (7): https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/support-content/samsung/internal-products/spinpoint-m-series/en-us/100736114a.pdf
+- Lenovo, não abrir a fonte: https://download.lenovo.com/pccbbs/pubs/p520/html_en/en/Power_supply_assembly.html
+- Corsair, capacitores da fonte carregados: https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/how-to-power-cycle-a-pc/
+- Schneider Electric, impressora a laser no nobreak: https://www.se.com/uk/en/faqs/FA158812/
+- Microsoft Learn, entrar em domínio (edições): https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain
+- Microsoft Learn, Área de Trabalho Remota (edições): https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access
+- Microsoft, Política de Grupo e edição Home: https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/removable-devices-group-policy-troubleshooting-guidance
+- Microsoft Learn, partições em UEFI e GPT: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions
+- Microsoft Learn, Sysprep: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation
+- Suporte da Microsoft, acessibilidade: https://support.microsoft.com/en-us/windows/discover-windows-accessibility-features-8b1068e6-d3b8-4ba8-b027-133dd8911df9
+- Microsoft Learn, versão do Windows (winver): https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-version-search
+- Microsoft, The Old New Thing, mover ou copiar ao arrastar: https://devblogs.microsoft.com/oldnewthing/20041112-00/?p=37323
+- Microsoft Learn, Bibliotecas: https://learn.microsoft.com/en-us/windows/win32/shell/library-ovw
+- Microsoft Learn, convert: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc730863(v=ws.11)
+- Microsoft, voltar de NTFS para FAT32: https://support.microsoft.com/en-us/onedrive/install-onedrive-on-an-external-drive
+- Microsoft, zeros na formatação completa: https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/format-command-not-write-zeros-to-disk
+- Suporte da Microsoft, formatação rápida e completa: https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/disk-management-in-windows
+- Microsoft Learn, contas locais: https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts
+- Microsoft Learn, Windows Hello (PIN): https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq
+- Microsoft Learn, net localgroup: https://learn.microsoft.com/en-us/windows-server/administration/server-core/server-core-administer
+- Microsoft Learn, permissões de compartilhamento e NTFS: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc754178(v=ws.11)
+- Microsoft Learn, compartilhamento oculto com $: https://learn.microsoft.com/en-us/windows-server/storage/folder-redirection/deploy-folder-redirection
+- Microsoft Learn, SmartScreen: https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+- Microsoft Learn, Defender com outro antivírus: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility
+- Suporte da Microsoft, EFS não existe na edição Home: https://support.microsoft.com/en-us/windows/how-to-encrypt-a-file-or-folder-in-windows-10-1131805c-47b8-2e3e-a705-807e13c10da7
+- Microsoft Learn, calendário de atualizações e horário ativo: https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle e https://learn.microsoft.com/en-us/windows/deployment/update/waas-restart
+- Suporte da Microsoft, compartilhar impressora: https://support.microsoft.com/en-us/windows/hardware/printer/share-a-printer-as-a-network-printer
+- Suporte da Microsoft, perfis de rede: https://support.microsoft.com/en-us/windows/experience/connectivity-networking/essential-network-settings-and-tasks-in-windows
+- Microsoft Learn, tipos de início dos serviços: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config
+- Microsoft Learn, ferramentas .msc: https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core e https://learn.microsoft.com/en-us/windows-server/get-started/server-core-app-compatibility-feature-on-demand
+- Microsoft Learn, ambiente de recuperação (WinRE): https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference
+- Suporte da Microsoft, Histórico de Arquivos: https://support.microsoft.com/en-us/windows/backup-and-restore-with-file-history-7bf065bf-f1ea-0a78-c1cf-7dcf51cc8bfc
+- Microsoft Learn, recuperação do BitLocker: https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
 
 ### Módulo 4: Redes: fundamentos (fontes ligadas às aulas em 28/12/2026)
 - Cisco Networking Academy, curso gratuito Networking Basics (Conceitos Básicos de Redes): https://www.netacad.com/courses/networking-basics
