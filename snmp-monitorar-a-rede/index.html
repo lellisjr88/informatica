@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNMP: monitorar a rede | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="SNMP: monitorar a rede, passo a passo e grátis. Em um hospital, a enfermeira passa nos quartos de tempos em tempos e anota os sinais. E, se algo grave…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/snmp-monitorar-a-rede/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="SNMP: monitorar a rede | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="SNMP: monitorar a rede, passo a passo e grátis. Em um hospital, a enfermeira passa nos quartos de tempos em tempos e anota os sinais. E, se algo grave…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/snmp-monitorar-a-rede/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/" aria-current="page">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>SNMP: monitorar a rede</h2><p>Em um hospital, a enfermeira passa nos quartos de tempos em tempos e anota os sinais. E, se algo grave acontece, o paciente aperta a campainha. Uma rede com 200 equipamentos precisa das duas coisas. Quem faz isso é o <b>SNMP</b> (protocolo simples de gerenciamento de rede).</p>
+    <h3>Os personagens</h3>
+    <ul><li><b>Gerente:</b> o programa central, que pergunta, guarda e mostra tudo em um painel. Exemplos: Zabbix, Nagios, PRTG.</li><li><b>Agente:</b> o programa que roda <b>dentro</b> de cada equipamento: roteador, switch, impressora, servidor.</li><li><b>MIB:</b> a lista organizada do que pode ser consultado, como tempo de funcionamento, tráfego de cada porta e nível do toner.</li><li><b>OID:</b> o número que identifica cada item da MIB. O <code>1.3.6.1.2.1.1.3</code>, por exemplo, é o <b>sysUpTime</b>.</li></ul>
+    <p>Cuidado com o <b>sysUpTime</b>: ele conta o tempo desde que o <b>agente</b> (a parte de gerenciamento) foi iniciado. Se só o agente reiniciar, o contador volta a zero, mesmo com o equipamento ligado. Em computadores e servidores, o tempo da máquina é outro item, o <b>hrSystemUptime</b>.</p>
+    <h3>Perguntar ou ser avisado</h3>
+    <div class="rola"><table><thead><tr><th>Mensagem</th><th>O que faz</th></tr></thead><tbody><tr><td>Get</td><td>O gerente pede o valor de um item</td></tr><tr><td>GetNext</td><td>O gerente pede o próximo item da lista</td></tr><tr><td>Set</td><td>O gerente altera um valor no equipamento</td></tr><tr><td>Response</td><td>O agente responde a um pedido</td></tr><tr><td>Trap</td><td>O agente avisa um evento, sem esperar confirmação</td></tr><tr><td>Inform</td><td>Aviso de um evento, com confirmação de recebimento</td></tr></tbody></table></div>
+    <p class="regra">O gerente pergunta ao agente na porta <b>UDP 161</b>. Os avisos (Trap e Inform) chegam ao gerente na <b>UDP 162</b>.</p>
+    <h3>Trap ou Inform?</h3>
+    <p>O SNMP usa <b>UDP</b>, que é leve, mas não garante a entrega. Se uma <b>Trap</b> se perde, ninguém fica sabendo. O <b>Inform</b> resolve isso: quem recebe confirma, e, sem confirmação, o aviso é reenviado.</p>
+    <p>E, se o equipamento ficou <b>sem energia</b>, ele não consegue avisar nada. Por isso as consultas periódicas continuam necessárias.</p>
+    <h3>As versões</h3>
+    <div class="rola"><table><thead><tr><th>Versão</th><th>Segurança</th></tr></thead><tbody><tr><td>SNMPv1 e SNMPv2c</td><td>Uma senha simples, a <b>comunidade</b>, que viaja sem cifra. Quem captura o tráfego consegue ler.</td></tr><tr><td><b>SNMPv3</b></td><td>Usuário com autenticação e criptografia. É a recomendada.</td></tr></tbody></table></div>
+    <p>Muitos equipamentos saem de fábrica com as comunidades <code>public</code> (leitura) e <code>private</code> (alteração). Troque ou desative. No SNMPv3, prefira autenticação <b>SHA-2</b> e cifra <b>AES</b>; o MD5 ainda aparece, mas é antigo.</p>
+    <h3>Nem tudo pode ser alterado</h3>
+    <p>Cada item da MIB diz se é só de leitura ou se aceita alteração. O estado <b>desejado</b> de uma porta (<code>ifAdminStatus</code>) aceita Set: dá para desligar a porta de longe. Já o estado <b>real</b> (<code>ifOperStatus</code>) é só de leitura.</p>
+    <h3>Em resumo</h3>
+    <p>O gerente pergunta (161), o agente responde e também avisa (162). A MIB é a lista, o OID é o número de cada item. Para segurança, SNMPv3.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 3410, visão geral do SNMP; RFC 3416 e RFC 3417, mensagens e portas; RFC 3418 e RFC 2790, tempo de funcionamento; RFC 7860, SHA-2 no SNMPv3; RFC 3826, AES no SNMPv3; RFC 2863, itens das interfaces; IANA, registro de portas; CISA, proteção do SNMP.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

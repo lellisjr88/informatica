@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fibra óptica | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Fibra óptica, passo a passo e grátis. Na fibra óptica, os dados viajam como luz dentro de um fio de vidro (ou plástico) mais fino que um cabelo. A luz fica…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/fibra-optica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fibra óptica | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Fibra óptica, passo a passo e grátis. Na fibra óptica, os dados viajam como luz dentro de um fio de vidro (ou plástico) mais fino que um cabelo. A luz fica…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/fibra-optica/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/" aria-current="page">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Fibra óptica</h2><p>Na <b>fibra óptica</b>, os dados viajam como <b>luz</b> dentro de um fio de vidro (ou plástico) mais fino que um cabelo. A luz fica presa no <b>núcleo</b> porque a <b>casca</b> em volta a reflete de volta.</p>
+    <h3>Vantagens</h3>
+    <ul><li><b>Imune à interferência eletromagnética:</b> luz não sofre com motores, raios ou fios de energia ao lado.</li><li><b>Distâncias muito maiores</b> e velocidades altíssimas.</li><li><b>Mais segura:</b> é difícil "grampear" sem ser percebido, e ela não conduz eletricidade.</li></ul>
+    <p>As desvantagens são o custo do equipamento e a instalação, que exige ferramentas e cuidado: a fibra não aceita dobras fechadas.</p>
+    <h3>Multimodo e monomodo</h3>
+    <div class="rola"><table><thead><tr><th></th><th>Multimodo</th><th>Monomodo</th></tr></thead><tbody><tr><td>Núcleo</td><td>Mais grosso: 50 µm (ou 62,5 µm, nas instalações antigas), com casca de 125 µm</td><td>Muito mais fino: 9 a 10 µm</td></tr><tr><td>A luz</td><td>Vários caminhos (modos) ao mesmo tempo</td><td>Um caminho só</td></tr><tr><td>Comprimento de onda</td><td>850 nm e 1.300 nm</td><td>1.310 nm e 1.550 nm</td></tr><tr><td>Distância</td><td>Curta: dentro de prédios e data centers</td><td>Longa: operadoras, cidades, cabos submarinos</td></tr><tr><td>Exemplo</td><td>1000BASE-SX: até 550 m com núcleo de 50 µm; até 275 m com 62,5 µm</td><td>Enlaces de dezenas de quilômetros</td></tr></tbody></table></div>
+    <p class="regra"><b>Multi</b>modo: <b>muitos</b> caminhos, <b>menor</b> distância. <b>Mono</b>modo: <b>um</b> caminho, <b>maior</b> distância.</p>
+    <p>Na multimodo, os vários caminhos chegam em tempos diferentes e "espalham" o sinal (dispersão modal). Por isso ela alcança menos. A monomodo elimina esse problema.</p>
+    <h3>Conectores e padrões</h3>
+    <p>Conectores comuns: <b>LC</b> (pequeno, muito usado em módulos SFP), <b>SC</b> (quadrado, de encaixe) e <b>ST</b> (redondo, de baioneta: encaixa e gira). O pino que segura a fibra tem 1,25 mm no LC, metade dos 2,5 mm do SC e do ST. Na Ethernet, o <b>F</b> ou as letras <b>S</b> e <b>L</b> no nome indicam fibra: 1000BASE-<b>S</b>X usa onda curta em multimodo; 1000BASE-<b>L</b>X usa onda longa.</p><p class="fontes"><b>Fontes oficiais:</b> ITU-T G.651.1, fibra multimodo; ITU-T G Suplemento 42, guia das fibras; Cisco, FDDI (fibra multimodo e monomodo); Cisco, distâncias dos módulos SFP; The Fiber Optic Association, conectores ópticos.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

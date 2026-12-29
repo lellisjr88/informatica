@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domínios de colisão e broadcast | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Domínios de colisão e broadcast, passo a passo e grátis. Contar domínios mostra onde pode haver colisão e até onde um broadcast chega. Primeiro, as…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/dominios-de-colisao-e-broadcast/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Domínios de colisão e broadcast | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Domínios de colisão e broadcast, passo a passo e grátis. Contar domínios mostra onde pode haver colisão e até onde um broadcast chega. Primeiro, as…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/dominios-de-colisao-e-broadcast/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/" aria-current="page">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Domínios de colisão e broadcast</h2><p>Contar domínios mostra onde pode haver colisão e até onde um broadcast chega. Primeiro, as definições:</p>
+    <ul><li><b>Domínio de colisão:</b> o trecho em que dois equipamentos que transmitem ao mesmo tempo causam colisão. Todos dividem o mesmo meio.</li><li><b>Domínio de broadcast:</b> o trecho alcançado por um broadcast, como uma mensagem para <code>FF-FF-FF-FF-FF-FF</code>.</li></ul>
+    <div class="rola"><table><thead><tr><th>Equipamento</th><th>Domínios de colisão</th><th>Domínios de broadcast</th></tr></thead><tbody><tr><td>Hub</td><td><b>Não divide</b>: tudo nele é 1 domínio</td><td>Não divide</td></tr><tr><td>Switch</td><td><b>Divide</b>: cada porta é 1 domínio</td><td>Não divide (sem VLAN)</td></tr><tr><td>Roteador</td><td>Divide: cada interface</td><td><b>Divide</b>: cada interface é 1 domínio</td></tr></tbody></table></div>
+    <p class="regra">Switch quebra <b>colisão</b>. Roteador quebra <b>broadcast</b> (e colisão também). Hub não quebra nada.</p>
+    <h3>Como contar</h3>
+    <ol><li><b>Broadcast:</b> conte as interfaces usadas do roteador. Sem roteador, é 1.</li><li><b>Colisão:</b> em cada switch, conte as portas usadas, inclusive a que vai ao roteador ou a outro equipamento. Um hub inteiro, com seus computadores, vale 1.</li></ol>
+    <p>Exemplo: um roteador com duas redes. Na primeira, um switch com 4 computadores; na segunda, um hub com 3. Colisão: (4 + 1) + 1 = <b>6</b>. Broadcast: <b>2</b>.</p>
+    <p>As VLANs, vistas mais adiante, permitem que um switch também separe domínios de broadcast.</p><p class="fontes"><b>Fontes oficiais:</b> Cisco, Ethernet (domínio de colisão); Cisco, comutação em LAN; RFC 8386, alcance do broadcast.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

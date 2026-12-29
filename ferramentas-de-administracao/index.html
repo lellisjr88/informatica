@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferramentas de administração | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Ferramentas de administração, passo a passo e grátis. Abra qualquer uma com Win + R e o comando: O gpedit.msc não faz parte da edição Home. Um serviço pode…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/ferramentas-de-administracao/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ferramentas de administração | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Ferramentas de administração, passo a passo e grátis. Abra qualquer uma com Win + R e o comando: O gpedit.msc não faz parte da edição Home. Um serviço pode…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/ferramentas-de-administracao/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/" aria-current="page">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Ferramentas de administração</h2><p>Abra qualquer uma com <code>Win + R</code> e o comando:</p>
+    <div class="rola"><table><thead><tr><th>Comando</th><th>Ferramenta</th><th>Serve para</th></tr></thead><tbody><tr><td><code>devmgmt.msc</code></td><td>Gerenciador de Dispositivos</td><td>Ver e atualizar drivers</td></tr><tr><td><code>diskmgmt.msc</code></td><td>Gerenciamento de Disco</td><td>Criar partições e trocar a letra da unidade</td></tr><tr><td><code>services.msc</code></td><td>Serviços</td><td>Iniciar, parar e configurar serviços</td></tr><tr><td><code>eventvwr.msc</code></td><td>Visualizador de Eventos</td><td>Ler os registros de erros e avisos</td></tr><tr><td><code>taskschd.msc</code></td><td>Agendador de Tarefas</td><td>Executar algo em horário marcado</td></tr><tr><td><code>regedit</code></td><td>Editor do Registro</td><td>Alterar chaves e valores do Registro</td></tr><tr><td><code>msconfig</code></td><td>Configuração do Sistema</td><td>Ajustar as opções de inicialização</td></tr><tr><td><code>taskmgr</code></td><td>Gerenciador de Tarefas</td><td>Ver o consumo e encerrar programas travados</td></tr><tr><td><code>gpedit.msc</code></td><td>Editor de Política de Grupo Local</td><td>Impor regras ao computador e aos usuários</td></tr></tbody></table></div>
+    <p>O <code>gpedit.msc</code> não faz parte da edição Home.</p>
+    <h3>Programa, processo e serviço</h3>
+    <ul><li><b>Programa:</b> o arquivo parado no disco.</li><li><b>Processo:</b> o programa em execução, com memória própria e um número, o <b>PID</b>.</li><li><b>Serviço:</b> roda em segundo plano, mesmo sem ninguém conectado. Exemplo: o spooler, que cuida da fila de impressão.</li></ul>
+    <p>Um serviço pode iniciar de modo <b>Automático</b>, <b>Automático (atraso)</b>, <b>Manual</b> ou ficar <b>Desativado</b>.</p>
+    <h3>Registro do Windows</h3>
+    <p>É o banco de dados de configurações do sistema e dos programas.</p>
+    <div class="rola"><table><thead><tr><th>Chave raiz</th><th>Guarda</th></tr></thead><tbody><tr><td>HKLM (LOCAL_MACHINE)</td><td>Ajustes do computador, para todos</td></tr><tr><td>HKCU (CURRENT_USER)</td><td>Ajustes do usuário conectado</td></tr><tr><td>HKCR (CLASSES_ROOT)</td><td>Associação entre extensões e programas</td></tr><tr><td>HKU (USERS)</td><td>Perfis de usuários carregados</td></tr><tr><td>HKCC (CURRENT_CONFIG)</td><td>Perfil de hardware atual</td></tr></tbody></table></div>
+    <p class="regra">Antes de mexer no Registro, <b>exporte a chave</b>. Um valor errado pode impedir o Windows de iniciar.</p>
+    <h3>Mais três atalhos úteis</h3>
+    <ul><li><code>compmgmt.msc</code> reúne discos, serviços, eventos e dispositivos em uma só janela.</li><li><code>msinfo32</code> mostra um inventário do hardware e do sistema.</li><li><code>control</code> abre o Painel de Controle.</li></ul>
+    <p>Serviço <b>Manual</b> inicia quando alguém ou algum programa pede. <b>Desativado</b> não inicia de jeito nenhum, até você mudar o tipo.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, Registro do Windows; Microsoft, processos; Microsoft, serviços; Microsoft, tipos de início dos serviços; Microsoft, ferramentas .msc.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portas lógicas | Fundamentos da computação | ELNY Informática</title>
+<meta name="description" content="Portas lógicas, passo a passo e grátis. Por dentro do processador há bilhões de transistores, que são chaves minúsculas de liga e desliga. Combinados, eles…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/portas-logicas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Portas lógicas | Fundamentos da computação | ELNY Informática">
+<meta property="og:description" content="Portas lógicas, passo a passo e grátis. Por dentro do processador há bilhões de transistores, que são chaves minúsculas de liga e desliga. Combinados, eles…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/portas-logicas/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Fundamentos da computação</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/como-o-computador-funciona/">1. Como o computador funciona</a><a href="/informatica/geracoes-e-tipos-de-computador/">2. Gerações e tipos de computador</a><a href="/informatica/software-e-licencas/">3. Software e licenças</a><a href="/informatica/bits-bytes-e-unidades/">4. Bits, bytes e unidades</a><a href="/informatica/binario-e-hexadecimal/">5. Binário e hexadecimal</a><a href="/informatica/texto-negativos-e-soma-binaria/">6. Texto, negativos e soma binária</a><a href="/informatica/portas-logicas/" aria-current="page">7. Portas lógicas</a><a href="/informatica/compilador-e-interpretador/">8. Do código ao programa</a></div></section><section class="card texto" id="texto"><h2>Portas lógicas</h2><p>Por dentro do processador há bilhões de <b>transistores</b>, que são chaves minúsculas de liga e desliga. Combinados, eles formam circuitos que tomam decisões simples: as <b>portas lógicas</b>. Elas recebem 0 ou 1 e devolvem 0 ou 1.</p>
+    <div class="rola"><table><thead><tr><th>A</th><th>B</th><th>AND (E)</th><th>OR (OU)</th><th>XOR</th><th>NAND</th><th>NOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+    <ul><li><b>AND:</b> as duas precisam ser 1. Como duas chaves para abrir um cofre.</li><li><b>OR:</b> basta uma ser 1. Como duas portas para a mesma sala.</li><li><b>NOT:</b> tem uma entrada só e inverte: 0 vira 1, 1 vira 0.</li><li><b>XOR:</b> dá 1 quando as entradas são diferentes. Como dois interruptores para a mesma lâmpada.</li></ul>
+    <p class="regra">O "N" na frente significa <b>não</b>: NAND é a AND invertida, NOR é a OR invertida.</p>
+    <p>Com XOR e AND já se faz uma soma: a XOR dá o dígito e a AND dá o "vai um". Esse circuito se chama <b>meio somador</b>. E só com portas NAND é possível montar qualquer outra porta.</p><p class="fontes"><b>Fontes oficiais:</b> Apple, número de transistores do chip M4.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

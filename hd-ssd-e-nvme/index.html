@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HD, SSD e NVMe | Hardware | ELNY Informática</title>
+<meta name="description" content="HD, SSD e NVMe, passo a passo e grátis. O HD é dividido em trilhas (círculos), setores (pedaços da trilha) e cilindros (a mesma trilha em todos os pratos). A…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/hd-ssd-e-nvme/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="HD, SSD e NVMe | Hardware | ELNY Informática">
+<meta property="og:description" content="HD, SSD e NVMe, passo a passo e grátis. O HD é dividido em trilhas (círculos), setores (pedaços da trilha) e cilindros (a mesma trilha em todos os pratos). A…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/hd-ssd-e-nvme/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/" aria-current="page">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>HD, SSD e NVMe</h2><div class="rola"><table><thead><tr><th></th><th>HD</th><th>SSD</th></tr></thead><tbody><tr><td>Como grava</td><td>Magnetismo, em pratos que giram</td><td>Eletricidade, em memória flash</td></tr><tr><td>Partes móveis</td><td>Sim (pratos e cabeça de leitura)</td><td>Não</td></tr><tr><td>Velocidade</td><td>Menor</td><td>Muito maior</td></tr><tr><td>Queda ou impacto</td><td>Sensível</td><td>Resiste melhor</td></tr><tr><td>Custo por GB</td><td>Menor</td><td>Maior</td></tr></tbody></table></div>
+    <p>O HD é dividido em <b>trilhas</b> (círculos), <b>setores</b> (pedaços da trilha) e <b>cilindros</b> (a mesma trilha em todos os pratos). A rotação é medida em <b>RPM</b>, medida que não existe em SSD.</p>
+    <h3>Três nomes que confundem</h3>
+    <ul><li><b>M.2</b> é o <b>formato</b> da plaquinha. Um SSD M.2 pode ser SATA ou NVMe.</li><li><b>PCIe</b> é o <b>caminho</b> por onde os dados passam.</li><li><b>NVMe</b> é o <b>protocolo</b>, a língua criada para SSDs em PCIe.</li></ul>
+    <p class="regra">Pela interface <b>SATA III</b> passam até 6 Gb/s, no máximo 600 MB/s (na prática, um pouco menos). Um SSD <b>NVMe</b> chega a milhares de MB/s.</p>
+    <h3>Manutenção</h3>
+    <ul><li><b>Desfragmentar</b> ajuda o HD, porque junta os pedaços dos arquivos. No SSD, não desfragmente por conta própria: a Microsoft avisa que isso pode reduzir a vida útil e o desempenho.</li><li><b>Otimizar Unidades</b>, do Windows, já cuida disso sozinho e escolhe o tratamento de cada tipo de disco. No SSD, o principal é reenviar o TRIM. Deixe ligado.</li><li><b>TRIM</b> avisa o SSD quais blocos estão livres e mantém o desempenho.</li><li><b>S.M.A.R.T.</b> é o disco vigiando a si mesmo para prever uma falha. Apareceu o aviso? Copie os dados na hora. Mas nem toda falha dá aviso: o backup continua necessário.</li></ul><p class="fontes"><b>Fontes oficiais:</b> SATA-IO, SATA 6Gb/s e M.2; Microsoft, defrag; Microsoft, TRIM (fsutil); Microsoft, desempenho de armazenamento; Seagate, S.M.A.R.T..</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

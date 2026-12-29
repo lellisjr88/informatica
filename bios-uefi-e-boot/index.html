@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIOS, UEFI e boot | Hardware | ELNY Informática</title>
+<meta name="description" content="BIOS, UEFI e boot, passo a passo e grátis. Ao ligar o PC, a RAM está vazia. Quem dá os primeiros passos é o firmware da placa-mãe: a BIOS, nos PCs antigos…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/bios-uefi-e-boot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="BIOS, UEFI e boot | Hardware | ELNY Informática">
+<meta property="og:description" content="BIOS, UEFI e boot, passo a passo e grátis. Ao ligar o PC, a RAM está vazia. Quem dá os primeiros passos é o firmware da placa-mãe: a BIOS, nos PCs antigos…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/bios-uefi-e-boot/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/" aria-current="page">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>BIOS, UEFI e boot</h2><p>Ao ligar o PC, a RAM está vazia. Quem dá os primeiros passos é o <b>firmware</b> da placa-mãe: a BIOS, nos PCs antigos, ou a UEFI, nos atuais.</p>
+    <div class="rola"><table><thead><tr><th>Nome</th><th>O que é</th><th>Onde fica</th></tr></thead><tbody><tr><td>BIOS/UEFI</td><td>O programa que inicia o PC</td><td>Chip flash da placa-mãe</td></tr><tr><td>POST</td><td>O autoteste ao ligar</td><td>Faz parte do firmware</td></tr><tr><td>Setup</td><td>A tela de configuração</td><td>Faz parte do firmware</td></tr><tr><td>CMOS</td><td>As configurações salvas (hora, ordem de boot)</td><td>Memória mantida por bateria</td></tr></tbody></table></div>
+    <p class="regra">Se a bateria acaba, perdem-se a <b>hora e as configurações</b>. O programa da BIOS/UEFI <b>não</b> se perde.</p>
+    <h3>BIOS e UEFI</h3>
+    <div class="rola"><table><thead><tr><th></th><th>BIOS antiga</th><th>UEFI</th></tr></thead><tbody><tr><td>Tela</td><td>Texto e teclado</td><td>Gráfica, aceita mouse</td></tr><tr><td>Partição do disco de boot</td><td>MBR</td><td>GPT</td></tr><tr><td>Secure Boot</td><td>Não tem</td><td>Tem</td></tr></tbody></table></div>
+    <h3>MBR e GPT</h3>
+    <div class="rola"><table><thead><tr><th></th><th>MBR</th><th>GPT</th></tr></thead><tbody><tr><td>Partições</td><td>Até 4 primárias</td><td>Até 128 no Windows</td></tr><tr><td>Tamanho</td><td>Até 2 TB</td><td>Bem acima de 2 TB</td></tr><tr><td>Cópia da tabela</td><td>Não</td><td>Sim</td></tr></tbody></table></div>
+    <p><b>Secure Boot</b> só deixa iniciar carregadores com assinatura digital confiável. <b>TPM</b> cria e guarda chaves de criptografia e é usado pelo BitLocker. Pode ser um chip na placa-mãe ou vir dentro do processador, e às vezes chega desligado: ative no setup. O Windows 11 exige UEFI compatível com Secure Boot e TPM 2.0.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, MBR e GPT; Microsoft, Secure Boot; Microsoft, TPM; Microsoft, requisitos do Windows 11; Dell, bateria da CMOS.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

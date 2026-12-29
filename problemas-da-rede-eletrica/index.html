@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problemas da rede elétrica | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Problemas da rede elétrica, passo a passo e grátis. No Brasil, a tomada entrega em geral 127 V ou 220 V, conforme a cidade, a 60 Hz. A tensão pode oscilar um…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/problemas-da-rede-eletrica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Problemas da rede elétrica | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Problemas da rede elétrica, passo a passo e grátis. No Brasil, a tomada entrega em geral 127 V ou 220 V, conforme a cidade, a 60 Hz. A tensão pode oscilar um…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/problemas-da-rede-eletrica/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/" aria-current="page">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Problemas da rede elétrica</h2><p>No Brasil, a tomada entrega em geral 127 V ou 220 V, conforme a cidade, a 60 Hz. A tensão pode oscilar um pouco, dentro da faixa que a ANEEL considera adequada. Fora dela, há problema. Para dar nome ao problema, faça duas perguntas: a tensão <b>subiu ou caiu</b>? Foi <b>rápido ou demorado</b>?</p>
+    <div class="rola"><table><thead><tr><th>Problema</th><th>O que ocorre</th><th>Efeito no computador</th></tr></thead><tbody><tr><td>Blackout</td><td>A energia acaba</td><td>Desliga na hora; perde o que não foi salvo</td></tr><tr><td>Sag (afundamento)</td><td>Tensão cai por até 1 minuto</td><td>Reinicia ou trava</td></tr><tr><td>Subtensão (brownout)</td><td>Tensão baixa por muito tempo</td><td>Instabilidade e esforço da fonte</td></tr><tr><td>Swell (elevação)</td><td>Tensão sobe por até 1 minuto</td><td>Aquece e desgasta</td></tr><tr><td>Surto (spike)</td><td>Tensão dispara em um pico curtíssimo</td><td>Queima fonte, placa-mãe e modem</td></tr><tr><td>Ruído (EMI/RFI)</td><td>Interferência sobre a onda</td><td>Falhas aleatórias</td></tr><tr><td>Harmônicas</td><td>A onda perde o formato</td><td>Aquece transformadores e o fio neutro</td></tr></tbody></table></div>
+    <p class="regra"><b>Raio</b> causa surto. <b>Motor grande ligando</b> causa afundamento. <b>Rede sobrecarregada</b> causa subtensão.</p>
+    <p><b>Brownout</b> é o nome antigo da subtensão. O termo técnico atual é <b>subtensão</b>, mas os dois ainda aparecem.</p>
+    <h3>Proteção em camadas</h3>
+    <ul class="fluxo"><li>DPS<small>no quadro, segura o surto maior</small></li><li>Filtro ou nobreak<small>perto do aparelho</small></li><li>Backup<small>protege os dados</small></li></ul>
+    <p>Nem toda régua de tomadas é filtro de linha: muitas são só extensões. O filtro de verdade tem <b>varistor</b>, que absorve surtos e se desgasta com o tempo.</p><p class="fontes"><b>Fontes oficiais:</b> Schneider Electric, os sete problemas de energia; ANEEL, qualidade da energia (PRODIST); CPFL, fornecimento de energia.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

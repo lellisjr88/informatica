@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTFS, FAT32 e exFAT | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="NTFS, FAT32 e exFAT, passo a passo e grátis. O sistema de arquivos é o jeito de organizar os dados no disco: onde cada arquivo começa, o tamanho, o nome e…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/ntfs-fat32-e-exfat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="NTFS, FAT32 e exFAT | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="NTFS, FAT32 e exFAT, passo a passo e grátis. O sistema de arquivos é o jeito de organizar os dados no disco: onde cada arquivo começa, o tamanho, o nome e…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/ntfs-fat32-e-exfat/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/" aria-current="page">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>NTFS, FAT32 e exFAT</h2><p>O <b>sistema de arquivos</b> é o jeito de organizar os dados no disco: onde cada arquivo começa, o tamanho, o nome e quem pode abrir. Ele é escolhido ao <b>formatar</b>.</p>
+    <div class="rola"><table><thead><tr><th></th><th>FAT32</th><th>exFAT</th><th>NTFS</th></tr></thead><tbody><tr><td>Maior arquivo</td><td>4 GB</td><td>Enorme</td><td>Enorme</td></tr><tr><td>Permissões por usuário</td><td>Não</td><td>Não</td><td>Sim</td></tr><tr><td>Journaling (registro de mudanças)</td><td>Não</td><td>Não</td><td>Sim</td></tr><tr><td>Funciona em outros aparelhos</td><td>Quase todos</td><td>A maioria dos atuais</td><td>Limitado fora do Windows</td></tr><tr><td>Melhor para</td><td>Aparelhos antigos</td><td>Pendrive e cartão</td><td>Disco do Windows</td></tr></tbody></table></div>
+    <p class="regra">Pendrive com espaço livre recusou um arquivo de 5 GB? Ele está em <b>FAT32</b>.</p>
+    <h3>O que o NTFS oferece</h3>
+    <ul><li><b>Permissões (ACL):</b> quem lê, altera ou controla cada arquivo.</li><li><b>Journaling:</b> anota as mudanças e se recupera melhor de quedas de energia.</li><li><b>Compactação, cotas de disco e EFS</b> (criptografia por arquivo).</li><li><b>Clusters</b> de 4 KB por padrão, na maioria dos discos.</li></ul>
+    <h3>Formatar e particionar</h3>
+    <ul><li><b>Partição:</b> divisão do disco. Cada uma pode ter o seu sistema de arquivos.</li><li><b>Formatação rápida:</b> refaz o índice, sem verificar o disco nem apagar os dados de verdade.</li><li><b>Formatação completa:</b> também procura setores defeituosos e grava zeros no volume inteiro. Demora mais.</li></ul>
+    <p>Para passar de FAT32 a NTFS sem apagar os dados, existe <code>convert E: /fs:ntfs</code>. O caminho de volta exige formatar.</p>
+    <p><b>ReFS</b> é outro sistema da Microsoft, voltado a servidores e grandes volumes. No NTFS, um mesmo arquivo não pode usar <b>compactação e EFS</b> ao mesmo tempo.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, comparação de sistemas de arquivos; Microsoft, NTFS; Microsoft, ReFS; Microsoft, EFS; Microsoft, convert; Microsoft, format.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

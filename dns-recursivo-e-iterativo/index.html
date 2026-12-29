@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS: recursiva e iterativa | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="DNS: recursiva e iterativa, passo a passo e grátis. Você pede ao colega o telefone de um cliente. Ele pode reagir de dois jeitos: O primeiro jeito é a…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/dns-recursivo-e-iterativo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="DNS: recursiva e iterativa | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="DNS: recursiva e iterativa, passo a passo e grátis. Você pede ao colega o telefone de um cliente. Ele pode reagir de dois jeitos: O primeiro jeito é a…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/dns-recursivo-e-iterativo/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/" aria-current="page">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>DNS: recursiva e iterativa</h2><p>Você pede ao colega o telefone de um cliente. Ele pode reagir de dois jeitos:</p>
+    <ul><li>"<b>Deixa comigo.</b>" Ele sai perguntando e volta com o número. Você perguntou uma vez só.</li><li>"<b>Não sei, mas pergunte à Ana.</b>" Quem continua a busca é você.</li></ul>
+    <p>O primeiro jeito é a consulta <b>recursiva</b>. O segundo é a <b>iterativa</b>. O DNS usa os dois, um depois do outro.</p>
+    <div class="rola"><table><thead><tr><th></th><th>Recursiva</th><th>Iterativa</th></tr></thead><tbody><tr><td>O que se pede</td><td>"Traga a resposta final"</td><td>"Diga o que você sabe"</td></tr><tr><td>O que volta</td><td>O IP ou um erro</td><td>O IP ou uma <b>indicação</b> de outro servidor</td></tr><tr><td>Quem faz o trabalho</td><td>O servidor consultado</td><td>Quem perguntou</td></tr><tr><td>Onde acontece</td><td>Do seu computador ao resolvedor</td><td>Do resolvedor à raiz, ao .br e ao autoritativo</td></tr></tbody></table></div>
+    <p class="regra"><b>Recursiva:</b> "resolva para mim". <b>Iterativa:</b> "me diga para quem perguntar". O nome é <b>iterativa</b>, de repetir, e não "interativa".</p>
+    <h3>Quem é quem</h3>
+    <ul><li><b>Cliente DNS:</b> a parte do sistema que pergunta. Sozinha, ela não percorre o caminho: depende do resolvedor.</li><li><b>Resolvedor recursivo:</b> o servidor DNS do provedor, da empresa ou um público. Faz a busca e guarda o resultado.</li><li><b>Servidor raiz:</b> não sabe o IP do site, mas sabe quem cuida do <code>.br</code>, do <code>.com</code> e dos demais.</li><li><b>Servidor do .br:</b> sabe quem cuida de <code>exemplo.com.br</code>.</li><li><b>Servidor autoritativo:</b> tem os registros do domínio. É ele que dá a resposta oficial.</li></ul>
+    <h3>O nome é lido de trás para a frente</h3>
+    <p>Em <code>www.exemplo.com.br</code>, a busca começa pela raiz, passa pelo <code>.br</code>, chega a <code>exemplo.com.br</code> e só então encontra o <code>www</code>.</p>
+    <h3>A cache encurta o caminho</h3>
+    <p>O resolvedor guarda cada resposta pelo tempo do <b>TTL</b>. Se outra pessoa pedir o mesmo nome, ele responde na hora. Por isso a raiz é pouco consultada. Quando o <code>nslookup</code> avisa "resposta não autoritativa", a resposta veio de um servidor como esse, e não do dono do domínio. Ela não está errada.</p>
+    <h3>Dois detalhes</h3>
+    <ul><li><b>São 13 servidores raiz?</b> São 13 <b>identidades</b>, de A a M. Por trás delas há mais de mil máquinas espalhadas pelo mundo.</li><li><b>Resposta grande demais para o UDP:</b> ela vem marcada como cortada, e o cliente pergunta de novo por <b>TCP</b>, também na porta 53.</li></ul>
+    <h3>Em resumo</h3>
+    <p>O computador faz uma pergunta recursiva ao resolvedor. O resolvedor faz perguntas iterativas à raiz, ao .br e ao autoritativo. A resposta fica em cache até o TTL acabar.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 9499, termos do DNS; RFC 7766, DNS sobre TCP; Root Server Operators, servidores raiz.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

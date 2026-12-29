@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do código ao programa | Fundamentos da computação | ELNY Informática</title>
+<meta name="description" content="Do código ao programa, passo a passo e grátis. O processador só entende linguagem de máquina: números em binário. Como ninguém quer escrever assim, usamos…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/compilador-e-interpretador/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Do código ao programa | Fundamentos da computação | ELNY Informática">
+<meta property="og:description" content="Do código ao programa, passo a passo e grátis. O processador só entende linguagem de máquina: números em binário. Como ninguém quer escrever assim, usamos…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/compilador-e-interpretador/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Fundamentos da computação</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/como-o-computador-funciona/">1. Como o computador funciona</a><a href="/informatica/geracoes-e-tipos-de-computador/">2. Gerações e tipos de computador</a><a href="/informatica/software-e-licencas/">3. Software e licenças</a><a href="/informatica/bits-bytes-e-unidades/">4. Bits, bytes e unidades</a><a href="/informatica/binario-e-hexadecimal/">5. Binário e hexadecimal</a><a href="/informatica/texto-negativos-e-soma-binaria/">6. Texto, negativos e soma binária</a><a href="/informatica/portas-logicas/">7. Portas lógicas</a><a href="/informatica/compilador-e-interpretador/" aria-current="page">8. Do código ao programa</a></div></section><section class="card texto" id="texto"><h2>Do código ao programa</h2><p>O processador só entende <b>linguagem de máquina</b>: números em binário. Como ninguém quer escrever assim, usamos linguagens mais fáceis e um <b>tradutor</b>.</p>
+    <ul><li><b>Alto nível:</b> perto da nossa língua e independente do processador. Python, Java, C.</li><li><b>Baixo nível:</b> perto da máquina. O <b>Assembly</b> usa apelidos como MOV e ADD, e muda conforme o processador.</li></ul>
+    <div class="rola"><table><thead><tr><th>Tradutor</th><th>Como trabalha</th><th>Compare com</th></tr></thead><tbody><tr><td>Compilador</td><td>Traduz o código antes de executar e gera um arquivo</td><td>Traduzir um livro e entregar pronto</td></tr><tr><td>Interpretador</td><td>Traduz e executa aos poucos, na hora</td><td>Um intérprete ao vivo</td></tr><tr><td>Montador (assembler)</td><td>Traduz Assembly para linguagem de máquina</td><td>Trocar cada apelido pelo seu código</td></tr></tbody></table></div>
+    <h3>O caminho do programa compilado</h3>
+    <ul class="fluxo"><li>Código-fonte<small>o que você escreve</small></li><li>Compilador<small>traduz</small></li><li>Código-objeto<small>.o ou .obj</small></li><li>Ligador<small>junta com as bibliotecas</small></li><li>Executável<small>.exe</small></li></ul>
+    <p>Por dentro, o compilador faz três verificações: <b>léxica</b> (as palavras existem?), <b>sintática</b> (a frase está bem montada?) e <b>semântica</b> (faz sentido?). Somar um número com um texto, em muitas linguagens, é erro semântico.</p>
+    <p class="regra"><b>Java</b> mistura os dois: compila para <b>bytecode</b>, que roda na máquina virtual (JVM). Por isso o mesmo programa funciona em sistemas diferentes.</p>
+    <p>A divisão nem sempre é rígida. O <b>Python</b> é chamado de interpretado porque você roda o código-fonte direto, sem criar um executável. Mas, por dentro, ele também compila para um bytecode próprio antes de executar.</p><p class="fontes"><b>Fontes oficiais:</b> Oracle, especificação da máquina virtual Java; GNU, compilador GCC e montador as; Microsoft, ligador (linker); Python, glossário oficial.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrada, saída e interrupções | Hardware | ELNY Informática</title>
+<meta name="description" content="Entrada, saída e interrupções, passo a passo e grátis. O teclado é milhões de vezes mais lento que o processador. Como os dois conversam sem que a CPU fique…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/entrada-saida-e-interrupcoes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Entrada, saída e interrupções | Hardware | ELNY Informática">
+<meta property="og:description" content="Entrada, saída e interrupções, passo a passo e grátis. O teclado é milhões de vezes mais lento que o processador. Como os dois conversam sem que a CPU fique…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/entrada-saida-e-interrupcoes/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/" aria-current="page">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>Entrada, saída e interrupções</h2><p>O teclado é milhões de vezes mais lento que o processador. Como os dois conversam sem que a CPU fique parada esperando? Há três jeitos:</p>
+    <div class="rola"><table><thead><tr><th>Técnica</th><th>Quem faz o trabalho</th><th>Compare com</th></tr></thead><tbody><tr><td>E/S programada</td><td>A CPU fica perguntando "já acabou?"</td><td>Olhar o forno a cada minuto</td></tr><tr><td>Interrupção</td><td>O dispositivo avisa quando está pronto</td><td>Deixar o forno apitar</td></tr><tr><td>DMA</td><td>Um controlador leva os dados direto para a memória e avisa no fim</td><td>Pedir para alguém cuidar do forno</td></tr></tbody></table></div>
+    <p class="regra"><b>Interrupção</b> é um sinal que faz a CPU pausar o que está fazendo, atender o pedido e voltar de onde parou.</p>
+    <h3>Três ajudantes da velocidade</h3>
+    <ul><li><b>Buffer:</b> área de espera entre um lado rápido e um lento. É o que carrega o vídeo antes de você assistir.</li><li><b>Cache:</b> guarda uma cópia do que é muito usado, para não buscar de novo.</li><li><b>Spool:</b> fila de trabalhos. É por isso que você manda imprimir três arquivos e continua usando o computador.</li></ul>
+    <p><b>Plug and play</b> é o sistema reconhecer o dispositivo e configurá-lo sozinho. <b>Hot swap</b> é poder trocar a peça com tudo ligado.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, E/S programada e DMA.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

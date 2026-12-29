@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manutenção e recuperação | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Manutenção e recuperação, passo a passo e grátis. Quando o Windows dá problema, siga do menos invasivo para o mais radical. Reinstalar é o último recurso…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/manutencao-e-recuperacao-do-windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Manutenção e recuperação | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Manutenção e recuperação, passo a passo e grátis. Quando o Windows dá problema, siga do menos invasivo para o mais radical. Reinstalar é o último recurso…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/manutencao-e-recuperacao-do-windows/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/" aria-current="page">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Manutenção e recuperação</h2><p>Quando o Windows dá problema, siga do <b>menos invasivo</b> para o <b>mais radical</b>. Reinstalar é o último recurso.</p>
+    <div class="rola"><table><thead><tr><th>Recurso</th><th>O que faz</th><th>Seus arquivos</th></tr></thead><tbody><tr><td>Modo de Segurança</td><td>Inicia só com o essencial, para achar o culpado</td><td>Não mexe</td></tr><tr><td>Restauração do Sistema</td><td>Volta drivers, programas e Registro a um ponto anterior</td><td>Não mexe</td></tr><tr><td>Reparo de Inicialização</td><td>Corrige o que impede o Windows de iniciar</td><td>Não mexe</td></tr><tr><td>Reinstalar pelo Windows Update</td><td>Reinstala a versão atual e mantém programas e ajustes (Windows 11 22H2 ou mais novo)</td><td>Não mexe</td></tr><tr><td>Point-in-time restore</td><td>Volta o PC inteiro a um ponto automático de até 3 dias (Windows 11 24H2 ou mais novo)</td><td><b>Voltam junto</b>: o que mudou depois se perde</td></tr><tr><td>Restaurar o PC</td><td>Reinstala o Windows e remove programas e ajustes</td><td>Você escolhe: manter ou remover</td></tr><tr><td>Cloud rebuild</td><td>Baixa e reinstala o Windows e os drivers (Windows 11)</td><td>Apaga</td></tr><tr><td>Instalação limpa</td><td>Formata e começa do zero</td><td>Apaga</td></tr></tbody></table></div>
+    <p class="regra"><b>Restauração do Sistema não é backup.</b> Ela não traz de volta um documento apagado.</p>
+    <p>Não confunda com o <b>Point-in-time restore</b>, mais novo: ele volta também os arquivos pessoais. Copie antes o que você criou depois do ponto escolhido. O que está no OneDrive não é afetado.</p>
+    <h3>Arquivos do sistema corrompidos</h3>
+    <p>A Microsoft orienta rodar os dois, nesta ordem, como administrador:</p>
+    <ol><li><code>DISM /Online /Cleanup-Image /RestoreHealth</code> conserta a imagem, isto é, o estoque de peças.</li><li><code>sfc /scannow</code> usa esse estoque para trocar os arquivos danificados.</li></ol>
+    <h3>Disco</h3>
+    <ul><li><code>chkdsk C: /f</code> corrige erros do sistema de arquivos.</li><li><code>chkdsk C: /r</code> faz o mesmo e procura setores defeituosos. Demora mais.</li><li><b>Limpeza de Disco</b> e <b>Sensor de Armazenamento</b> liberam espaço.</li></ul>
+    <h3>Como chegar lá se o Windows não abre</h3>
+    <p>Segure <b>Shift</b> e clique em Reiniciar para abrir o ambiente de recuperação (<b>WinRE</b>). Depois de duas falhas seguidas ao iniciar, ele abre sozinho.</p>
+    <p>Se o disco usa <b>BitLocker</b>, tenha a <b>chave de recuperação</b>, de 48 dígitos. Sem ela, os dados ficam inacessíveis.</p>
+    <p>O <b>Histórico de Arquivos</b> guarda versões dos seus arquivos em um disco externo ou na rede. Esse, sim, ajuda a recuperar um arquivo apagado ou alterado. Ele cuida das Bibliotecas (Documentos, Imagens, Músicas, Vídeos) e da Área de Trabalho, não do PC todo, e precisa ser ativado antes.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, opções de recuperação; Microsoft, DISM e SFC; Microsoft, chkdsk; Microsoft, ambiente de recuperação; Microsoft, Histórico de Arquivos; Microsoft, recuperação do BitLocker.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

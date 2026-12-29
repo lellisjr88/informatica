@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placa-mãe e barramentos | Hardware | ELNY Informática</title>
+<meta name="description" content="Placa-mãe e barramentos, passo a passo e grátis. A placa-mãe liga tudo: processador, memória, discos e periféricos. Onboard já vem integrado, custa menos e…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/placa-mae-e-barramentos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Placa-mãe e barramentos | Hardware | ELNY Informática">
+<meta property="og:description" content="Placa-mãe e barramentos, passo a passo e grátis. A placa-mãe liga tudo: processador, memória, discos e periféricos. Onboard já vem integrado, custa menos e…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/placa-mae-e-barramentos/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/" aria-current="page">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>Placa-mãe e barramentos</h2><p>A placa-mãe liga tudo: processador, memória, discos e periféricos.</p>
+    <ul><li><b>Soquete:</b> encaixe do processador. Precisa ser do modelo que o processador usa. Nos PCs comuns, a Intel usa nomes como LGA1700 e LGA1851, e a AMD, AM4 e AM5. LGA quer dizer que os pinos ficam no soquete, e não no processador; o AM5 também é assim.</li><li><b>Slots:</b> encaixes da RAM e das placas de expansão.</li><li><b>Chipset:</b> circuito que liga o processador a USB, discos e outros aparelhos. Ele também define quais processadores e recursos a placa aceita. Nos PCs atuais, a RAM e parte das pistas PCI Express vão direto ao processador.</li></ul>
+    <h3>Onboard e offboard</h3>
+    <p><b>Onboard</b> já vem integrado, custa menos e, no caso do vídeo, usa parte da RAM. <b>Offboard</b> é uma placa separada, encaixada em um slot. A placa de vídeo dedicada tem GPU e memória próprias.</p>
+    <p>Nos PCs atuais, o vídeo integrado costuma ficar <b>dentro do processador</b>, e a placa-mãe só traz as saídas. Há processadores sem vídeo: com eles, é preciso uma placa de vídeo.</p>
+    <h3>Barramentos: as estradas</h3>
+    <ul class="fluxo"><li>Dados<small>o conteúdo</small></li><li>Endereços<small>de onde ou para onde</small></li><li>Controle<small>ler ou gravar</small></li></ul>
+    <p>O barramento de <b>dados</b> tem mão dupla. O de <b>endereços</b> vai da CPU para a memória, e a largura dele define quanta memória dá para alcançar.</p>
+    <div class="rola"><table><thead><tr><th>Barramento</th><th>Uso</th><th>Situação</th></tr></thead><tbody><tr><td>PCI Express</td><td>Placa de vídeo, SSD NVMe, rede</td><td>Atual. Serial, em pistas: x1, x4, x8, x16</td></tr><tr><td>SATA</td><td>HD e SSD</td><td>Atual. Serial</td></tr><tr><td>PCI</td><td>Placas de expansão</td><td>Antigo. Paralelo</td></tr><tr><td>AGP</td><td>Só placa de vídeo</td><td>Antigo</td></tr><tr><td>IDE (PATA)</td><td>HD e CD</td><td>Antigo. Paralelo</td></tr></tbody></table></div>
+    <p class="regra">Placa PCI Express menor funciona em slot maior: uma x4 trabalha em um slot x16, na velocidade de x4.</p><p class="fontes"><b>Fontes oficiais:</b> Intel, placas-mãe e soquetes; AMD, soquete AM5; Intel, vídeo integrado; Microsoft, PCI Express, PCI e AGP; SATA-IO, SATA e IDE; NPTEL, barramentos de dados, endereços e controle.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contas de usuário e UAC | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Contas de usuário e UAC, passo a passo e grátis. Cada pessoa deve ter a própria conta. Assim, cada uma tem os seus arquivos, as suas configurações e o seu…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/contas-de-usuario-e-uac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Contas de usuário e UAC | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Contas de usuário e UAC, passo a passo e grátis. Cada pessoa deve ter a própria conta. Assim, cada uma tem os seus arquivos, as suas configurações e o seu…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/contas-de-usuario-e-uac/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/" aria-current="page">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Contas de usuário e UAC</h2><p>Cada pessoa deve ter a própria conta. Assim, cada uma tem os seus arquivos, as suas configurações e o seu registro do que fez.</p>
+    <div class="rola"><table><thead><tr><th>Tipo</th><th>Pode</th><th>Não pode</th></tr></thead><tbody><tr><td>Usuário padrão</td><td>Usar programas e mudar os próprios ajustes</td><td>Mudar o sistema ou ver os arquivos dos outros</td></tr><tr><td>Administrador</td><td>Instalar programas, criar contas, mudar o sistema</td><td>Quase nada é bloqueado: por isso exige cuidado</td></tr></tbody></table></div>
+    <p class="regra"><b>Privilégio mínimo:</b> use conta padrão no dia a dia e a de administrador só quando precisar. Um vírus herda o poder de quem o executou.</p>
+    <h3>UAC, a janela que pergunta</h3>
+    <p>O <b>Controle de Conta de Usuário</b> aparece quando um programa quer mudar o sistema. O administrador <b>confirma</b>; o usuário padrão precisa da <b>senha de um administrador</b>.</p>
+    <h3>De onde vem a conta</h3>
+    <ul><li><b>Local:</b> existe só naquele computador.</li><li><b>Microsoft:</b> usa e-mail e sincroniza ajustes entre aparelhos.</li><li><b>De domínio:</b> criada no servidor da empresa (Active Directory) e válida em vários PCs.</li></ul>
+    <h3>Grupos e perfil</h3>
+    <p>Dê permissões a <b>grupos</b>, não a cada pessoa: quando alguém muda de setor, basta trocar de grupo. O <b>perfil</b> fica em <code>C:\Users\nome</code>, com Documentos, Área de Trabalho e a pasta oculta <code>AppData</code>.</p>
+    <p><b>Windows Hello</b> permite entrar com PIN, rosto ou digital. O PIN vale só naquele aparelho.</p>
+    <h3>Contas e grupos que já vêm prontos</h3>
+    <ul><li>As contas internas <b>Administrador</b> e <b>Convidado</b> vêm <b>desativadas</b>. A conta criada na instalação é outra, colocada no grupo Administradores.</li><li><b>Operadores de Cópia</b> fazem backup mesmo sem permissão nos arquivos.</li><li><b>Usuários da Área de Trabalho Remota</b> podem entrar pela rede.</li></ul>
+    <p>Com o UAC ligado, até o administrador roda os programas com poder comum. A elevação só acontece depois da confirmação.</p>
+    <p>Para gerenciar: <code>netplwiz</code>, <code>lusrmgr.msc</code> (não existe no Home) ou <code>net user</code>.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, UAC; Microsoft, contas padrão; Microsoft, grupos; Microsoft, net user; Microsoft, contas locais; Microsoft, Windows Hello; Microsoft, net localgroup.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

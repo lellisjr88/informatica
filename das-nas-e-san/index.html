@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAS, NAS e SAN | Hardware | ELNY Informática</title>
+<meta name="description" content="DAS, NAS e SAN, passo a passo e grátis. Quando várias pessoas ou servidores precisam dos mesmos dados, onde ficam os discos? A resposta está em a que eles…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/das-nas-e-san/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="DAS, NAS e SAN | Hardware | ELNY Informática">
+<meta property="og:description" content="DAS, NAS e SAN, passo a passo e grátis. Quando várias pessoas ou servidores precisam dos mesmos dados, onde ficam os discos? A resposta está em a que eles…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/das-nas-e-san/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/" aria-current="page">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>DAS, NAS e SAN</h2><p>Quando várias pessoas ou servidores precisam dos mesmos dados, onde ficam os discos? A resposta está em <b>a que eles estão ligados</b>.</p>
+    <div class="rola"><table><thead><tr><th></th><th>DAS</th><th>NAS</th><th>SAN</th></tr></thead><tbody><tr><td>Ligado a</td><td>Um PC</td><td>Rede comum</td><td>Rede só de discos</td></tr><tr><td>Entrega</td><td>Blocos</td><td>Arquivos</td><td>Blocos</td></tr><tr><td>Como se usa</td><td>USB, SATA, SAS</td><td>SMB, NFS</td><td>Fibre Channel, iSCSI</td></tr><tr><td>Custo</td><td>Baixo</td><td>Médio</td><td>Alto</td></tr><tr><td>Exemplo</td><td>HD externo</td><td>Pastas do escritório</td><td>Data center</td></tr></tbody></table></div>
+    <h3>Bloco ou arquivo?</h3>
+    <p>No nível de <b>arquivo</b>, o aparelho já organiza as pastas e você pede "relatório.docx". No nível de <b>bloco</b>, o servidor recebe um "disco cru" e cria nele o próprio sistema de arquivos.</p>
+    <p>A tabela mostra o uso típico. Hoje, muitos NAS de empresa também entregam blocos, por iSCSI.</p>
+    <p class="regra">Para lembrar a entrega: <b>B-A-B</b>. DAS = Bloco, NAS = Arquivo, SAN = Bloco.</p>
+    <h3>Dentro da SAN</h3>
+    <ul><li><b>Fibre Channel:</b> rede dedicada, muito rápida. O servidor usa uma placa chamada <b>HBA</b>.</li><li><b>iSCSI:</b> leva os comandos de disco pela rede TCP/IP comum. Sai mais barato.</li><li><b>LUN:</b> a "fatia" de armazenamento entregue a um servidor.</li><li><b>Zoneamento:</b> define quem enxerga quem, como uma VLAN da rede de discos.</li></ul><p class="fontes"><b>Fontes oficiais:</b> IBM, NAS e SAN; Cisco, armazenamento e zoneamento.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

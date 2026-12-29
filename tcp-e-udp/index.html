@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCP e UDP | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="TCP e UDP, passo a passo e grátis. A camada de transporte leva os dados de um programa para outro programa, em computadores diferentes. Os dois protocolos…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/tcp-e-udp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="TCP e UDP | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="TCP e UDP, passo a passo e grátis. A camada de transporte leva os dados de um programa para outro programa, em computadores diferentes. Os dois protocolos…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/tcp-e-udp/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/" aria-current="page">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>TCP e UDP</h2><p>A camada de <b>transporte</b> leva os dados de um programa para outro programa, em computadores diferentes. Os dois protocolos principais são o TCP e o UDP.</p>
+    <div class="rola"><table><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>Conexão</td><td>Abre uma conexão antes de enviar</td><td>Envia direto, sem conexão</td></tr><tr><td>Entrega</td><td>Confirma, reenvia o que se perdeu e põe em ordem</td><td>Não garante entrega nem ordem</td></tr><tr><td>Velocidade</td><td>Mais lento, por causa do controle</td><td>Mais leve e rápido</td></tr><tr><td>Usado em</td><td>páginas web (HTTP/1.1 e HTTP/2), e-mail, transferência de arquivos</td><td>consultas DNS, DHCP, voz e vídeo ao vivo</td></tr></tbody></table></div>
+    <h3>O aperto de mão em três vias</h3>
+    <p>Antes de mandar dados, o TCP combina a conversa em três mensagens:</p>
+    <ul class="fluxo"><li>SYN<small>cliente pede para conectar</small></li><li>SYN-ACK<small>servidor aceita e responde</small></li><li>ACK<small>cliente confirma</small></li></ul>
+    <p>Há uma novidade na web: a versão mais recente do HTTP, a <b>HTTP/3</b>, não usa TCP. Ela roda sobre o <b>QUIC</b>, um protocolo que viaja dentro do UDP e faz ele mesmo a confirmação e o reenvio.</p>
+    <p>Para encerrar uma conexão TCP, cada lado manda um <b>FIN</b> e recebe a confirmação (ACK). Cada sentido fecha separadamente.</p>
+    <h3>Portas e socket</h3>
+    <p>O endereço IP leva o pacote até o computador. A <b>porta</b> (um número de 0 a 65.535) diz qual programa dentro dele vai receber. A combinação <b>IP + porta</b> é chamada de <b>socket</b>, e uma conexão TCP é identificada pelo par de sockets: o do cliente e o do servidor.</p>
+    <p class="regra">TCP: confiável e orientado à conexão. UDP: sem conexão e sem garantia de entrega. Os dois usam portas.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 9293, TCP; RFC 768, UDP; RFC 9114, HTTP/3; RFC 6335, faixas de portas; IANA, registro de portas.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

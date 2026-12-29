@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethernet e endereço MAC | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Ethernet e endereço MAC, passo a passo e grátis. Ethernet é a família de padrões das redes locais cabeadas, definida pelo IEEE 802.3. A norma de 2022 vai de…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/ethernet-e-endereco-mac/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ethernet e endereço MAC | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Ethernet e endereço MAC, passo a passo e grátis. Ethernet é a família de padrões das redes locais cabeadas, definida pelo IEEE 802.3. A norma de 2022 vai de…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/ethernet-e-endereco-mac/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/" aria-current="page">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Ethernet e endereço MAC</h2><p><b>Ethernet</b> é a família de padrões das redes locais cabeadas, definida pelo <b>IEEE 802.3</b>. A norma de 2022 vai de 1 Mb/s a 400 Gb/s. Emendas aprovadas depois chegaram a 800 Gb/s (802.3df, de 2024) e a 1,6 Tb/s (802.3dj, aprovada em 9 de dezembro de 2026). Essas velocidades são para data centers; em casa e no escritório, o comum é 1 Gb/s.</p>
+    <h3>Endereço MAC</h3>
+    <p>Cada placa de rede tem um endereço físico de <b>48 bits</b> (6 bytes), escrito em <b>12 dígitos hexadecimais</b>, como <code>3C-52-82-1A-7F-09</code>.</p>
+    <ul><li>Os <b>primeiros 24 bits</b> são o <b>OUI</b>: identificam o fabricante e são distribuídos pelo IEEE.</li><li>Os <b>outros 24 bits</b> são definidos pelo fabricante para cada placa.</li><li><code>FF-FF-FF-FF-FF-FF</code> é o endereço de <b>broadcast</b>: todos da rede local recebem.</li></ul>
+    <h3>O quadro Ethernet</h3>
+    <div class="rola"><table><thead><tr><th>Campo</th><th>Bytes</th><th>Para que serve</th></tr></thead><tbody><tr><td>Preâmbulo</td><td>7</td><td>Bits alternados que sincronizam o receptor com o relógio de quem envia.</td></tr><tr><td>SFD</td><td>1</td><td>Delimitador de início do quadro: avisa que os dados começam agora.</td></tr><tr><td>MAC de destino</td><td>6</td><td>Para quem vai o quadro. É por este campo que o switch escolhe a porta de saída.</td></tr><tr><td>MAC de origem</td><td>6</td><td>Quem enviou. O switch aprende onde cada máquina está olhando este campo.</td></tr><tr><td>Tipo</td><td>2</td><td>Que protocolo está dentro. 0800 em hexadecimal é IPv4.</td></tr><tr><td>Dados</td><td>46 a 1.500</td><td>O pacote da camada de rede. Se for menor que 46 bytes, recebe enchimento.</td></tr><tr><td>FCS</td><td>4</td><td>Verificação (CRC). Se a conta não bater, o quadro é descartado.</td></tr></tbody></table></div>
+    <p class="regra">Sem preâmbulo e SFD, o quadro tem de <b>64</b> a <b>1.518 bytes</b>: 6 + 6 + 2 + dados + 4. Com 46 de dados, dá 64; com 1.500, dá 1.518.</p>
+    <h3>CSMA/CD</h3>
+    <p>No meio compartilhado (hub, <b>half-duplex</b>), duas placas podem falar ao mesmo tempo e os sinais se chocam: é a <b>colisão</b>. O CSMA/CD organiza a conversa:</p>
+    <ol><li><b>Escuta</b> o meio antes de falar (carrier sense).</li><li>Se está livre, <b>transmite</b>. Todos dividem o mesmo meio (multiple access).</li><li>Se percebe <b>colisão</b> (collision detection), para e envia um sinal de congestionamento (jam).</li><li><b>Espera um tempo aleatório</b> e tenta de novo.</li></ol>
+    <p>Em <b>full-duplex</b>, cada porta do switch tem caminhos separados para enviar e receber. Não existe colisão, e o CSMA/CD fica desligado.</p>
+    <h3>Como ler o nome dos padrões</h3>
+    <div class="rola"><table><thead><tr><th>Padrão</th><th>Velocidade</th><th>Meio</th></tr></thead><tbody><tr><td>10BASE-T</td><td>10 Mb/s</td><td>Par trançado</td></tr><tr><td>100BASE-TX (Fast Ethernet)</td><td>100 Mb/s</td><td>Par trançado, Cat 5</td></tr><tr><td>1000BASE-T (Gigabit)</td><td>1 Gb/s</td><td>Par trançado, 4 pares</td></tr><tr><td>1000BASE-SX / LX</td><td>1 Gb/s</td><td>Fibra, onda curta / longa</td></tr><tr><td>10GBASE-T</td><td>10 Gb/s</td><td>Par trançado, até 100 m</td></tr></tbody></table></div>
+    <p>O número é a velocidade em Mb/s (ou com G, em Gb/s). <b>BASE</b> é banda base. A letra final indica o meio: <b>T</b> de twisted pair (par trançado).</p><p class="fontes"><b>Fontes oficiais:</b> IEEE 802.3, Ethernet; IEEE 802.3dj-2026, 1,6 Tb/s; IEEE, registro de fabricantes (OUI); RFC 894, IP sobre Ethernet; IANA, códigos do campo Tipo; Cisco, Ethernet.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máscara e CIDR | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="Máscara e CIDR, passo a passo e grátis. A máscara diz quais bits do IP são de rede (bits 1) e quais são de host (bits 0). Os 1 vêm sempre juntos, à esquerda…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/mascara-de-rede-e-cidr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Máscara e CIDR | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="Máscara e CIDR, passo a passo e grátis. A máscara diz quais bits do IP são de rede (bits 1) e quais são de host (bits 0). Os 1 vêm sempre juntos, à esquerda…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/mascara-de-rede-e-cidr/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/" aria-current="page">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>Máscara e CIDR</h2><p>A <b>máscara</b> diz quais bits do IP são de rede (bits 1) e quais são de host (bits 0). Os 1 vêm sempre juntos, à esquerda.</p>
+    <p><code>255.255.255.0</code> = <code>11111111.11111111.11111111.00000000</code>: 24 bits de rede e 8 de host.</p>
+    <h3>Notação CIDR</h3>
+    <p>Em vez de escrever a máscara inteira, conta-se quantos bits 1 ela tem: <code>192.168.1.0/24</code>. O CIDR também acabou com as classes: o corte pode cair em qualquer bit.</p>
+    <h3>Os 9 valores possíveis de um octeto da máscara</h3>
+    <div class="rola"><table><thead><tr><th>Bits 1</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Valor</td><td>0</td><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr></tbody></table></div>
+    <p>Esses valores vêm da soma 128 + 64 + 32 + ... Exemplo: /26 = 24 + 2 bits, então o último octeto tem 2 bits ligados: 192. Máscara: <code>255.255.255.192</code>.</p>
+    <h3>Quantos hosts cabem</h3>
+    <p>Com <b>h</b> bits de host, cabem 2<sup>h</sup> endereços. Tiram-se 2, o de <b>rede</b> (todos os bits de host em 0) e o de <b>broadcast</b> (todos em 1):</p>
+    <p class="regra"><b>Hosts utilizáveis = 2<sup>h</sup> − 2</b>, com h = 32 − prefixo. Um /24 tem 2<sup>8</sup> − 2 = 254 hosts.</p>
+    <h3>As duas exceções: /31 e /32</h3>
+    <ul><li><b>/31:</b> tem só 2 endereços. Em uma ligação <b>ponto a ponto</b>, como a de dois roteadores, os dois são usados, um em cada ponta. Ali não há endereço de rede nem broadcast da sub-rede.</li><li><b>/32:</b> é um endereço só. Serve para apontar um único aparelho, por exemplo em uma rota.</li></ul><p class="fontes"><b>Fontes oficiais:</b> RFC 950, sub-redes e máscara; RFC 4632, CIDR; RFC 3021, prefixo /31.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

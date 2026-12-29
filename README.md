@@ -1,7 +1,7 @@
 # ELNY Informática
 
 App gratuito para aprender informática e TI, do básico ao avançado, com explicação passo a passo.
-Serve para curiosos, estudantes, profissionais e quem faz provas. Irmão do ELNY Matemática. Para usar no computador, abra o `index.html` no navegador.
+Serve para curiosos, estudantes, profissionais e quem faz provas. Irmão do ELNY Matemática.
 
 ## Como funciona
 - **Aprender:** explicação curta, recurso interativo e questão resolvida um passo por vez.
@@ -31,6 +31,17 @@ O progresso fica salvo no próprio navegador (chaves `ti-...` do localStorage), 
 3. Aumente o `?v=` dos arquivos no `index.html`.
 
 Questões novas entram sempre no fim do `banco`: a posição é o código que guarda os erros.
+
+## Páginas de aula e Google
+Cada aula tem uma página própria, como `/informatica/raid/`, com o texto já escrito nela, para aparecer nas buscas. Essas pastas, o `js/enderecos.js` e o `sitemap.xml` são **gerados**: não edite à mão.
+
+Sempre que criar ou mudar uma aula, ou aumentar o `?v=`, rode na raiz do repositório e publique tudo junto:
+
+```
+node ferramentas/gerar-paginas.js
+```
+
+Um endereço publicado não muda, mesmo que o nome da aula mude. Os links antigos, com `#`, continuam funcionando.
 
 ## Regra de conteúdo
 As aulas com fonte oficial mostram no rodapé o nome dela: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Os endereços ficam neste arquivo. Conhecimento básico pode ficar sem fonte. Dado que precisa de comprovação e não tem fonte sai da aula, e o que estiver errado é corrigido. No código, é o campo `fontes` do assunto (exemplo: `js/modulo3.js`). A primeira conferência das aulas já publicadas terminou em 28/12/2026.

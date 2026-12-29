@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Processador | Hardware | ELNY Informática</title>
+<meta name="description" content="Processador, passo a passo e grátis. O processador (CPU) busca instruções na memória, entende o que pedem e executa. Dentro dele há três partes principais…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/processador/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Processador | Hardware | ELNY Informática">
+<meta property="og:description" content="Processador, passo a passo e grátis. O processador (CPU) busca instruções na memória, entende o que pedem e executa. Dentro dele há três partes principais…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/processador/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/" aria-current="page">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>Processador</h2><p>O processador (CPU) busca instruções na memória, entende o que pedem e executa. Dentro dele há três partes principais:</p>
+    <ul><li><b>Unidade de controle (UC):</b> busca, decodifica e coordena. Ela manda fazer.</li><li><b>Unidade lógica e aritmética (ULA):</b> faz contas e comparações.</li><li><b>Registradores:</b> as menores e mais rápidas memórias do computador. O <b>PC</b> guarda o endereço da próxima instrução; o <b>IR</b> guarda a instrução atual.</li></ul>
+    <h3>O que define o desempenho</h3>
+    <ul><li><b>Clock:</b> ciclos por segundo. 3 GHz são 3 bilhões de ciclos por segundo.</li><li><b>Núcleos:</b> cada um executa instruções por conta própria.</li><li><b>Threads:</b> com Hyper-Threading (Intel) ou SMT (AMD), um núcleo aparece como dois processadores lógicos. Não dobra o desempenho.</li><li><b>Cache:</b> memória rápida que evita ir à RAM. A L1 é a menor e mais rápida; a L3 é a maior e mais lenta das três.</li></ul>
+    <p class="regra">Clock maior não garante processador melhor. Contam também a arquitetura, os núcleos e a cache.</p>
+    <h3>Arquiteturas</h3>
+    <div class="rola"><table><thead><tr><th></th><th>CISC</th><th>RISC</th></tr></thead><tbody><tr><td>Instruções</td><td>Muitas e complexas</td><td>Poucas e simples</td></tr><tr><td>Tamanho</td><td>Variável</td><td>Em geral, fixo (no ARM de 64 bits, sempre 32 bits)</td></tr><tr><td>Exemplo</td><td>x86 e x64 (Intel e AMD)</td><td>ARM (celulares, Macs atuais)</td></tr></tbody></table></div>
+    <p><b>32 e 64 bits:</b> com 32 bits de endereço se alcançam 4 GB (2<sup>32</sup>), e esse é o limite de RAM do Windows 10 de 32 bits. O processador x64 roda sistemas de 32 e de 64 bits; o contrário não vale. O Windows 11 só existe em 64 bits.</p><p class="fontes"><b>Fontes oficiais:</b> Intel, Hyper-Threading; Arm, conjunto de instruções A64; Microsoft, limites de memória do Windows.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

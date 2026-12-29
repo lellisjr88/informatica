@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAID | Hardware | ELNY Informática</title>
+<meta name="description" content="RAID, passo a passo e grátis. RAID junta vários discos para o sistema enxergar como um só. O objetivo é ganhar velocidade, proteção contra falha de disco, ou…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/raid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="RAID | Hardware | ELNY Informática">
+<meta property="og:description" content="RAID, passo a passo e grátis. RAID junta vários discos para o sistema enxergar como um só. O objetivo é ganhar velocidade, proteção contra falha de disco, ou…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/raid/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Hardware</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/processador/">1. Processador</a><a href="/informatica/pipeline-e-paralelismo/">2. Pipeline e paralelismo</a><a href="/informatica/memorias/">3. Memórias</a><a href="/informatica/hd-ssd-e-nvme/">4. HD, SSD e NVMe</a><a href="/informatica/raid/" aria-current="page">5. RAID</a><a href="/informatica/das-nas-e-san/">6. DAS, NAS e SAN</a><a href="/informatica/placa-mae-e-barramentos/">7. Placa-mãe e barramentos</a><a href="/informatica/entrada-saida-e-interrupcoes/">8. Entrada, saída e interrupções</a><a href="/informatica/usb-portas-e-perifericos/">9. USB, portas e periféricos</a><a href="/informatica/monitores-imagem-e-impressao/">10. Monitores, imagem e impressão</a><a href="/informatica/bios-uefi-e-boot/">11. BIOS, UEFI e boot</a><a href="/informatica/diagnostico-de-defeitos/">12. Diagnóstico de defeitos</a></div></section><section class="card texto" id="texto"><h2>RAID</h2><p>RAID junta <b>vários discos</b> para o sistema enxergar como um só. O objetivo é ganhar velocidade, proteção contra falha de disco, ou as duas coisas.</p>
+    <ul><li><b>Striping (divisão):</b> cada disco guarda um pedaço. Fica rápido.</li><li><b>Mirroring (espelhamento):</b> os discos guardam cópias iguais. Fica seguro.</li><li><b>Paridade:</b> um cálculo extra que permite reconstruir o disco que falhou.</li></ul>
+    <div class="rola"><table><thead><tr><th>Nível</th><th>Mínimo</th><th>Pode perder</th><th>Espaço útil</th></tr></thead><tbody><tr><td>RAID 0</td><td>2 discos</td><td>nenhum</td><td>todos os discos</td></tr><tr><td>RAID 1</td><td>2 discos</td><td>1</td><td>1 disco (com 2)</td></tr><tr><td>RAID 5</td><td>3 discos</td><td>1</td><td>total menos 1 disco</td></tr><tr><td>RAID 6</td><td>4 discos</td><td>2</td><td>total menos 2 discos</td></tr><tr><td>RAID 10</td><td>4 discos</td><td>1 por par</td><td>metade</td></tr></tbody></table></div>
+    <p class="regra"><b>RAID não é backup.</b> Se você apagar um arquivo ou um ransomware atacar, a mudança vai para todos os discos na mesma hora.</p>
+    <p><b>Por hardware:</b> uma controladora dedicada faz o trabalho e alivia a CPU. <b>Por software:</b> o próprio sistema operacional faz, com custo menor.</p>
+    <p><b>Hot swap</b> é trocar o disco com o equipamento ligado. <b>Hot spare</b> é um disco reserva já instalado, que assume sozinho.</p><p class="fontes"><b>Fontes oficiais:</b> SNIA, níveis de RAID e dicionário; Intel, volumes RAID; Dell, níveis de RAID.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

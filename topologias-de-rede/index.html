@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topologias | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Topologias, passo a passo e grátis. Topologia é o desenho da rede: como os equipamentos estão ligados. Na estrela, o ponto fraco é o centro: se o switch…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/topologias-de-rede/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Topologias | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Topologias, passo a passo e grátis. Topologia é o desenho da rede: como os equipamentos estão ligados. Na estrela, o ponto fraco é o centro: se o switch…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/topologias-de-rede/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/" aria-current="page">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Topologias</h2><p><b>Topologia</b> é o desenho da rede: como os equipamentos estão ligados.</p>
+    <div class="rola"><table><thead><tr><th>Topologia</th><th>Como liga</th><th>Se um cabo rompe</th><th>Onde aparece</th></tr></thead><tbody><tr><td>Barramento</td><td>Todos em um único cabo, com terminadores nas pontas</td><td>Em geral, a rede toda para</td><td>Ethernet antiga com cabo coaxial</td></tr><tr><td>Anel</td><td>Cada um ligado ao vizinho, fechando um círculo; os dados giram em um sentido</td><td>O anel simples para</td><td>Token Ring, FDDI (anel duplo)</td></tr><tr><td>Estrela</td><td>Todos ligados a um equipamento central</td><td>Só aquele computador sai</td><td>LANs atuais, com switch</td></tr><tr><td>Malha</td><td>Vários caminhos entre os equipamentos</td><td>Os dados desviam</td><td>Núcleo da internet, redes de operadoras</td></tr></tbody></table></div>
+    <p class="regra">Na estrela, o ponto fraco é o <b>centro</b>: se o switch desliga, todos ficam sem rede.</p>
+    <h3>Malha completa: quantos cabos?</h3>
+    <p>Na malha completa, cada equipamento liga em todos os outros. Com <b>n</b> equipamentos, cada um tem <b>n − 1</b> ligações, e o total de cabos é <b>n × (n − 1) ÷ 2</b>. Divide por 2 porque cada cabo serve às duas pontas. Com 5 equipamentos: 5 × 4 ÷ 2 = 10 cabos.</p>
+    <h3>Outras formas</h3>
+    <ul><li><b>Árvore (hierárquica):</b> estrelas ligadas umas às outras em níveis, como switches de andar ligados a um switch principal.</li><li><b>Híbrida:</b> mistura de topologias.</li><li><b>Ponto a ponto:</b> um cabo ligando só dois equipamentos.</li></ul>
+    <h3>Física e lógica</h3>
+    <p>A topologia <b>física</b> é o caminho dos cabos. A <b>lógica</b> é o caminho que os dados seguem. Um <b>hub</b> tem cabos em estrela, mas repete tudo para todos, como se fosse um único cabo: estrela física, <b>barramento lógico</b>. O <b>Token Ring</b> é outro caso clássico: os cabos iam até um concentrador (a MAU), mas a ficha passava de máquina em máquina. Estrela física, <b>anel lógico</b>.</p><p class="fontes"><b>Fontes oficiais:</b> Cisco, Token Ring; Cisco, FDDI; Cisco Networking Academy, Conceitos Básicos de Redes.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerShell | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="PowerShell, passo a passo e grátis. O PowerShell também recebe comandos digitados, mas foi feito para automatizar. Os comandos se chamam cmdlets e seguem um…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/powershell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="PowerShell | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="PowerShell, passo a passo e grátis. O PowerShell também recebe comandos digitados, mas foi feito para automatizar. Os comandos se chamam cmdlets e seguem um…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/powershell/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/" aria-current="page">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>PowerShell</h2><p>O PowerShell também recebe comandos digitados, mas foi feito para <b>automatizar</b>. Os comandos se chamam <b>cmdlets</b> e seguem um padrão:</p>
+    <ul class="fluxo"><li>Verbo<small>Get, Set, New, Remove, Stop</small></li><li>Hífen<small>sempre</small></li><li>Substantivo<small>Process, Service, Item</small></li></ul>
+    <div class="rola"><table><thead><tr><th>Cmdlet</th><th>No CMD seria</th><th>Serve para</th></tr></thead><tbody><tr><td><code>Get-ChildItem</code></td><td><code>dir</code></td><td>Listar o conteúdo de uma pasta</td></tr><tr><td><code>Set-Location</code></td><td><code>cd</code></td><td>Mudar de pasta</td></tr><tr><td><code>Copy-Item</code></td><td><code>copy</code></td><td>Copiar um arquivo</td></tr><tr><td><code>Move-Item</code></td><td><code>move</code></td><td>Mover um arquivo</td></tr><tr><td><code>Remove-Item</code></td><td><code>del</code></td><td>Apagar um arquivo</td></tr><tr><td><code>Rename-Item</code></td><td><code>ren</code></td><td>Renomear um arquivo</td></tr><tr><td><code>Get-Content</code></td><td><code>type</code></td><td>Ler o conteúdo de um texto</td></tr><tr><td><code>Get-Process</code></td><td><code>tasklist</code></td><td>Listar os processos</td></tr><tr><td><code>Stop-Process</code></td><td><code>taskkill</code></td><td>Encerrar um processo</td></tr></tbody></table></div>
+    <h3>A grande diferença: objetos</h3>
+    <p>No CMD, o <code>|</code> passa <b>texto</b>. No PowerShell, passa <b>objetos</b>, com propriedades que você filtra pelo nome:</p>
+    <p class="regra"><code>Get-Service | Where-Object Status -eq 'Running'</code><br>Pega os serviços e deixa só os que estão rodando.</p>
+    <p>Comparações usam letras: <code>-eq</code> igual, <code>-ne</code> diferente, <code>-gt</code> maior, <code>-lt</code> menor, <code>-like</code> com curinga. Variáveis começam com <code>$</code>.</p>
+    <h3>Descobrir sozinho</h3>
+    <ul><li><code>Get-Command *service*</code> procura comandos.</li><li><code>Get-Help Get-Service</code> explica um comando.</li><li><code>-WhatIf</code> simula, sem executar. Ótimo antes de apagar.</li></ul>
+    <h3>Scripts</h3>
+    <p>São arquivos <code>.ps1</code>. No Windows para PCs, a política de execução padrão é <b>Restricted</b>: comandos digitados funcionam, scripts não. <code>Set-ExecutionPolicy RemoteSigned</code> libera os criados no PC e exige assinatura dos baixados.</p>
+    <p>O <b>Windows PowerShell 5.1</b> (<code>powershell</code>) já vem instalado. O <b>PowerShell 7</b> (<code>pwsh</code>) é instalado à parte e roda também em Linux e macOS.</p>
+    <h3>Mais três recursos</h3>
+    <ul><li><code>Get-Service | Get-Member</code> mostra as propriedades e os métodos do objeto.</li><li><code>Get-ChildItem Env:</code> lista as variáveis de ambiente.</li><li><code>Start-Process notepad -Verb RunAs</code> abre um programa como administrador.</li></ul><p class="fontes"><b>Fontes oficiais:</b> Microsoft, políticas de execução; Microsoft, operadores de comparação; Microsoft, apelidos.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

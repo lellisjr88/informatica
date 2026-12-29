@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt de Comando (CMD) | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Prompt de Comando (CMD), passo a passo e grátis. No Prompt você digita ordens em vez de clicar. Abra com Win + R e cmd. O texto antes do cursor mostra a…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/prompt-de-comando-cmd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Prompt de Comando (CMD) | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Prompt de Comando (CMD), passo a passo e grátis. No Prompt você digita ordens em vez de clicar. Abra com Win + R e cmd. O texto antes do cursor mostra a…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/prompt-de-comando-cmd/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/" aria-current="page">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Prompt de Comando (CMD)</h2><p>No Prompt você digita ordens em vez de clicar. Abra com <code>Win + R</code> e <code>cmd</code>. O texto antes do cursor mostra a pasta atual:</p>
+    <p class="regra"><code>C:\Users\Ana&gt;</code> Você está na pasta Ana.</p>
+    <div class="rola"><table><thead><tr><th>Comando</th><th>O que faz</th></tr></thead><tbody><tr><td><code>dir</code></td><td>Lista arquivos e pastas</td></tr><tr><td><code>cd</code></td><td>Muda de pasta</td></tr><tr><td><code>md</code></td><td>Cria uma pasta</td></tr><tr><td><code>rd</code></td><td>Remove uma pasta</td></tr><tr><td><code>copy</code></td><td>Copia arquivos</td></tr><tr><td><code>move</code></td><td>Move arquivos</td></tr><tr><td><code>ren</code></td><td>Renomeia</td></tr><tr><td><code>del</code></td><td>Apaga arquivos</td></tr><tr><td><code>type</code></td><td>Mostra o conteúdo de um texto</td></tr><tr><td><code>cls</code></td><td>Limpa a tela</td></tr><tr><td><code>tasklist</code></td><td>Lista os processos</td></tr><tr><td><code>taskkill</code></td><td>Encerra um processo</td></tr><tr><td><code>systeminfo</code></td><td>Mostra um resumo do sistema</td></tr><tr><td><code>attrib</code></td><td>Mostra ou muda atributos, como oculto</td></tr></tbody></table></div>
+    <h3>Como andar pelas pastas</h3>
+    <ul><li><code>cd Aulas</code> entra. <code>cd ..</code> volta uma. <code>cd \</code> vai para a raiz.</li><li><code>D:</code> troca de unidade.</li><li>Nome com espaço vai entre aspas: <code>cd "Minhas Aulas"</code>.</li></ul>
+    <h3>Combinar comandos</h3>
+    <ul><li><code>&gt;</code> grava a saída em um arquivo e <b>substitui</b> o que havia.</li><li><code>&gt;&gt;</code> <b>acrescenta</b> no fim.</li><li><code>|</code> envia a saída de um comando para outro: <code>dir | more</code>.</li><li><code>/?</code> mostra a ajuda: <code>copy /?</code>.</li></ul>
+    <h3>Para o dia a dia do suporte</h3>
+    <ul><li><code>shutdown /r /t 0</code> reinicia já. <code>/s</code> desliga e <code>/a</code> cancela.</li><li><code>taskkill /IM notepad.exe /F</code> encerra à força.</li><li><code>robocopy</code> copia pastas inteiras. Atenção: a opção <code>/MIR</code> espelha e <b>apaga no destino</b> o que não existe na origem.</li></ul>
+    <p>O <code>del</code> não usa a Lixeira.</p>
+    <h3>Detalhes que evitam erro</h3>
+    <ul><li><code>rd</code> só remove pasta vazia. <code>rd /s /q</code> remove com tudo dentro, sem perguntar.</li><li><code>copy</code> não leva subpastas. <code>xcopy /s</code> leva as que têm arquivos, e <code>/e</code> inclui as vazias.</li><li><code>cd /d D:\Aulas</code> muda de unidade e de pasta de uma vez.</li><li><code>&amp;&amp;</code> roda o segundo comando só se o primeiro der certo. <code>||</code> roda só se ele falhar.</li><li><code>diskpart</code> gerencia partições. Confira o disco selecionado: o comando <code>clean</code> apaga tudo.</li><li>Comandos salvos em um arquivo <code>.bat</code> rodam em sequência.</li></ul><p class="fontes"><b>Fontes oficiais:</b> Microsoft, comandos do Windows.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

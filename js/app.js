@@ -1,8 +1,11 @@
 /* Telas: página inicial (trilha) e módulo (Aprender, Praticar, Simulado, Meus erros).
-   Endereços: #m1-aprender-raid, #m1-praticar-raid, #m1-simulado, #m1-erros */
+   Aula: /informatica/nome-da-aula/ (nomes em enderecos.js). Outros modos: /informatica/#m1-praticar-assunto, #m1-simulado, #m1-erros.
+   Os endereços antigos (#m1-aprender-assunto) continuam funcionando e viram o endereço novo. */
 'use strict';
 {
 const $ = id => document.getElementById(id);
+const BASE = '/informatica/', aula = id => BASE + ENDERECOS[id] + '/';
+function abrir(url) { if (url === location.pathname + location.hash) return; history.pushState(null, '', url); rota(); window.scrollTo(0, 0); }
 // Para liberar um módulo: crie js/moduloN.js, chame TI.modulo({ n: N, ... }) e inclua o script no index.html.
 const TRILHA = [
   ['Básico', [
@@ -35,7 +38,7 @@ function inicio() {
     ${TRILHA.map(([f, ms]) => `<h2 class="faixa">${f}</h2><ol class="trilha">${ms.map(([k, nome, d]) => {
       const m = TI.modulos.find(x => x.n === k); if (!m) return `<li><div class="off"><span class="n">${k}</span><div><h3>${nome}</h3><p>${d}</p><span class="tag">Em breve</span></div></div></li>`;
       const feitos = m.topicos.filter(t => { const p = TI.pct(t.id); return p && p.n >= 8 && p.p >= 80; }).length;
-      return `<li><a href="#m${k}-aprender-${m.topicos[0].id}"><span class="n">${k}</span><div><h3>${nome}</h3><p>${d}</p><span class="tag">${m.topicos.length} assuntos · ${feitos} dominado${feitos === 1 ? '' : 's'}</span></div></a></li>`;
+      return `<li><a href="${aula(m.topicos[0].id)}"><span class="n">${k}</span><div><h3>${nome}</h3><p>${d}</p><span class="tag">${m.topicos.length} assuntos · ${feitos} dominado${feitos === 1 ? '' : 's'}</span></div></a></li>`;
     }).join('')}</ol>`).join('')}
     <p class="dica">Um assunto conta como dominado com pelo menos 8 respostas e 80% de acerto.</p>`;
 }
@@ -47,13 +50,13 @@ function rodape(t) {
 
 function tela(m, modo, id) {
   const T = m.topicos, k = Math.max(0, T.findIndex(t => t.id === id)), top = T[k];
-  const ir = (mo, t) => { location.hash = `m${m.n}-${mo}` + (mo === 'aprender' || mo === 'praticar' ? '-' + t : ''); };
-  $('topo').innerHTML = `<a class="voltar" href="#inicio"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>${m.nome}</h1><div class="tabs" role="tablist" aria-label="Modo de estudo">${MODOS.map(([v, t]) => `<button role="tab" data-m="${v}" aria-selected="${v === modo}">${t}${v === 'erros' ? '<span id="qe"></span>' : ''}</button>`).join('')}</div>`;
+  const ir = (mo, t) => abrir(mo === 'aprender' ? aula(t) : `${BASE}#m${m.n}-${mo}` + (mo === 'praticar' ? '-' + t : ''));
+  $('topo').innerHTML = `<a class="voltar" href="${BASE}"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>${m.nome}</h1><div class="tabs" role="tablist" aria-label="Modo de estudo">${MODOS.map(([v, t]) => `<button role="tab" data-m="${v}" aria-selected="${v === modo}">${t}${v === 'erros' ? '<span id="qe"></span>' : ''}</button>`).join('')}</div>`;
   $('topo').querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.m, top.id); };
   const comTopicos = modo === 'aprender' || modo === 'praticar';
   $('tela').innerHTML = `${comTopicos ? '<section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"></div></section>' : ''}${modo === 'aprender' ? '<section class="card texto" id="texto"></section><section class="card" id="extra"></section>' : ''}<section class="card" id="area"></section>`;
   const conta = () => { const n = TI.listaErros().length; $('qe').textContent = n ? ` (${n})` : ''; };
-  const chips = () => { $('chips').innerHTML = T.map((t, i) => { const p = TI.pct(t.id); return `<button type="button" data-t="${t.id}" aria-pressed="${t === top}">${i + 1}. ${t.nome}${p ? `<small>${p.p}%</small>` : ''}</button>`; }).join(''); const s = $('chips').querySelector('[aria-pressed=true]'); $('chips').scrollLeft = s.offsetLeft - $('chips').offsetLeft - 12; };
+  const chips = () => { $('chips').innerHTML = T.map((t, i) => { const p = TI.pct(t.id); const d = `${i + 1}. ${t.nome}${p ? `<small>${p.p}%</small>` : ''}`; return modo === 'aprender' ? `<a href="${aula(t.id)}"${t === top ? ' aria-current="page"' : ''}>${d}</a>` : `<button type="button" data-t="${t.id}" aria-pressed="${t === top}">${d}</button>`; }).join(''); const s = $('chips').querySelector('[aria-pressed=true],[aria-current]'); $('chips').scrollLeft = s.offsetLeft - $('chips').offsetLeft - 12; };
   const area = $('area'); conta();
   if (comTopicos) { chips(); $('chips').onclick = e => { const b = e.target.closest('button'); if (b) ir(modo, b.dataset.t); }; }
   if (modo === 'aprender') {
@@ -80,9 +83,31 @@ function tela(m, modo, id) {
 }
 
 function rota() {
-  const [a, modo, id] = location.hash.slice(1).split('-'), m = TI.modulos.find(x => 'm' + x.n === a && (!id || x.topicos.some(t => t.id === id))) || (id && TI.modulos.find(x => x.topicos.some(t => t.id === id)));
-  if (m && MODOS.some(x => x[0] === modo)) tela(m, modo, id); else inicio();
+  ultimo = location.href;
+  const [a, modo, id] = location.hash.slice(1).split('-'), tem = (x, t) => x.topicos.some(y => y.id === t);
+  const m = TI.modulos.find(x => 'm' + x.n === a && (!id || tem(x, id))) || (id && TI.modulos.find(x => tem(x, id)));
+  if (m && modo !== 'aprender' && MODOS.some(x => x[0] === modo)) {
+    if (location.pathname !== BASE) history.replaceState(null, '', BASE + location.hash);
+    document.title = `${m.nome} | ELNY Informática`; tela(m, modo, id);
+  } else {
+    const nome = location.pathname.slice(BASE.length).split('/')[0];
+    const t = m && modo === 'aprender' ? id || m.topicos[0].id : Object.keys(ENDERECOS).find(k => ENDERECOS[k] === nome), mt = t && TI.modulos.find(x => tem(x, t));
+    if (mt) {
+      if (location.pathname + location.hash !== aula(t)) history.replaceState(null, '', aula(t));
+      document.title = `${mt.topicos.find(x => x.id === t).nome} | ${mt.nome} | ELNY Informática`; tela(mt, 'aprender', t);
+    } else { document.title = 'ELNY Informática'; inicio(); }
+  }
+  ultimo = location.href;
 }
-window.addEventListener('hashchange', () => { rota(); window.scrollTo(0, 0); });
+let ultimo = '';
+const mudou = () => { if (location.href !== ultimo) { rota(); window.scrollTo(0, 0); } };
+window.addEventListener('popstate', mudou);
+window.addEventListener('hashchange', mudou);
+// links para aulas e para a lista de módulos abrem sem recarregar a página
+document.addEventListener('click', e => {
+  const l = e.target.closest && e.target.closest('a[href^="' + BASE + '"]');
+  if (!l || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || l.target) return;
+  e.preventDefault(); abrir(l.getAttribute('href'));
+});
 rota();
 }

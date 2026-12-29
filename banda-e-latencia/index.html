@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banda e latência | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Banda e latência, passo a passo e grátis. Você contratou uma internet &quot;de 500 mega&quot; e, mesmo assim, a chamada de vídeo trava. Como pode? É que &quot;velocidade…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/banda-e-latencia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Banda e latência | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Banda e latência, passo a passo e grátis. Você contratou uma internet &quot;de 500 mega&quot; e, mesmo assim, a chamada de vídeo trava. Como pode? É que &quot;velocidade…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/banda-e-latencia/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/" aria-current="page">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Banda e latência</h2><p>Você contratou uma internet "de 500 mega" e, mesmo assim, a chamada de vídeo trava. Como pode? É que "velocidade" mistura duas coisas diferentes. Pense em uma <b>estrada</b>:</p>
+    <ul><li>O <b>número de faixas</b> diz quantos carros passam ao mesmo tempo. Na rede, é a <b>largura de banda</b>.</li><li>O <b>tempo de viagem</b> diz quanto cada carro demora para chegar. Na rede, é a <b>latência</b>.</li></ul>
+    <p>Abrir mais faixas deixa passar mais carros, mas não encurta a viagem.</p>
+    <p class="regra"><b>Banda</b> é <b>quanto</b> cabe por segundo. <b>Latência</b> é <b>quanto tempo</b> demora para chegar.</p>
+    <h3>1. Largura de banda</h3>
+    <p>É a capacidade máxima da ligação, medida em <b>bits por segundo</b>: Mb/s (milhões) ou Gb/s (bilhões). O "500 mega" do plano são 500 Mb/s.</p>
+    <p><i>Em cabos e no rádio, "banda" também pode ser uma faixa de frequências, medida em hertz: o cabo Cat 6, por exemplo, é de 250 MHz. A ideia é parecida: faixa maior, mais dados por segundo.</i></p>
+    <h3>2. Bits e bytes: divida por 8</h3>
+    <p>O plano é vendido em <b>bits</b> (b minúsculo). O tamanho dos arquivos aparece em <b>bytes</b> (B maiúsculo). Um byte tem 8 bits. Então:</p>
+    <p>500 Mb/s ÷ 8 = <b>62,5 MB/s</b>. Um arquivo de 625 MB leva, no melhor caso, 625 ÷ 62,5 = <b>10 segundos</b>.</p>
+    <h3>3. Vazão: o que passa de verdade</h3>
+    <p>A <b>vazão</b> (<i>throughput</i>) é quanto a rede entrega na prática. Ela fica abaixo da banda, porque o caminho é dividido com outras pessoas, há erros e parte dos dados são cabeçalhos. A banda é o limite da estrada; a vazão é o trânsito do dia.</p>
+    <h3>4. Latência</h3>
+    <p>É o tempo que o dado leva da origem ao destino, em <b>milissegundos</b> (ms). O <b>ping</b> mede a <b>ida e a volta</b> (RTT). De onde vem a demora:</p>
+    <ul><li><b>Distância:</b> na fibra, a luz leva cerca de 5 ms para cada 1.000 km, só na ida.</li><li><b>Filas:</b> o pacote espera a vez nos roteadores cheios.</li><li><b>Equipamentos:</b> cada um no caminho gasta um tempinho para tratar o pacote.</li><li><b>Envio:</b> o tempo de colocar todos os bits na linha. É só aqui que a banda ajuda.</li></ul>
+    <h3>5. Jitter e perda</h3>
+    <ul><li><b>Jitter:</b> a <b>variação</b> da latência. Se um pacote leva 20 ms e o seguinte leva 200 ms, a voz picota, mesmo com a média boa.</li><li><b>Perda de pacotes:</b> os que não chegaram. Em um download, são reenviados. Em uma conversa ao vivo, não dá tempo.</li></ul>
+    <h3>Quem precisa de quê</h3>
+    <div class="rola"><table><thead><tr><th>Uso</th><th>O que pesa mais</th></tr></thead><tbody><tr><td>Baixar arquivos grandes</td><td>Banda</td></tr><tr><td>Chamadas de voz e vídeo</td><td>Latência baixa, pouco jitter e pouca perda</td></tr><tr><td>Jogos on-line</td><td>Latência baixa e estável; gastam pouca banda</td></tr></tbody></table></div>
+    <p>Para conversas, a ITU recomenda até <b>150 ms</b> em cada sentido para que quase ninguém note o atraso. E recomenda não planejar redes com mais de 400 ms.</p>
+    <h3>Em resumo</h3>
+    <p>Banda é capacidade, vazão é o que passa de fato, latência é a demora, jitter é a demora que varia. Para saber em quantos segundos um arquivo chega: multiplique os megabytes por 8 e divida pelos Mb/s.</p><p class="fontes"><b>Fontes oficiais:</b> ITU-T G.114, atraso; RFC 3393, variação do atraso; Microsoft, termos de desempenho de rede; Belden, guia de projeto de cabeamento de cobre.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

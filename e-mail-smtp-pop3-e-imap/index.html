@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mail: SMTP, POP3 e IMAP | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="E-mail: SMTP, POP3 e IMAP, passo a passo e grátis. O e-mail usa protocolos diferentes para enviar e para receber. Quem lê no celular e no computador prefere…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/e-mail-smtp-pop3-e-imap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="E-mail: SMTP, POP3 e IMAP | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="E-mail: SMTP, POP3 e IMAP, passo a passo e grátis. O e-mail usa protocolos diferentes para enviar e para receber. Quem lê no celular e no computador prefere…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/e-mail-smtp-pop3-e-imap/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/" aria-current="page">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>E-mail: SMTP, POP3 e IMAP</h2><p>O e-mail usa protocolos diferentes para <b>enviar</b> e para <b>receber</b>.</p>
+    <div class="rola"><table><thead><tr><th>Protocolo</th><th>Faz</th><th>Porta</th></tr></thead><tbody><tr><td>SMTP</td><td>Envia: do seu programa ao servidor e de servidor para servidor</td><td>25 (e 587 para o envio pelo usuário)</td></tr><tr><td>POP3</td><td>Baixa as mensagens para o aparelho; em geral, apaga do servidor</td><td>110 (995 com TLS)</td></tr><tr><td>IMAP</td><td>Lê e organiza direto no servidor; pastas sincronizadas em todos os aparelhos</td><td>143 (993 com TLS)</td></tr></tbody></table></div>
+    <h3>POP3 ou IMAP?</h3>
+    <p>Quem lê no celular e no computador prefere o <b>IMAP</b>: o que você lê ou apaga em um aparelho aparece igual no outro. O <b>POP3</b> foi pensado para baixar e guardar localmente, sem gerenciar pastas no servidor.</p>
+    <p class="regra"><b>S</b>MTP <b>S</b>ai (envia). POP3 e IMAP chegam (recebem).</p>
+    <p>O webmail (ler e-mail no navegador) é um site: o navegador fala HTTPS com o servidor, que por trás usa esses protocolos.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 5321, SMTP; RFC 1939, POP3; RFC 9051, IMAP; RFC 8314, e-mail com TLS; IANA, registro de portas.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

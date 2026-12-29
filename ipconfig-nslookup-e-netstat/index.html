@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ipconfig, nslookup e netstat | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="ipconfig, nslookup e netstat, passo a passo e grátis. &quot;A internet não funciona.&quot; Antes de reiniciar tudo, o técnico faz três perguntas. Cada uma tem o seu…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/ipconfig-nslookup-e-netstat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ipconfig, nslookup e netstat | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="ipconfig, nslookup e netstat, passo a passo e grátis. &quot;A internet não funciona.&quot; Antes de reiniciar tudo, o técnico faz três perguntas. Cada uma tem o seu…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/ipconfig-nslookup-e-netstat/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/" aria-current="page">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>ipconfig, nslookup e netstat</h2><p>"A internet não funciona." Antes de reiniciar tudo, o técnico faz três perguntas. Cada uma tem o seu comando no Windows:</p>
+    <div class="rola"><table><thead><tr><th>Pergunta</th><th>Comando</th></tr></thead><tbody><tr><td>Este computador está bem configurado?</td><td><code>ipconfig</code></td></tr><tr><td>O nome do site vira endereço?</td><td><code>nslookup</code></td></tr><tr><td>Quem está conversando com quem?</td><td><code>netstat</code></td></tr></tbody></table></div>
+    <p>Junto deles entra o <code>ping</code>, para saber se um endereço responde. Para usar, abra o Prompt de Comando: tecla Windows, digite <code>cmd</code> e Enter.</p>
+    <h3>1. ipconfig: a configuração</h3>
+    <div class="rola"><table><thead><tr><th>Comando</th><th>O que faz</th></tr></thead><tbody><tr><td><code>ipconfig</code></td><td>Mostra o IP, a máscara e o gateway de cada adaptador</td></tr><tr><td><code>ipconfig /all</code></td><td>Mostra a configuração completa, com MAC, servidor DHCP e servidores DNS</td></tr><tr><td><code>ipconfig /release</code></td><td>Devolve o endereço recebido do DHCP</td></tr><tr><td><code>ipconfig /renew</code></td><td>Pede uma nova configuração ao servidor DHCP</td></tr><tr><td><code>ipconfig /flushdns</code></td><td>Limpa a cache de DNS do computador</td></tr><tr><td><code>ipconfig /displaydns</code></td><td>Mostra a cache de DNS do computador</td></tr></tbody></table></div>
+    <p><b>O que olhar:</b></p>
+    <ul><li>Endereço que começa com <b>169.254</b>: o DHCP não respondeu.</li><li><b>Gateway</b> vazio: o computador não tem por onde sair da rede.</li><li><b>Servidores DNS</b> errados: os nomes não abrem.</li></ul>
+    <p class="regra"><b>/release</b> solta o endereço, <b>/renew</b> pede de novo, <b>/flushdns</b> joga fora os nomes guardados.</p>
+    <h3>2. nslookup: a tradução dos nomes</h3>
+    <ul><li><code>nslookup www.exemplo.com.br</code>: pergunta ao servidor DNS configurado.</li><li><code>nslookup www.exemplo.com.br 1.1.1.1</code>: pergunta a <b>outro</b> servidor. Serve para comparar.</li><li><code>nslookup -type=mx exemplo.com.br</code>: pede um tipo de registro, aqui o do e-mail.</li><li><code>nslookup</code>, sozinho: entra no modo interativo; <code>exit</code> sai.</li></ul>
+    <div class="rola"><table><thead><tr><th>Resposta</th><th>O que quer dizer</th></tr></thead><tbody><tr><td>Resposta não autoritativa</td><td>Veio do resolvedor, e não do dono do domínio. É normal.</td></tr><tr><td>Non-existent domain</td><td>O nome não existe: confira se foi digitado certo.</td></tr><tr><td>Timed out</td><td>O servidor DNS não respondeu a tempo.</td></tr></tbody></table></div>
+    <p>O <code>nslookup</code> pergunta <b>direto ao servidor</b>, sem usar a cache do Windows. Já o navegador e o <code>ping</code> usam a cache. Se os dois mostram endereços diferentes, a cache pode estar velha.</p>
+    <h3>3. netstat: as conexões</h3>
+    <div class="rola"><table><thead><tr><th>Opção</th><th>O que mostra</th></tr></thead><tbody><tr><td><code>-a</code></td><td>Todas as conexões e as portas à escuta</td></tr><tr><td><code>-n</code></td><td>Endereços e portas em números, sem traduzir nomes</td></tr><tr><td><code>-o</code></td><td>O número do processo (PID) dono de cada conexão</td></tr><tr><td><code>-b</code></td><td>O nome do programa; exige abrir o Prompt como administrador</td></tr><tr><td><code>-r</code></td><td>A tabela de rotas, igual ao <code>route print</code></td></tr><tr><td><code>-e</code> e <code>-s</code></td><td>Estatísticas da placa e de cada protocolo</td></tr></tbody></table></div>
+    <p>As opções se juntam: <code>netstat -ano</code> é a combinação mais útil. Com o PID, você acha o programa no Gerenciador de Tarefas.</p>
+    <div class="rola"><table><thead><tr><th>Estado</th><th>Significado</th></tr></thead><tbody><tr><td>LISTENING</td><td>Porta aberta, esperando alguém se conectar</td></tr><tr><td>ESTABLISHED</td><td>Conexão ativa, com dados podendo passar</td></tr><tr><td>TIME_WAIT</td><td>Conexão já encerrada, aguardando um tempo antes de sumir</td></tr><tr><td>CLOSE_WAIT</td><td>O outro lado encerrou; falta o programa daqui fechar</td></tr></tbody></table></div>
+    <h3>A ordem do diagnóstico</h3>
+    <ol><li><code>ipconfig /all</code>: tenho IP, gateway e DNS?</li><li><code>ping</code> no gateway: a rede local funciona?</li><li><code>ping</code> em um IP de fora: a internet funciona?</li><li><code>nslookup</code>: o nome é traduzido?</li></ol>
+    <p>Vá do mais perto para o mais longe. O primeiro passo que falhar mostra onde está o problema. Só não esqueça: alguns equipamentos são configurados para <b>não responder</b> ao ping.</p>
+    <p>No Linux, <code>ip addr</code> mostra os endereços de cada placa, <code>dig</code> (ou <code>nslookup</code>) consulta o DNS e <code>ss</code> mostra as conexões, como o netstat.</p>
+    <h3>Em resumo</h3>
+    <p>ipconfig olha para dentro do computador, nslookup testa os nomes, netstat mostra as conversas em andamento.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, ipconfig, nslookup, netstat e ping; RFC 9293, estados da conexão TCP; Manual do iproute2, ip e ss; Manual do BIND (ISC), dig.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

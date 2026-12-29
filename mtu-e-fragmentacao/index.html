@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTU e fragmentação | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="MTU e fragmentação, passo a passo e grátis. Um caminhão alto chega a um túnel baixo. Há duas saídas: dividir a carga em caminhões menores ou voltar e avisar…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/mtu-e-fragmentacao/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="MTU e fragmentação | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="MTU e fragmentação, passo a passo e grátis. Um caminhão alto chega a um túnel baixo. Há duas saídas: dividir a carga em caminhões menores ou voltar e avisar…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/mtu-e-fragmentacao/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/" aria-current="page">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>MTU e fragmentação</h2><p>Um caminhão alto chega a um túnel baixo. Há duas saídas: <b>dividir a carga</b> em caminhões menores ou <b>voltar e avisar</b> que ali não passa. Na rede, a altura do túnel é o <b>MTU</b>.</p>
+    <p><b>MTU</b> (unidade máxima de transmissão) é o tamanho do maior pacote que um trecho da rede aceita. Na Ethernet comum são <b>1.500 bytes</b>, contando o cabeçalho IP. Cada trecho do caminho pode ter o seu.</p>
+    <h3>Dividir a carga: a fragmentação</h3>
+    <p>No IPv4, se o pacote é maior que o próximo trecho, o roteador pode cortá-lo em <b>fragmentos</b>. Cada fragmento vira um pacote, com o seu próprio cabeçalho.</p>
+    <p class="regra">Quem <b>corta</b> é a origem ou um roteador do caminho. Quem <b>junta</b> é só o <b>destino</b>.</p>
+    <h3>Como o destino remonta</h3>
+    <div class="rola"><table><thead><tr><th>Campo do cabeçalho</th><th>Para que serve</th></tr></thead><tbody><tr><td><b>Identificação</b></td><td>O mesmo número em todos os pedaços do mesmo pacote</td></tr><tr><td><b>MF</b> (mais fragmentos)</td><td>1 = ainda vem mais; 0 = este é o último</td></tr><tr><td><b>Deslocamento</b> (offset)</td><td>Em que posição o pedaço se encaixa, contada <b>de 8 em 8 bytes</b></td></tr><tr><td><b>DF</b> (não fragmentar)</td><td>1 = proibido cortar</td></tr></tbody></table></div>
+    <h3>A conta, passo a passo</h3>
+    <p>Um pacote de 4.000 bytes vai passar por um trecho de MTU 1.500.</p>
+    <ol><li>Tire o cabeçalho: 4.000 − 20 = <b>3.980</b> bytes de dados.</li><li>Em cada fragmento cabem 1.500 − 20 = <b>1.480</b> bytes de dados. Esse número precisa ser múltiplo de 8, e 1.480 é.</li><li>Divida: 1.480 + 1.480 + 1.020 = 3.980. São <b>3 fragmentos</b>.</li><li>Devolva 20 bytes de cabeçalho a cada um.</li></ol>
+    <div class="rola"><table><thead><tr><th>Nº</th><th>Dados</th><th>Total</th><th>MF</th><th>Deslocamento</th></tr></thead><tbody><tr><td>1º</td><td>1.480</td><td>1.500</td><td>1</td><td>0 ÷ 8 = <b>0</b></td></tr><tr><td>2º</td><td>1.480</td><td>1.500</td><td>1</td><td>1.480 ÷ 8 = <b>185</b></td></tr><tr><td>3º</td><td>1.020</td><td>1.040</td><td>0</td><td>2.960 ÷ 8 = <b>370</b></td></tr></tbody></table></div>
+    <h3>Voltar e avisar: o DF</h3>
+    <p>Com <b>DF = 1</b>, o roteador não pode cortar. Ele <b>descarta</b> o pacote e avisa a origem por ICMP (destino inalcançável, "é preciso fragmentar"). A origem passa a mandar pacotes menores. Assim ela descobre o menor MTU do caminho, o <b>MTU do caminho</b> (Path MTU).</p>
+    <p>Se um firewall bloqueia esse ICMP, a origem nunca recebe o aviso. O sintoma é curioso: a conexão abre, textos curtos passam, mas páginas e arquivos grandes <b>travam</b>.</p>
+    <h3>Por que evitar fragmentos</h3>
+    <ul><li>Se <b>um</b> pedaço se perde, o pacote <b>inteiro</b> é perdido.</li><li>Cada pedaço gasta mais 20 bytes de cabeçalho.</li></ul>
+    <h3>No IPv6</h3>
+    <p>Os roteadores <b>não fragmentam</b>. Só a origem pode dividir. Em troca, todo trecho precisa aceitar pelo menos <b>1.280 bytes</b>.</p>
+    <h3>Em resumo</h3>
+    <p>MTU é o tamanho máximo por trecho. Pacote maior é cortado (DF = 0) ou descartado com aviso (DF = 1). O destino junta os pedaços pelo número, pelo MF e pelo deslocamento.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 791, IPv4 (fragmentação); RFC 8900, problemas da fragmentação; RFC 1191, MTU do caminho; RFC 2923, falhas na descoberta do MTU; RFC 8200, IPv6; RFC 894, IP sobre Ethernet.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

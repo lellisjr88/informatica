@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modos de transmissão | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Modos de transmissão, passo a passo e grátis. Walkie-talkie é o exemplo clássico de half-duplex: fala um, diz &quot;câmbio&quot;, fala o outro. O broadcast fica preso…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/simplex-half-duplex-e-full-duplex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Modos de transmissão | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Modos de transmissão, passo a passo e grátis. Walkie-talkie é o exemplo clássico de half-duplex: fala um, diz &quot;câmbio&quot;, fala o outro. O broadcast fica preso…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/simplex-half-duplex-e-full-duplex/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/" aria-current="page">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Modos de transmissão</h2><h3>Quanto ao sentido</h3>
+    <div class="rola"><table><thead><tr><th>Modo</th><th>Como funciona</th><th>Exemplo</th></tr></thead><tbody><tr><td>Simplex</td><td>Só em um sentido, sempre</td><td>Rádio FM, TV aberta</td></tr><tr><td>Half-duplex</td><td>Nos dois sentidos, mas <b>um de cada vez</b></td><td>Walkie-talkie; Ethernet com hub</td></tr><tr><td>Full-duplex</td><td>Nos dois sentidos <b>ao mesmo tempo</b></td><td>Ligação telefônica; porta de switch</td></tr></tbody></table></div>
+    <p class="regra">Walkie-talkie é o exemplo clássico de <b>half-duplex</b>: fala um, diz "câmbio", fala o outro.</p>
+    <h3>Quanto aos destinatários</h3>
+    <div class="rola"><table><thead><tr><th>Tipo</th><th>Para quem vai</th><th>Exemplo</th></tr></thead><tbody><tr><td>Unicast</td><td>Um único destino</td><td>Abrir uma página: seu computador e o servidor</td></tr><tr><td>Multicast</td><td>Um grupo que pediu para receber</td><td>Transmissão de vídeo para quem entrou no grupo</td></tr><tr><td>Broadcast</td><td>Todos da rede local</td><td>Pedido do ARP: "quem tem este IP?"</td></tr><tr><td>Anycast</td><td>Um só de um grupo: o mais próximo pelas rotas da rede</td><td>Servidores de DNS espalhados pelo mundo, com o mesmo endereço</td></tr></tbody></table></div>
+    <p>O broadcast fica preso na rede local: o roteador não o repassa. O multicast só chega a quem se inscreveu no grupo, o que economiza banda. No anycast, "mais próximo" é o de melhor rota, que nem sempre é o mais perto no mapa.</p>
+    <p class="regra">O <b>IPv6 não tem broadcast</b>: quem faz esse papel é o multicast. O anycast existe no IPv4 e no IPv6.</p>
+    <h3>Serial e paralela</h3>
+    <p>Na <b>serial</b>, os bits vão um atrás do outro, por um caminho. Na <b>paralela</b>, vários bits vão juntos, por vários fios. As redes usam transmissão serial.</p><p class="fontes"><b>Fontes oficiais:</b> Cisco, Ethernet (half e full-duplex); RFC 4291, unicast, multicast e anycast no IPv6; RFC 7094, anycast; RFC 8386, alcance do broadcast.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

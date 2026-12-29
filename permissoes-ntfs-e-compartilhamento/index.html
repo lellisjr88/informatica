@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permissões e compartilhamento | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Permissões e compartilhamento, passo a passo e grátis. Permissão responde a duas perguntas: quem acessa e o que pode fazer. Existem duas portas em sequência…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/permissoes-ntfs-e-compartilhamento/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Permissões e compartilhamento | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Permissões e compartilhamento, passo a passo e grátis. Permissão responde a duas perguntas: quem acessa e o que pode fazer. Existem duas portas em sequência…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/permissoes-ntfs-e-compartilhamento/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/" aria-current="page">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Permissões e compartilhamento</h2><p>Permissão responde a duas perguntas: <b>quem</b> acessa e <b>o que</b> pode fazer.</p>
+    <div class="rola"><table><thead><tr><th>Permissão NTFS</th><th>Permite</th></tr></thead><tbody><tr><td>Leitura</td><td>Abrir e ver</td></tr><tr><td>Ler e executar</td><td>Abrir e rodar programas</td></tr><tr><td>Gravação</td><td>Criar e gravar dados</td></tr><tr><td>Modificar</td><td>Ler, gravar e <b>excluir</b></td></tr><tr><td>Controle total</td><td>Tudo, inclusive <b>mudar permissões</b> e tomar posse</td></tr></tbody></table></div>
+    <h3>Três regras que resolvem quase tudo</h3>
+    <ol><li><b>As permissões somam.</b> Se um grupo dá Leitura e outro dá Modificar, a pessoa pode Modificar.</li><li><b>Negar vence Permitir</b>, no mesmo nível.</li><li><b>O que é definido direto no item (explícito) vence o herdado</b> da pasta de cima.</li></ol>
+    <h3>Pasta compartilhada na rede</h3>
+    <p>Existem duas portas em sequência: a permissão de <b>compartilhamento</b> (Leitura, Alteração, Controle total) e a permissão <b>NTFS</b>.</p>
+    <p class="regra">Pela rede, vale a <b>mais restritiva</b> das duas. Sentado no próprio PC, vale <b>só a NTFS</b>.</p>
+    <p>O endereço de rede é <code>\\servidor\pasta</code> (caminho UNC). Um <code>$</code> no fim do nome <b>oculta</b> o compartilhamento da lista, mas não o protege.</p>
+    <h3>Copiar e mover no NTFS</h3>
+    <p>A <b>cópia</b> é um arquivo novo: herda as permissões do destino. Ao <b>mover dentro do mesmo volume</b>, as permissões explícitas vão junto com o arquivo. Ao mover para <b>outro volume</b>, ele herda as do destino, como na cópia.</p>
+    <h3>Por dentro</h3>
+    <p>Cada arquivo tem um <b>proprietário</b> e uma lista de acesso, a <b>ACL</b>. Cada linha da lista é uma <b>ACE</b>: quem, Permitir ou Negar, e qual permissão.</p>
+    <p>Negar uma permissão retira <b>só aquela</b>. Quem tem Modificar e recebe Negar Gravação ainda consegue ler.</p>
+    <p>No Prompt, use <code>icacls</code>: <code>icacls D:\Notas /grant Setor:(M)</code>. Siglas: F controle total, M modificar, RX ler e executar, R leitura, W gravação.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, ordem das permissões; Microsoft, copiar e mover; Microsoft, icacls; Microsoft, permissões de compartilhamento e NTFS; Microsoft, compartilhamento oculto.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

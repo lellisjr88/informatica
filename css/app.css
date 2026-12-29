@@ -41,10 +41,11 @@ footer{padding:0 16px 40px;color:var(--soft);font-size:14px}
 .dica{color:var(--soft);font-size:15px;margin:0 0 12px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;text-align:left}
-.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--sobre)}
+.chips button,.chips a{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;text-align:left}
+.chips a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+.chips button[aria-pressed=true],.chips a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--sobre)}
 .chips small{font-size:13px;margin-left:6px;color:var(--ok)}
-.chips button[aria-pressed=true] small{color:inherit}
+.chips button[aria-pressed=true] small,.chips a[aria-current] small{color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acts button,.btn{min-height:50px;padding:8px 20px;border-radius:10px;border:2px solid var(--acc);background:transparent;color:var(--acc);font-weight:800}
 .acts .go,.btn.go{background:var(--acc);color:var(--sobre);flex:1 1 180px;font-size:18px}
@@ -146,7 +147,7 @@ details[open]{padding-bottom:14px}
 .conx figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:15px}
 .conx svg{height:58px;width:100%}
 @media(max-width:480px){.card{padding:15px}th,td{padding:5px 6px;font-size:14px}.alt{grid-template-columns:22px 22px minmax(0,1fr);padding:10px}.tabs{gap:4px}}
-@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -15px;padding:4px 15px 8px}#chips button{flex:none}}
+@media(max-width:600px){#chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -15px;padding:4px 15px 8px}#chips button,#chips a{flex:none}}
 .discos .ent{border-color:var(--line);background:var(--bg)}
 .discos .ent[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--sobre)}
 .ent b,.lamp b{font:700 24px Nunito,system-ui,sans-serif}

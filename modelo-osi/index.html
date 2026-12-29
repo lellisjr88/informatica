@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo OSI | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Modelo OSI, passo a passo e grátis. O modelo OSI (Open Systems Interconnection) divide a comunicação em 7 camadas. Cada camada faz uma parte do trabalho e…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/modelo-osi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Modelo OSI | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Modelo OSI, passo a passo e grátis. O modelo OSI (Open Systems Interconnection) divide a comunicação em 7 camadas. Cada camada faz uma parte do trabalho e…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/modelo-osi/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/" aria-current="page">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Modelo OSI</h2><p>O <b>modelo OSI</b> (Open Systems Interconnection) divide a comunicação em <b>7 camadas</b>. Cada camada faz uma parte do trabalho e presta serviço à camada de cima. Ele foi publicado pela ISO e pela ITU-T, na recomendação X.200. É um <b>modelo de referência</b>: serve para entender e organizar, não é um protocolo que se instala.</p>
+    <div class="rola"><table><thead><tr><th>Nº</th><th>Camada</th><th>Unidade (PDU)</th><th>O que faz</th><th>Exemplos</th></tr></thead><tbody><tr><td>7</td><td><b>Aplicação</b></td><td>Dados</td><td>Interface da rede com os programas do usuário.</td><td>HTTP, DNS, SMTP, FTP</td></tr><tr><td>6</td><td><b>Apresentação</b></td><td>Dados</td><td>Formato dos dados: codificação de caracteres, compressão e criptografia.</td><td>Conversão de formatos, criptografia</td></tr><tr><td>5</td><td><b>Sessão</b></td><td>Dados</td><td>Abre, mantém e encerra o diálogo entre as aplicações, com pontos de sincronização.</td><td>Controle de diálogo</td></tr><tr><td>4</td><td><b>Transporte</b></td><td>Segmento</td><td>Comunicação fim a fim entre os programas, com portas. Pode garantir entrega, ordem e controle de fluxo.</td><td>TCP, UDP</td></tr><tr><td>3</td><td><b>Rede</b></td><td>Pacote</td><td>Endereço lógico (IP) e roteamento: escolhe o caminho entre redes diferentes.</td><td>IP, ICMP, roteador</td></tr><tr><td>2</td><td><b>Enlace</b></td><td>Quadro</td><td>Entrega entre vizinhos da mesma rede, usando o endereço MAC. Detecta erros (FCS) e controla o acesso ao meio.</td><td>Ethernet, Wi-Fi, switch, placa de rede</td></tr><tr><td>1</td><td><b>Física</b></td><td>Bits</td><td>Transforma bits em sinais elétricos, luz ou rádio. Define cabos, conectores e pinos.</td><td>Cabo, conector RJ-45, hub, repetidor</td></tr></tbody></table></div>
+    <p class="regra">De baixo para cima: <b>F</b>ísica, <b>E</b>nlace, <b>R</b>ede, <b>T</b>ransporte, <b>S</b>essão, <b>A</b>presentação, <b>A</b>plicação. Para lembrar: <b>"Fui Encontrar Raquel Tomando Suco Ali Atrás"</b>.</p>
+    <h3>A unidade de cada camada</h3>
+    <ul class="fluxo"><li>Bits<small>1 · Física</small></li><li>Quadro<small>2 · Enlace</small></li><li>Pacote<small>3 · Rede</small></li><li>Segmento<small>4 · Transporte</small></li><li>Dados<small>5, 6 e 7</small></li></ul>
+    <p>No UDP, a unidade da camada 4 costuma ser chamada de <b>datagrama</b>.</p>
+    <h3>Encapsulamento</h3>
+    <p>Ao <b>enviar</b>, os dados descem as camadas e cada uma acrescenta seu <b>cabeçalho</b> (a camada de enlace também põe o FCS no fim). Ao <b>receber</b>, o caminho é o inverso: cada camada lê e retira o próprio cabeçalho. Isso é o <b>desencapsulamento</b>.</p>
+    <h3>Duas subcamadas do enlace</h3>
+    <p>Pelo IEEE 802, a camada de enlace se divide em <b>LLC</b> (controle do enlace lógico, que conversa com a camada de rede) e <b>MAC</b> (controle de acesso ao meio, que conversa com a física).</p><p class="fontes"><b>Fontes oficiais:</b> ITU-T X.200, modelo de referência OSI; IEEE 802, subcamadas do enlace.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

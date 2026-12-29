@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipamentos de rede | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Equipamentos de rede, passo a passo e grátis. Hub repete para todos. Switch entrega só ao destino. Roteador liga redes diferentes. O &quot;roteador&quot; de casa…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/equipamentos-de-rede/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Equipamentos de rede | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Equipamentos de rede, passo a passo e grátis. Hub repete para todos. Switch entrega só ao destino. Roteador liga redes diferentes. O &quot;roteador&quot; de casa…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/equipamentos-de-rede/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/" aria-current="page">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Equipamentos de rede</h2><div class="rola"><table><thead><tr><th>Equipamento</th><th>Camada OSI</th><th>O que faz</th></tr></thead><tbody><tr><td>Repetidor</td><td>1 · Física</td><td>Regenera o sinal para ir mais longe.</td></tr><tr><td>Hub</td><td>1 · Física</td><td>Repete o sinal para todas as portas, sem olhar endereço. Todos dividem o meio.</td></tr><tr><td>Modem</td><td>1 · Física</td><td>Modula e demodula: converte o sinal digital no da linha da operadora (telefone ou cabo de TV) e vice-versa. Na internet por fibra, quem converte luz em sinal elétrico é a ONU ou ONT, que muita gente também chama de "modem".</td></tr><tr><td>Placa de rede (NIC)</td><td>1 e 2</td><td>Liga o computador à rede e tem o endereço MAC.</td></tr><tr><td>Ponte (bridge)</td><td>2 · Enlace</td><td>Separa segmentos olhando o MAC.</td></tr><tr><td>Switch</td><td>2 · Enlace</td><td>Entrega o quadro só na porta do destino, usando a tabela de MACs.</td></tr><tr><td>Access point</td><td>2 · Enlace</td><td>Liga os dispositivos sem fio à rede cabeada.</td></tr><tr><td>Roteador</td><td>3 · Rede</td><td>Liga redes diferentes e escolhe o caminho pelo endereço IP.</td></tr><tr><td>Switch camada 3</td><td>2 e 3</td><td>Switch que também roteia entre redes internas.</td></tr><tr><td>Firewall</td><td>3 e 4, ou até a 7</td><td>Filtra o tráfego por regras: endereços e portas, ou o conteúdo da aplicação.</td></tr></tbody></table></div>
+    <h3>Como o switch aprende</h3>
+    <ol><li>Chega um quadro: o switch anota o <b>MAC de origem</b> e a porta por onde ele entrou.</li><li>Procura o <b>MAC de destino</b> na tabela.</li><li>Se acha, manda <b>só para aquela porta</b>.</li><li>Se não acha, ou se é broadcast, manda para todas as portas, menos a de entrada. Isso é a <b>inundação</b> (flooding).</li></ol>
+    <p class="regra">Hub <b>repete</b> para todos. Switch <b>entrega</b> só ao destino. Roteador <b>liga redes</b> diferentes.</p>
+    <p>O "roteador" de casa costuma juntar vários aparelhos em um: roteador, switch de 4 portas, access point Wi-Fi e, às vezes, o modem.</p><p class="fontes"><b>Fontes oficiais:</b> Cisco, comutação em LAN; Anatel, Ato 7869/2022 (ONU e ONT).</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

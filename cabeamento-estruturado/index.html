@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabeamento estruturado | Redes: fundamentos | ELNY Informática</title>
+<meta name="description" content="Cabeamento estruturado, passo a passo e grátis. Imagine um prédio em que cada sala passou o próprio cabo, do jeito que deu. Alguém muda de mesa e é preciso…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/cabeamento-estruturado/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cabeamento estruturado | Redes: fundamentos | ELNY Informática">
+<meta property="og:description" content="Cabeamento estruturado, passo a passo e grátis. Imagine um prédio em que cada sala passou o próprio cabo, do jeito que deu. Alguém muda de mesa e é preciso…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/cabeamento-estruturado/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Redes: fundamentos</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tipos-de-rede/">1. Tipos de rede</a><a href="/informatica/internet-intranet-e-extranet/">2. Internet, intranet e extranet</a><a href="/informatica/topologias-de-rede/">3. Topologias</a><a href="/informatica/cabos-de-par-trancado/">4. Cabos de par trançado</a><a href="/informatica/fibra-optica/">5. Fibra óptica</a><a href="/informatica/cabeamento-estruturado/" aria-current="page">6. Cabeamento estruturado</a><a href="/informatica/ethernet-e-endereco-mac/">7. Ethernet e endereço MAC</a><a href="/informatica/modelo-osi/">8. Modelo OSI</a><a href="/informatica/modelo-tcp-ip/">9. Modelo TCP/IP</a><a href="/informatica/equipamentos-de-rede/">10. Equipamentos de rede</a><a href="/informatica/dominios-de-colisao-e-broadcast/">11. Domínios de colisão e broadcast</a><a href="/informatica/simplex-half-duplex-e-full-duplex/">12. Modos de transmissão</a><a href="/informatica/banda-e-latencia/">13. Banda e latência</a></div></section><section class="card texto" id="texto"><h2>Cabeamento estruturado</h2><p>Imagine um prédio em que cada sala passou o próprio cabo, do jeito que deu. Alguém muda de mesa e é preciso furar a parede de novo. Um ponto para de funcionar e ninguém sabe qual dos cabos é o dele.</p>
+    <p>O <b>cabeamento estruturado</b> resolve isso: é uma instalação <b>planejada e padronizada</b>, igual para qualquer uso. A mesma tomada pode servir a um computador, um telefone IP, uma câmera ou um ponto de Wi-Fi. Mudou a mesa? Troca-se um cordão no armário, sem mexer na parede.</p>
+    <h3>O caminho do cabo, da rua até a mesa</h3>
+    <p>São seis partes. Siga na ordem:</p>
+    <ol><li><b>Entrada do edifício</b> (EF, <i>Entrance Facility</i>): onde chegam os cabos da operadora e de outros prédios.</li><li><b>Sala de equipamentos</b> (ER, <i>Equipment Room</i>): o centro da rede do prédio, com os equipamentos principais, como roteador, switch principal e servidores.</li><li><b>Backbone</b>, ou cabeamento vertical: a "espinha dorsal". Liga a sala de equipamentos às salas de cada andar.</li><li><b>Sala de telecomunicações</b> (TR, <i>Telecommunications Room</i>): fica no andar. Recebe o backbone de um lado e distribui os cabos do andar do outro. Pode ser só um armário.</li><li><b>Cabeamento horizontal:</b> os cabos fixos que vão da sala do andar até as tomadas.</li><li><b>Área de trabalho</b> (WA, <i>Work Area</i>): da tomada até o equipamento da pessoa.</li></ol>
+    <p class="regra"><b>Backbone</b> liga <b>salas</b> entre si. <b>Horizontal</b> liga a sala do andar às <b>tomadas</b>. Os nomes vêm da função: um backbone pode até correr deitado, entre dois prédios.</p>
+    <h3>A regra dos 90 + 10</h3>
+    <p>O par trançado vai até 100 metros. No cabeamento estruturado, esses 100 são divididos assim:</p>
+    <div class="rola"><table><thead><tr><th>Trecho</th><th>Limite</th></tr></thead><tbody><tr><td>Cabo horizontal, fixo na parede</td><td><b>90 m</b></td></tr><tr><td>Cordões das duas pontas, somados (armário + mesa)</td><td><b>10 m</b>, com até 5 m em cada ponta</td></tr><tr><td>Total, do switch ao computador: o <b>canal</b></td><td><b>100 m</b></td></tr></tbody></table></div>
+    <p>A parte fixa, sem os cordões, chama-se <b>enlace permanente</b>. E cada tomada tem o <b>próprio cabo</b> até a sala do andar: a topologia é em <b>estrela</b>. O cabo horizontal é contínuo: não se emenda para "puxar mais um ponto". A exceção é o <b>ponto de consolidação</b>, uma conexão prevista no projeto, no máximo uma por cabo.</p>
+    <h3>As peças</h3>
+    <ul><li><b>Patch panel:</b> painel em que terminam os cabos que vêm da parede. É <b>passivo</b>: não tem energia e não decide nada, só organiza.</li><li><b>Patch cord:</b> o cordão curto e flexível. Liga o patch panel ao switch e a tomada ao computador.</li><li><b>Tomada de telecomunicações:</b> o ponto na parede ou no piso. A norma internacional pede <b>no mínimo duas</b> por área de trabalho.</li><li><b>Rack:</b> o armário em que tudo isso é parafusado.</li></ul>
+    <p>Não confunda: o <b>switch</b> é ativo e encaminha os quadros. O <b>patch panel</b> só liga um cabo a outro.</p>
+    <h3>As normas</h3>
+    <div class="rola"><table><thead><tr><th>Norma</th><th>De onde é</th></tr></thead><tbody><tr><td>ABNT NBR 14565</td><td>Brasil, edifícios comerciais</td></tr><tr><td>ABNT NBR 16264</td><td>Brasil, residências</td></tr><tr><td>ANSI/TIA-568</td><td>Estados Unidos; define o T568A e o T568B</td></tr><tr><td>ISO/IEC 11801</td><td>Internacional; a parte 2 trata dos escritórios</td></tr></tbody></table></div>
+    <p>As normas mudam com o tempo: em um projeto de verdade, consulte a edição em vigor.</p>
+    <p>A norma internacional chama de <b>distribuidor</b> cada ponto em que os cabos se encontram: de <b>campus</b> (CD), de <b>edifício</b> (BD) e de <b>piso</b> (FD). Do distribuidor de piso, o cabo segue até a <b>tomada</b> (TO).</p>
+    <h3>Em resumo</h3>
+    <p>Rua → entrada → sala de equipamentos → backbone → sala do andar → horizontal → mesa. No horizontal, 90 m fixos mais 10 m de cordões. Cada tomada com o seu cabo, em estrela.</p><p class="fontes"><b>Fontes oficiais:</b> ISO/IEC 11801-2:2017, prévia pública; Nexans, guia de projeto de cabeamento (2022); Belden, guia de projeto de cabeamento de cobre; The Fiber Optic Association, projeto de cabeamento predial; Panduit, T568A e T568B na ANSI/TIA-568; CAIXA, caderno técnico do SINAPI.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

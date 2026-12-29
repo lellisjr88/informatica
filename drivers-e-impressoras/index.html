@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drivers e impressoras | Energia e Windows | ELNY Informática</title>
+<meta name="description" content="Drivers e impressoras, passo a passo e grátis. Driver é o programa que ensina o Windows a conversar com um aparelho. Drive, sem o segundo R, é uma unidade de…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/drivers-e-impressoras/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Drivers e impressoras | Energia e Windows | ELNY Informática">
+<meta property="og:description" content="Drivers e impressoras, passo a passo e grátis. Driver é o programa que ensina o Windows a conversar com um aparelho. Drive, sem o segundo R, é uma unidade de…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/drivers-e-impressoras/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Energia e Windows</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/energia-eletrica/">1. Energia elétrica</a><a href="/informatica/problemas-da-rede-eletrica/">2. Problemas da rede elétrica</a><a href="/informatica/fonte-de-alimentacao/">3. Fonte de alimentação</a><a href="/informatica/nobreak-estabilizador-e-filtro/">4. Nobreak, estabilizador e filtro</a><a href="/informatica/versoes-e-instalacao-do-windows/">5. Versões e instalação</a><a href="/informatica/area-de-trabalho-e-atalhos-do-windows/">6. Área de trabalho e atalhos</a><a href="/informatica/arquivos-pastas-e-caminhos/">7. Arquivos, pastas e caminhos</a><a href="/informatica/ntfs-fat32-e-exfat/">8. NTFS, FAT32 e exFAT</a><a href="/informatica/contas-de-usuario-e-uac/">9. Contas de usuário e UAC</a><a href="/informatica/permissoes-ntfs-e-compartilhamento/">10. Permissões e compartilhamento</a><a href="/informatica/protecao-do-windows/">11. Proteção do Windows</a><a href="/informatica/drivers-e-impressoras/" aria-current="page">12. Drivers e impressoras</a><a href="/informatica/ferramentas-de-administracao/">13. Ferramentas de administração</a><a href="/informatica/prompt-de-comando-cmd/">14. Prompt de Comando (CMD)</a><a href="/informatica/powershell/">15. PowerShell</a><a href="/informatica/manutencao-e-recuperacao-do-windows/">16. Manutenção e recuperação</a></div></section><section class="card texto" id="texto"><h2>Drivers e impressoras</h2><p><b>Driver</b> é o programa que ensina o Windows a conversar com um aparelho. <b>Drive</b>, sem o segundo R, é uma unidade de armazenamento.</p>
+    <ul class="fluxo"><li>Programa<small>pede para imprimir</small></li><li>Windows<small>recebe o pedido</small></li><li>Driver<small>traduz</small></li><li>Impressora<small>executa</small></li></ul>
+    <h3>Plug and Play</h3>
+    <p>O Windows reconhece o aparelho e procura um driver sozinho. Muitas vezes usa um <b>genérico</b>, que funciona com menos recursos. Para ter todos, instale o do <b>fabricante</b>.</p>
+    <p><b>Nas impressoras, isso está mudando.</b> Desde julho de 2026, o Windows dá preferência ao driver próprio dele, chamado <b>IPP</b>. O do fabricante continua podendo ser instalado pelo pacote que ele oferece.</p>
+    <h3>Driver com problema</h3>
+    <p>No Gerenciador de Dispositivos, abra as propriedades do aparelho e a guia Driver:</p>
+    <ul><li><b>Atualizar:</b> procura um driver mais novo ou usa uma pasta que você indicar.</li><li><b>Reverter:</b> volta ao driver anterior. É a saída quando o defeito começou após uma atualização.</li><li><b>Desinstalar:</b> remove, e o Windows instala de novo ao reiniciar.</li></ul>
+    <p class="regra">Sem driver de rede, o PC não baixa o próprio driver. Use outro computador e um <b>pendrive</b>.</p>
+    <h3>Impressora compartilhada</h3>
+    <ol><li>No PC que tem a impressora, use o perfil de rede <b>Privada</b>, só se você confia em quem está na rede.</li><li>Ative a <b>descoberta de rede</b> e o <b>compartilhamento de arquivos e impressoras</b>.</li><li>Nas propriedades da impressora, marque <b>Compartilhar esta impressora</b>.</li><li>No outro PC, adicione por <code>\\computador\impressora</code>.</li></ol>
+    <p>Impressora ligada direto na rede é adicionada pelo <b>endereço IP</b>. O PC que compartilha uma impressora USB precisa ficar <b>ligado</b>.</p>
+    <p class="regra">O Windows 11 começa com o perfil <b>Pública</b>, que esconde o PC. A Microsoft o recomenda até em casa. Mude para <b>Privada</b> só quando precisar compartilhar.</p><p class="fontes"><b>Fontes oficiais:</b> Microsoft, drivers de impressora; Microsoft, spooler; Microsoft, compartilhar impressora; Microsoft, perfis de rede.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>

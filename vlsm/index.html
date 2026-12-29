@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLSM: sub-redes de tamanhos diferentes | Protocolos, IPv4 e sub-redes | ELNY Informática</title>
+<meta name="description" content="VLSM: sub-redes de tamanhos diferentes, passo a passo e grátis. Imagine repartir uma pizza de 8 fatias entre quatro pessoas. Dar 2 para cada uma parece…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/informatica/vlsm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="VLSM: sub-redes de tamanhos diferentes | Protocolos, IPv4 e sub-redes | ELNY Informática">
+<meta property="og:description" content="VLSM: sub-redes de tamanhos diferentes, passo a passo e grátis. Imagine repartir uma pizza de 8 fatias entre quatro pessoas. Dar 2 para cada uma parece…">
+<meta property="og:url" content="https://elnyeducacao.com.br/informatica/vlsm/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/informatica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in" id="topo"><a class="voltar" href="/informatica/"><span aria-hidden="true">←</span>Voltar aos módulos</a><h1>Protocolos, IPv4 e sub-redes</h1></div></header>
+<main id="tela"><section class="card"><h2>Assuntos, na ordem de estudo</h2><div class="chips" id="chips"><a href="/informatica/tcp-e-udp/">1. TCP e UDP</a><a href="/informatica/portas-e-servicos-de-rede/">2. Portas e serviços</a><a href="/informatica/http-e-https/">3. HTTP e HTTPS</a><a href="/informatica/proxy/">4. Proxy</a><a href="/informatica/dns/">5. DNS</a><a href="/informatica/dns-recursivo-e-iterativo/">6. DNS: recursiva e iterativa</a><a href="/informatica/dhcp/">7. DHCP</a><a href="/informatica/e-mail-smtp-pop3-e-imap/">8. E-mail: SMTP, POP3 e IMAP</a><a href="/informatica/endereco-ipv4-e-classes/">9. Endereço IPv4 e classes</a><a href="/informatica/enderecos-ip-privados-e-especiais/">10. Privados e especiais</a><a href="/informatica/mascara-de-rede-e-cidr/">11. Máscara e CIDR</a><a href="/informatica/calculo-de-sub-redes/">12. Cálculo de sub-redes</a><a href="/informatica/vlsm/" aria-current="page">13. VLSM: sub-redes de tamanhos diferentes</a><a href="/informatica/arp-icmp-ping-e-traceroute/">14. ARP, ICMP, ping e traceroute</a><a href="/informatica/mtu-e-fragmentacao/">15. MTU e fragmentação</a><a href="/informatica/nat-e-pat/">16. NAT e PAT</a><a href="/informatica/ipconfig-nslookup-e-netstat/">17. ipconfig, nslookup e netstat</a><a href="/informatica/snmp-monitorar-a-rede/">18. SNMP: monitorar a rede</a></div></section><section class="card texto" id="texto"><h2>VLSM: sub-redes de tamanhos diferentes</h2><p>Imagine repartir uma pizza de 8 fatias entre quatro pessoas. Dar 2 para cada uma parece justo, mas uma queria 4 e outra só 1. Com sub-redes acontece igual: cortar tudo do mesmo tamanho <b>desperdiça</b> endereços de um lado e <b>falta</b> do outro.</p>
+    <p><b>VLSM</b> (máscara de sub-rede de tamanho variável) é cortar cada pedaço <b>do tamanho que o setor precisa</b>. Cada sub-rede tem a sua própria máscara.</p>
+    <h3>Primeiro, a tabela de tamanhos</h3>
+    <div class="rola"><table><thead><tr><th>Prefixo</th><th>Endereços</th><th>Computadores</th></tr></thead><tbody><tr><td>/30</td><td>4</td><td>2</td></tr><tr><td>/29</td><td>8</td><td>6</td></tr><tr><td>/28</td><td>16</td><td>14</td></tr><tr><td>/27</td><td>32</td><td>30</td></tr><tr><td>/26</td><td>64</td><td>62</td></tr><tr><td>/25</td><td>128</td><td>126</td></tr></tbody></table></div>
+    <p>Procure sempre a primeira linha em que os computadores <b>cabem</b>. Precisa de 30? /27. Precisa de 31? Já é /26.</p>
+    <p>Na ligação entre dois roteadores também existe o <b>/31</b>, que usa os 2 endereços e não reserva rede nem broadcast. Aqui usamos o /30, que segue a conta normal.</p>
+    <h3>O método, em quatro passos</h3>
+    <ol><li><b>Coloque os setores em ordem, do maior para o menor.</b></li><li>Para cada um, ache o menor bloco que serve.</li><li>O primeiro começa no início da rede. Cada um dos outros começa <b>onde o anterior terminou</b>.</li><li>Anote rede, faixa de computadores e broadcast de cada um.</li></ol>
+    <h3>Exemplo, com 192.168.10.0/24</h3>
+    <p>Vendas precisa de 100 computadores, o Financeiro de 50, o Atendimento de 20, e a ligação entre dois roteadores precisa de 2.</p>
+    <div class="rola"><table><thead><tr><th>Setor</th><th>Bloco</th><th>Rede</th><th>Hosts</th><th>Broadcast</th></tr></thead><tbody><tr><td>Vendas (100)</td><td>/25</td><td>.0</td><td>.1 a .126</td><td>.127</td></tr><tr><td>Financeiro (50)</td><td>/26</td><td>.128</td><td>.129 a .190</td><td>.191</td></tr><tr><td>Atendimento (20)</td><td>/27</td><td>.192</td><td>.193 a .222</td><td>.223</td></tr><tr><td>Ligação entre roteadores (2)</td><td>/30</td><td>.224</td><td>.225 a .226</td><td>.227</td></tr></tbody></table></div>
+    <p>Sobram os endereços de .228 a .255 para o futuro. Com quatro pedaços iguais (/26, de 62 computadores), Vendas <b>não caberia</b>.</p>
+    <p class="regra">Comece pelo <b>maior</b>. Um bloco só pode começar em um <b>múltiplo do próprio tamanho</b>: um /25 (128 endereços) começa em 0 ou em 128, nunca em 32.</p>
+    <h3>Por que a ordem importa</h3>
+    <p>Se o Atendimento (bloco de 32) vier primeiro, ele ocupa de 0 a 31. Vendas precisa de 128 e só pode começar em 128. De 32 a 127 fica um <b>buraco</b>. Quem só segue em frente acha que a rede acabou. Quem percebe precisa voltar e encaixar os outros setores ali, uma conta em que é fácil errar e sobrepor redes. Do maior para o menor, os buracos não aparecem.</p>
+    <h3>VLSM e CIDR</h3>
+    <p>O VLSM <b>divide</b> uma rede em pedaços diferentes. O CIDR é a notação <code>/n</code>, que aceita qualquer tamanho, e permite também o caminho inverso: <b>juntar</b> redes vizinhas em uma só rota.</p>
+    <h3>Em resumo</h3>
+    <p>Ordene do maior para o menor, dê a cada setor o menor bloco que serve e encaixe um depois do outro.</p><p class="fontes"><b>Fontes oficiais:</b> RFC 1878, tabela de sub-redes; RFC 4632, CIDR; RFC 3021, prefixo /31.</p></section></main>
+<footer>Questões e explicações escritas para este app. Seu progresso fica salvo só neste navegador. <a href="/privacidade/">Privacidade</a>.</footer>
+<script src="/informatica/js/motor.js?v=22"></script>
+<script src="/informatica/js/modulo1.js?v=22"></script>
+<script src="/informatica/js/modulo2.js?v=22"></script>
+<script src="/informatica/js/modulo3.js?v=22"></script>
+<script src="/informatica/js/modulo4.js?v=22"></script>
+<script src="/informatica/js/modulo5.js?v=22"></script>
+<script src="/informatica/js/enderecos.js?v=22"></script>
+<script src="/informatica/js/app.js?v=22"></script>
+</body>
+</html>
